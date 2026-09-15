@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #F5F4F1; color: #17191D; font-family: "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #C2431F; text-decoration: none; }
+  a:hover { color: #17191D; }
+  button { font: inherit; cursor: pointer; }
+  input, select, textarea { font: inherit; }
+  ::selection { background: #FBD9CD; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+</helmet>
+
+<div style="min-height: 100vh;">
+
+  <header style="position: sticky; top: 0; z-index: 40; background: rgba(245,244,241,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #E2E0DA;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+      <a href="#top" aria-label="WCG Technology — ремонт BMW, на главную" style="display: flex; align-items: center; gap: 12px; color: #17191D;">
+        <span style="width: 40px; height: 40px; background: #17191D; color: #F5F4F1; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%);">WCG</span>
+        <span style="display: flex; flex-direction: column; line-height: 1.15;">
+          <span style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.4px;">WCG TECHNOLOGY</span>
+          <span style="font-size: 11px; color: #6B6E76; letter-spacing: 0.06em; text-transform: uppercase;">Ремонт BMW · СПб</span>
+        </span>
+      </a>
+      <nav aria-label="Основная навигация" style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px;">
+        <a href="#podbor" style="color: #42464D;">Подбор</a>
+        <a href="#katalog" style="color: #42464D;">Каталог и цены</a>
+        <a href="#doverie" style="color: #42464D;">О сервисе</a>
+        <a href="#kontakty" style="color: #42464D;">Контакты</a>
+      </nav>
+      <div style="flex: 1 1 20px;"></div>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="display: flex; gap: 2px; padding: 2px; background: #E8E6E0; border-radius: 3px;">
+          <button onClick="{{ setRu }}" aria-label="Русский язык" style="{{ langRuStyle }}">RU</button>
+          <button onClick="{{ setEn }}" aria-label="English language" style="{{ langEnStyle }}">EN</button>
+        </div>
+        <a href="tel:+79523715500" style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #17191D; white-space: nowrap;">+7 952 371-55-00</a>
+        <button type="button" onClick="{{ openBook }}" style="background: #E2542B; color: #FFF; border: none; padding: 11px 18px; border-radius: 3px; font-weight: 500;">Записаться</button>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ isEn }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #FDEDE7; border-bottom: 1px solid #F3CDBE;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; font-size: 14px; color: #8A3C1E;">English version is in preparation. Our service advisor speaks English — call or write on Telegram.</div>
+    </div>
+  </sc-if>
+
+  <main id="top">
+
+    <section style="background: #FFF; border-bottom: 1px solid #E2E0DA;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 44px; align-items: start;">
+        <div>
+          <h1 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: clamp(36px, 4.8vw, 60px); line-height: 1.04; letter-spacing: -0.5px; margin: 0; text-wrap: balance;">Знаем BMW двадцать лет. Скажите, что беспокоит — покажем работы и цены</h1>
+          <p style="font-size: 17px; line-height: 1.55; color: #43474E; max-width: 46ch; margin: 18px 0 0; text-wrap: pretty;">Мастерская в Невском районе Петербурга: диагностика, двигатель, ходовая, топливная система, кодирование, сварка. E-, F- и G-кузова, включая X3, X5, X6 и M-серию.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 24px 0 0; font-size: 14px; color: #43474E;">
+            <span style="display: flex; gap: 8px; align-items: center;"><strong style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500;">4,9</strong> · 28 отзывов на Яндекс Картах</span>
+            <span style="display: flex; gap: 8px; align-items: center;"><strong style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500;">2 года</strong> · гарантия на работы</span>
+            <span style="display: flex; gap: 8px; align-items: center;"><strong style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500;">4</strong> · поста и свой стенд 3D</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 0;">
+            <div style="height: 128px; background: repeating-linear-gradient(135deg, #EDEBE6 0 12px, #E6E4DE 12px 24px); border-radius: 4px; position: relative;">
+              <span style="position: absolute; left: 10px; bottom: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B8E95; background: rgba(255,255,255,0.85); padding: 3px 6px; border-radius: 2px;">Фото: цех, 4 поста</span>
+            </div>
+            <div style="height: 128px; background: repeating-linear-gradient(135deg, #EDEBE6 0 12px, #E6E4DE 12px 24px); border-radius: 4px; position: relative;">
+              <span style="position: absolute; left: 10px; bottom: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B8E95; background: rgba(255,255,255,0.85); padding: 3px 6px; border-radius: 2px;">Фото: мастер за работой</span>
+            </div>
+            <div style="height: 128px; background: repeating-linear-gradient(135deg, #EDEBE6 0 12px, #E6E4DE 12px 24px); border-radius: 4px; position: relative;">
+              <span style="position: absolute; left: 10px; bottom: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B8E95; background: rgba(255,255,255,0.85); padding: 3px 6px; border-radius: 2px;">Фото: стенд развала</span>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: #7B7E86; margin: 18px 0 0; max-width: 54ch;">Независимый сервис. Не являемся официальным дилером BMW и не связаны с BMW AG — название марки указывает только на то, какие автомобили мы ремонтируем.</p>
+        </div>
+
+        <div id="podbor" style="background: #FBFAF8; border: 1px solid #E2E0DA; border-radius: 6px; padding: 26px; scroll-margin-top: 90px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A3C1E;">Подбор работ</div>
+          <div style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 26px; margin: 8px 0 0;">Ваш автомобиль и симптом</div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;">
+            <div>
+              <label for="b-model" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Модель</label>
+              <select id="b-model" value="{{ model }}" onChange="{{ setModel }}" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FFF;">
+                <sc-for list="{{ models }}" as="m" hint-placeholder-count="5">
+                  <option value="{{ m }}">{{ m }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div>
+              <label for="b-gen" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Кузов</label>
+              <select id="b-gen" value="{{ gen }}" onChange="{{ setGen }}" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FFF;">
+                <sc-for list="{{ gens }}" as="g" hint-placeholder-count="3">
+                  <option value="{{ g }}">{{ g }}</option>
+                </sc-for>
+              </select>
+            </div>
+          </div>
+
+          <div style="font-size: 13px; color: #43474E; margin: 18px 0 8px; font-weight: 500;">Что происходит с машиной</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ symptoms }}" as="sy" hint-placeholder-count="6">
+              <button type="button" onClick="{{ sy.pick }}" style="{{ sy.style }}">{{ sy.label }}</button>
+            </sc-for>
+          </div>
+
+          <div style="margin-top: 20px; background: #FFF; border: 1px solid #E2E0DA; border-radius: 4px;">
+            <div style="padding: 12px 16px; border-bottom: 1px solid #EFEEE9; font-size: 13px; color: #6B6E76;">{{ matchNote }}</div>
+            <sc-for list="{{ matched }}" as="r" hint-placeholder-count="3">
+              <div style="display: flex; gap: 12px; align-items: center; padding: 13px 16px; border-bottom: 1px solid #EFEEE9;">
+                <div style="flex: 1;">
+                  <div style="font-size: 15px; font-weight: 500;">{{ r.name }}</div>
+                  <div style="font-size: 13px; color: #6B6E76; margin-top: 2px;">{{ r.time }}</div>
+                </div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; white-space: nowrap;">{{ r.price }}</div>
+                <button type="button" onClick="{{ r.open }}" style="background: none; border: 1px solid #D5D3CC; padding: 8px 12px; border-radius: 3px; font-size: 13px; white-space: nowrap;">Подробно</button>
+              </div>
+            </sc-for>
+          </div>
+
+          <button type="button" onClick="{{ bookMatched }}" style="width: 100%; margin-top: 16px; background: #E2542B; color: #FFF; border: none; padding: 15px; border-radius: 3px; font-size: 16px; font-weight: 500;">Записаться на диагностику</button>
+          <div style="font-size: 12px; color: #8B8E95; margin-top: 10px; text-align: center;">Диагностика 40–60 минут. Смета до начала работ, по телефону цену не угадываем.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog" style="max-width: 1240px; margin: 0 auto; padding: 52px 24px 0; scroll-margin-top: 90px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px;">
+        <h2 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 30px; margin: 0;">Каталог и цены</h2>
+        <span style="font-size: 14px; color: #6B6E76;">26 работ по восьми направлениям. Цена «от» — за работу, без деталей.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; margin-top: 20px; align-items: start;">
+        <div role="tablist" aria-label="Направления работ" style="display: flex; flex-direction: column; gap: 4px; position: sticky; top: 84px;">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+            <button type="button" role="tab" onClick="{{ c.pick }}" style="{{ c.style }}">
+              <span style="flex: 1;">{{ c.label }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; opacity: 0.6;">{{ c.count }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; overflow: hidden;">
+          <div style="padding: 16px 20px; border-bottom: 1px solid #EFEEE9; background: #FBFAF8;">
+            <div style="font-size: 17px; font-weight: 500;">{{ catTitle }}</div>
+            <div style="font-size: 14px; color: #6B6E76; margin-top: 3px;">{{ catNote }}</div>
+          </div>
+          <sc-for list="{{ visibleServices }}" as="s" hint-placeholder-count="6">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #EFEEE9;">
+              <div style="flex: 1 1 240px; min-width: 0;">
+                <div style="font-size: 16px; font-weight: 500;">{{ s.name }}</div>
+                <div style="font-size: 14px; color: #6B6E76; margin-top: 3px; line-height: 1.45;">{{ s.short }}</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 18px;">{{ s.price }}</div>
+                <div style="font-size: 13px; color: #6B6E76;">{{ s.time }}</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" onClick="{{ s.open }}" style="background: none; border: 1px solid #D5D3CC; padding: 10px 14px; border-radius: 3px; font-size: 14px;">Что входит</button>
+                <button type="button" onClick="{{ s.book }}" style="background: #17191D; color: #FFF; border: none; padding: 10px 14px; border-radius: 3px; font-size: 14px;">Записаться</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="padding: 16px 20px; font-size: 13px; color: #8B8E95;">Нет вашей работы в списке? Позвоните: <a href="tel:+79523715500" style="font-family: 'IBM Plex Mono', monospace;">+7 952 371-55-00</a> — скажем, делаем ли и сколько это займёт.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doverie" style="max-width: 1240px; margin: 0 auto; padding: 52px 24px 0; scroll-margin-top: 90px;">
+      <h2 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 30px; margin: 0;">Почему нам оставляют машину</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 20px;">
+        <article style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; padding: 22px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8A3C1E; text-transform: uppercase; letter-spacing: 0.06em;">Люди</div>
+          <h3 style="font-size: 18px; margin: 10px 0 8px; font-weight: 500;">Мастера с опытом BMW от 20 лет</h3>
+          <p style="font-size: 14px; color: #575B62; line-height: 1.55; margin: 0;">Диагност работает с дилерским ПО, знает типовые болезни N-, B- и S-моторов и не «меняет по кругу», пока не найдёт причину.</p>
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: repeating-linear-gradient(135deg, #EDEBE6 0 8px, #E6E4DE 8px 16px);"></div>
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: repeating-linear-gradient(135deg, #EDEBE6 0 8px, #E6E4DE 8px 16px);"></div>
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: repeating-linear-gradient(135deg, #EDEBE6 0 8px, #E6E4DE 8px 16px);"></div>
+            <div style="align-self: center; font-size: 12px; color: #8B8E95; font-family: 'IBM Plex Mono', monospace;">Фото мастеров</div>
+          </div>
+        </article>
+        <article style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; padding: 22px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8A3C1E; text-transform: uppercase; letter-spacing: 0.06em;">Правила</div>
+          <h3 style="font-size: 18px; margin: 10px 0 8px; font-weight: 500;">Смета до работ, фотоотчёт после</h3>
+          <p style="font-size: 14px; color: #575B62; line-height: 1.55; margin: 0;">Присылаем в Telegram: строки работ, оригинал или аналог с ценой каждого варианта, срок. Сумма не растёт без вашего «да».</p>
+          <ul style="margin: 14px 0 0; padding-left: 18px; font-size: 14px; color: #575B62; line-height: 1.7;">
+            <li>Согласование каждой дополнительной работы</li>
+            <li>Старые детали отдаём или показываем</li>
+            <li>Заказ-наряд и чек на каждую работу</li>
+          </ul>
+        </article>
+        <article style="background: #17191D; color: #E8E9EB; border-radius: 5px; padding: 22px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #FFB69B; text-transform: uppercase; letter-spacing: 0.06em;">Гарантия</div>
+          <h3 style="font-size: 18px; margin: 10px 0 8px; font-weight: 500; color: #FFF;">2 года или 20 000 км</h3>
+          <p style="font-size: 14px; color: #A8ABB2; line-height: 1.55; margin: 0;">На работы и на детали, которые поставили мы. Срок и условия печатаются в заказ-наряде — устных договорённостей у нас нет.</p>
+          <a href="#faq" style="display: inline-block; margin-top: 16px; color: #FFB69B; font-size: 14px;">Условия гарантии →</a>
+        </article>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-top: 40px;">
+        <h3 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 24px; margin: 0;">Разобранные случаи</h3>
+        <span style="font-size: 14px; color: #6B6E76;">Что приехало, что нашли, сколько заняло и стоило по факту.</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="4">
+          <article style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; overflow: hidden;">
+            <div style="height: 150px; background: repeating-linear-gradient(135deg, #EDEBE6 0 12px, #E6E4DE 12px 24px); position: relative;">
+              <span style="position: absolute; left: 10px; bottom: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B8E95; background: rgba(255,255,255,0.85); padding: 3px 6px; border-radius: 2px;">{{ c.photo }}</span>
+            </div>
+            <div style="padding: 16px 18px 18px;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8A3C1E; text-transform: uppercase; letter-spacing: 0.06em;">{{ c.car }}</div>
+              <h4 style="font-size: 17px; margin: 8px 0 6px; font-weight: 500;">{{ c.title }}</h4>
+              <p style="font-size: 14px; color: #575B62; line-height: 1.5; margin: 0;">{{ c.text }}</p>
+              <div style="display: flex; gap: 18px; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 14px;">
+                <span>{{ c.days }}</span><span>{{ c.sum }}</span>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; align-items: start;">
+        <div style="border: 1px dashed #C8C6BF; border-radius: 5px; padding: 22px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 40px; line-height: 1;">4,9</div>
+          <div style="font-size: 14px; color: #6B6E76; margin-top: 8px;">Средняя оценка по 28 отзывам на Яндекс Картах за всё время работы.</div>
+          <a href="https://yandex.ru/maps/org/138747452340" style="display: inline-block; margin-top: 12px; font-size: 14px;">Читать все отзывы →</a>
+        </div>
+        <blockquote style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; padding: 20px; margin: 0;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #E2542B;">★★★★★</div>
+          <p style="font-size: 15px; line-height: 1.55; color: #33373D; margin: 10px 0 14px;">Приняли день в день и нашли причину за полчаса, когда в двух других сервисах не смогли. Всё показали и объяснили.</p>
+          <footer style="font-size: 13px; color: #6B6E76;">Дмитрий · октябрь</footer>
+        </blockquote>
+        <blockquote style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; padding: 20px; margin: 0;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #E2542B;">★★★★★</div>
+          <p style="font-size: 15px; line-height: 1.55; color: #33373D; margin: 10px 0 14px;">Приехал проездом на эвакуаторе. Детали нашли в день обращения, перед дорогой сами перепроверили все узлы.</p>
+          <footer style="font-size: 13px; color: #6B6E76;">Василий О. · январь</footer>
+        </blockquote>
+        <blockquote style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 5px; padding: 20px; margin: 0;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #E2542B;">★★★★★</div>
+          <p style="font-size: 15px; line-height: 1.55; color: #33373D; margin: 10px 0 14px;">Обслуживаюсь давно. Лишнего не меняют и не навязывают — по делу.</p>
+          <footer style="font-size: 13px; color: #6B6E76;">Постоянный клиент · декабрь</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="faq" style="max-width: 900px; margin: 0 auto; padding: 52px 24px 0; scroll-margin-top: 90px;">
+      <h2 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 30px; margin: 0 0 18px;">Вопросы, которые задают по телефону</h2>
+      <div style="border-top: 1px solid #E2E0DA;">
+        <sc-for list="{{ faqItems }}" as="f" hint-placeholder-count="6">
+          <div style="border-bottom: 1px solid #E2E0DA;">
+            <button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width: 100%; text-align: left; background: none; border: none; padding: 17px 0; display: flex; gap: 16px; align-items: baseline; font-size: 17px; color: #17191D;">
+              <span style="flex: 1;">{{ f.q }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; color: #E2542B;">{{ f.sign }}</span>
+            </button>
+            <div style="{{ f.bodyStyle }}">{{ f.a }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section id="kontakty" style="max-width: 1240px; margin: 52px auto 0; padding: 0 24px; scroll-margin-top: 90px;">
+      <div style="background: #FFF; border: 1px solid #E2E0DA; border-radius: 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); overflow: hidden;">
+        <div style="min-height: 360px; background: #EDEBE6; position: relative;">
+          <div style="position: absolute; inset: 0; background-image: linear-gradient(#E2E0DA 1px, transparent 1px), linear-gradient(90deg, #E2E0DA 1px, transparent 1px); background-size: 48px 48px;"></div>
+          <div style="position: absolute; left: 50%; top: 46%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <div style="background: #FFF; border: 1px solid #D5D3CC; border-radius: 4px; padding: 8px 12px; font-size: 13px; white-space: nowrap; box-shadow: 0 8px 20px -14px rgba(0,0,0,0.4);">WCG Technology · Хрустальная, 31Ж</div>
+            <div style="width: 14px; height: 14px; background: #E2542B; border: 3px solid #FFF; border-radius: 50%; box-shadow: 0 0 0 1px #D5D3CC;"></div>
+          </div>
+          <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B8E95; background: rgba(255,255,255,0.85); padding: 4px 8px; border-radius: 2px;">Здесь встроенная интерактивная карта</span>
+            <a href="https://yandex.ru/maps/org/138747452340" style="background: #17191D; color: #FFF; padding: 11px 16px; border-radius: 3px; font-size: 14px; white-space: nowrap;">Построить маршрут</a>
+          </div>
+        </div>
+        <div style="padding: 30px;">
+          <h2 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 30px; margin: 0 0 18px;">Приезжайте или спросите заранее</h2>
+          <div style="display: grid; gap: 16px; font-size: 15px;">
+            <div>
+              <div style="font-size: 13px; color: #8B8E95; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'IBM Plex Mono', monospace;">Адрес</div>
+              <div style="margin-top: 4px;">Санкт-Петербург, Хрустальная улица, 31Ж</div>
+              <div style="color: #6B6E76; font-size: 14px;">Невский район, 10 минут от м. Елизаровская. Парковка у цеха, въезд со стороны Хрустальной.</div>
+            </div>
+            <div>
+              <div style="font-size: 13px; color: #8B8E95; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'IBM Plex Mono', monospace;">Часы работы</div>
+              <div style="margin-top: 4px; display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; font-size: 14px;">
+                <span style="color: #6B6E76;">Пн–Пт</span><span style="font-family: 'IBM Plex Mono', monospace;">09:00–21:00</span>
+                <span style="color: #6B6E76;">Сб</span><span style="font-family: 'IBM Plex Mono', monospace;">10:00–18:00</span>
+                <span style="color: #6B6E76;">Вс</span><span style="font-family: 'IBM Plex Mono', monospace;">по записи</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="tel:+79523715500" style="border: 1px solid #C8C6BF; color: #17191D; padding: 11px 15px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace;">+7 952 371-55-00</a>
+              <a href="https://t.me/+79523715500" style="border: 1px solid #C8C6BF; color: #17191D; padding: 11px 15px; border-radius: 3px;">Telegram</a>
+              <a href="https://vk.ru/bmw_remont_spb" style="border: 1px solid #C8C6BF; color: #17191D; padding: 11px 15px; border-radius: 3px;">ВКонтакте</a>
+            </div>
+            <button type="button" onClick="{{ openBook }}" style="background: #E2542B; color: #FFF; border: none; padding: 14px 20px; border-radius: 3px; font-weight: 500; justify-self: start;">Записаться на диагностику</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top: 60px; background: #17191D; color: #A8ABB2;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 38px; height: 38px; background: #F5F4F1; color: #17191D; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%);">WCG</span>
+          <span style="font-family: Oswald, sans-serif; color: #FFF; font-size: 16px; letter-spacing: 0.4px;">WCG TECHNOLOGY</span>
+        </div>
+        <p style="font-size: 13px; line-height: 1.6; margin: 14px 0 0;">Независимый сервис по ремонту автомобилей BMW. Не является официальным дилером BMW и не связан с BMW AG. Наименование марки используется для указания на предмет ремонта.</p>
+      </div>
+      <div style="font-size: 13px; line-height: 1.8;">
+        <div style="color: #FFF; font-size: 14px; margin-bottom: 8px;">Реквизиты исполнителя</div>
+        <div>ИП Фамилия Имя Отчество</div>
+        <div>ИНН 78XXXXXXXXXX</div>
+        <div>ОГРНИП 3XXXXXXXXXXXXXX</div>
+        <div>198X, СПб, Хрустальная улица, 31Ж</div>
+        <div style="color: #6E7178; margin-top: 6px;">Заполнить реальными данными перед публикацией.</div>
+      </div>
+      <div style="font-size: 13px; line-height: 1.9;">
+        <div style="color: #FFF; font-size: 14px; margin-bottom: 8px;">Документы</div>
+        <button type="button" onClick="{{ openPolicy }}" style="background: none; border: none; padding: 0; color: #FFB69B; text-decoration: underline;">Политика обработки персональных данных</button>
+        <div><a href="#faq" style="color: #A8ABB2;">Гарантийные сроки и условия</a></div>
+        <div><a href="#katalog" style="color: #A8ABB2;">Прайс на работы</a></div>
+        <div style="color: #6E7178; margin-top: 6px;">Правила оказания услуг и адрес Роспотребнадзора — на стенде в сервисе.</div>
+      </div>
+      <div style="font-size: 13px; line-height: 1.9;">
+        <div style="color: #FFF; font-size: 14px; margin-bottom: 8px;">Связь</div>
+        <div><a href="tel:+79523715500" style="color: #A8ABB2; font-family: 'IBM Plex Mono', monospace;">+7 952 371-55-00</a></div>
+        <div><a href="https://t.me/+79523715500" style="color: #A8ABB2;">Telegram</a></div>
+        <div><a href="https://vk.ru/bmw_remont_spb" style="color: #A8ABB2;">ВКонтакте</a></div>
+        <div>Пн–Пт 09:00–21:00, Сб 10:00–18:00</div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #2B2F36;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; font-size: 12px; color: #6E7178;">© 2026 WCG Technology. Цены на сайте не являются публичной офертой; итоговая стоимость фиксируется в заказ-наряде.</div>
+    </div>
+  </footer>
+
+  <div style="position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
+    <a href="https://t.me/+79523715500" aria-label="Написать в Telegram" style="background: #FFF; border: 1px solid #D5D3CC; color: #17191D; padding: 12px 16px; border-radius: 40px; font-size: 14px; box-shadow: 0 12px 26px -18px rgba(0,0,0,0.5);">Спросить в Telegram</a>
+    <button type="button" onClick="{{ openBook }}" style="background: #E2542B; color: #FFF; border: none; padding: 14px 20px; border-radius: 40px; font-size: 15px; font-weight: 500; box-shadow: 0 14px 30px -16px rgba(0,0,0,0.6);">Записаться</button>
+  </div>
+
+  <sc-if value="{{ showCookies }}" hint-placeholder-val="{{ true }}">
+    <div role="region" aria-label="Уведомление о файлах cookie" style="position: fixed; left: 20px; bottom: 20px; z-index: 60; max-width: 520px; background: #FFF; border: 1px solid #D5D3CC; border-radius: 5px; padding: 18px 20px; box-shadow: 0 20px 40px -24px rgba(0,0,0,0.45);">
+      <div style="font-size: 14px; line-height: 1.55; color: #43474E;">Сайт использует файлы cookie и Яндекс Метрику, чтобы понимать, какими разделами пользуются. Продолжая, вы соглашаетесь с <button type="button" onClick="{{ openPolicy }}" style="background: none; border: none; padding: 0; color: #C2431F; text-decoration: underline;">политикой обработки персональных данных</button>.</div>
+      <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button type="button" onClick="{{ acceptCookies }}" style="background: #17191D; color: #FFF; border: none; padding: 10px 18px; border-radius: 3px;">Хорошо</button>
+        <button type="button" onClick="{{ acceptCookies }}" style="background: none; border: 1px solid #C8C6BF; padding: 10px 18px; border-radius: 3px;">Только необходимые</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position: fixed; inset: 0; z-index: 70; background: rgba(23,25,29,0.5); display: grid; place-items: center; padding: 24px;">
+      <div role="dialog" aria-modal="true" onClick="{{ stop }}" style="background: #FFF; border-radius: 6px; max-width: 560px; width: 100%; max-height: 86vh; overflow: auto; padding: 26px 28px 24px; animation: riseIn 0.25s ease both;">
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="flex: 1;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8A3C1E; text-transform: uppercase; letter-spacing: 0.06em;">{{ modalCat }}</div>
+            <h3 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 28px; margin: 8px 0 0;">{{ modalTitle }}</h3>
+          </div>
+          <button type="button" onClick="{{ closeModal }}" aria-label="Закрыть" style="background: none; border: 1px solid #E2E0DA; width: 36px; height: 36px; border-radius: 3px; color: #6B6E76;">✕</button>
+        </div>
+        <p style="font-size: 15px; line-height: 1.55; color: #43474E; margin: 14px 0 0;">{{ modalText }}</p>
+        <div style="display: flex; gap: 1px; background: #E2E0DA; border: 1px solid #E2E0DA; border-radius: 4px; margin: 20px 0 0;">
+          <div style="background: #FBFAF8; padding: 12px 14px; flex: 1;">
+            <div style="font-size: 12px; color: #8B8E95;">Работа от</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 19px; margin-top: 2px;">{{ modalPrice }}</div>
+          </div>
+          <div style="background: #FBFAF8; padding: 12px 14px; flex: 1;">
+            <div style="font-size: 12px; color: #8B8E95;">Время в цеху</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 19px; margin-top: 2px;">{{ modalTime }}</div>
+          </div>
+          <div style="background: #FBFAF8; padding: 12px 14px; flex: 1;">
+            <div style="font-size: 12px; color: #8B8E95;">Гарантия</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 19px; margin-top: 2px;">{{ modalWarranty }}</div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #8B8E95; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'IBM Plex Mono', monospace; margin: 22px 0 8px;">Что входит</div>
+        <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #43474E;">
+          <sc-for list="{{ modalWorks }}" as="w" hint-placeholder-count="3">
+            <li>{{ w }}</li>
+          </sc-for>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;">
+          <button type="button" onClick="{{ bookModal }}" style="background: #E2542B; color: #FFF; border: none; padding: 14px 20px; border-radius: 3px; font-weight: 500;">Записаться на эту работу</button>
+          <a href="tel:+79523715500" style="border: 1px solid #C8C6BF; color: #17191D; padding: 14px 20px; border-radius: 3px;">Уточнить по телефону</a>
+        </div>
+        <p style="font-size: 12px; color: #8B8E95; margin: 14px 0 0;">Цена указана за работу без стоимости деталей. Окончательная сумма — в смете после диагностики, до начала работ.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ bookOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeBook }}" style="position: fixed; inset: 0; z-index: 75; background: rgba(23,25,29,0.5); display: grid; place-items: center; padding: 24px;">
+      <div role="dialog" aria-modal="true" aria-label="Запись в сервис" onClick="{{ stop }}" style="background: #FFF; border-radius: 6px; max-width: 560px; width: 100%; max-height: 88vh; overflow: auto; animation: riseIn 0.25s ease both;">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}" style="padding: 26px 28px 24px;">
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="flex: 1;">
+                <div style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 27px;">Запись в сервис</div>
+                <p style="font-size: 14px; color: #6B6E76; margin: 8px 0 0;">Перезвоним в течение 15 минут в рабочее время и подтвердим слот.</p>
+              </div>
+              <button type="button" onClick="{{ closeBook }}" aria-label="Закрыть" style="background: none; border: 1px solid #E2E0DA; width: 36px; height: 36px; border-radius: 3px; color: #6B6E76;">✕</button>
+            </div>
+
+            <label for="b-svc" style="display: block; font-size: 13px; color: #43474E; margin: 20px 0 6px; font-weight: 500;">Что нужно сделать</label>
+            <select id="b-svc" value="{{ svc }}" onChange="{{ setSvc }}" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8;">
+              <sc-for list="{{ svcOptions }}" as="o" hint-placeholder-count="4">
+                <option value="{{ o.id }}">{{ o.label }}</option>
+              </sc-for>
+            </select>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px;">
+              <div>
+                <label for="b-model2" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Модель</label>
+                <select id="b-model2" value="{{ model }}" onChange="{{ setModel }}" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8;">
+                  <sc-for list="{{ models }}" as="m" hint-placeholder-count="5">
+                    <option value="{{ m }}">{{ m }}</option>
+                  </sc-for>
+                </select>
+              </div>
+              <div>
+                <label for="b-gen2" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Кузов</label>
+                <select id="b-gen2" value="{{ gen }}" onChange="{{ setGen }}" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8;">
+                  <sc-for list="{{ gens }}" as="g" hint-placeholder-count="3">
+                    <option value="{{ g }}">{{ g }}</option>
+                  </sc-for>
+                </select>
+              </div>
+            </div>
+
+            <div style="font-size: 13px; color: #43474E; margin: 18px 0 8px; font-weight: 500;">Удобный день</div>
+            <div style="display: flex; gap: 8px; overflow: auto; padding-bottom: 4px;">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+                <button type="button" onClick="{{ d.pick }}" style="{{ d.style }}">
+                  <span style="display: block; font-size: 11px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.05em;">{{ d.dow }}</span>
+                  <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 16px; margin-top: 2px;">{{ d.num }}</span>
+                </button>
+              </sc-for>
+            </div>
+
+            <div style="font-size: 13px; color: #43474E; margin: 18px 0 8px; font-weight: 500;">Время</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+                <button type="button" onClick="{{ s.pick }}" disabled="{{ s.busy }}" style="{{ s.style }}">{{ s.label }}</button>
+              </sc-for>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px;">
+              <div>
+                <label for="b-name" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Имя</label>
+                <input id="b-name" value="{{ name }}" onChange="{{ setName }}" placeholder="Как к вам обращаться" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8;" />
+              </div>
+              <div>
+                <label for="b-phone" style="display: block; font-size: 13px; color: #43474E; margin-bottom: 6px; font-weight: 500;">Телефон</label>
+                <input id="b-phone" value="{{ phone }}" onChange="{{ setPhone }}" inputMode="tel" placeholder="+7 ___ ___-__-__" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8; font-family: 'IBM Plex Mono', monospace;" />
+              </div>
+            </div>
+
+            <label for="b-note" style="display: block; font-size: 13px; color: #43474E; margin: 14px 0 6px; font-weight: 500;">Что беспокоит (необязательно)</label>
+            <textarea id="b-note" value="{{ note }}" onChange="{{ setNote }}" rows="2" placeholder="Например: ошибка на дисплее, стук справа на неровностях" style="width: 100%; padding: 12px; border: 1px solid #D5D3CC; border-radius: 3px; background: #FBFAF8; resize: vertical;"></textarea>
+
+            <label style="display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; font-size: 13px; color: #6B6E76; line-height: 1.45;">
+              <input type="checkbox" checked="{{ consent }}" onChange="{{ toggleConsent }}" style="margin-top: 2px; width: 17px; height: 17px; accent-color: #E2542B;" />
+              <span>Согласен на обработку телефона и имени для записи — по <button type="button" onClick="{{ openPolicy }}" style="background: none; border: none; padding: 0; color: #C2431F; text-decoration: underline;">политике конфиденциальности</button> сервиса.</span>
+            </label>
+
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="margin-top: 14px; background: #FDEDE7; border: 1px solid #F3CDBE; color: #8A3C1E; padding: 10px 12px; border-radius: 3px; font-size: 14px;">{{ error }}</div>
+            </sc-if>
+
+            <button type="submit" style="width: 100%; margin-top: 16px; background: #E2542B; color: #FFF; border: none; padding: 16px; border-radius: 3px; font-size: 16px; font-weight: 500;">Отправить заявку</button>
+            <div style="font-size: 12px; color: #8B8E95; margin-top: 10px; text-align: center;">Или позвоните: <a href="tel:+79523715500" style="font-family: 'IBM Plex Mono', monospace;">+7 952 371-55-00</a></div>
+          </form>
+        </sc-if>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 32px 28px;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: #E9F7EE; color: #1F7A45; display: grid; place-items: center; font-size: 22px;">✓</div>
+            <div style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 26px; margin-top: 16px;">Заявка принята</div>
+            <p style="font-size: 15px; color: #43474E; line-height: 1.5; margin: 10px 0 20px;">Мастер-консультант перезвонит и подтвердит слот. Возьмите с собой второй ключ и сервисную книжку, если она есть.</p>
+            <div style="border: 1px solid #E2E0DA; border-radius: 4px; overflow: hidden; font-size: 14px;">
+              <sc-for list="{{ summary }}" as="r" hint-placeholder-count="4">
+                <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 14px; border-bottom: 1px solid #EFEEE9;">
+                  <span style="color: #6B6E76;">{{ r.k }}</span>
+                  <span style="font-weight: 500; text-align: right;">{{ r.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 18px;">
+              <button type="button" onClick="{{ closeBook }}" style="background: #17191D; color: #FFF; border: none; padding: 12px 18px; border-radius: 3px;">Готово</button>
+              <button type="button" onClick="{{ reset }}" style="background: none; border: 1px solid #C8C6BF; padding: 12px 18px; border-radius: 3px;">Изменить заявку</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ policyOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closePolicy }}" style="position: fixed; inset: 0; z-index: 80; background: rgba(23,25,29,0.5); display: grid; place-items: center; padding: 24px;">
+      <div role="dialog" aria-modal="true" onClick="{{ stop }}" style="background: #FFF; border-radius: 6px; max-width: 620px; width: 100%; max-height: 86vh; overflow: auto; padding: 28px; animation: riseIn 0.25s ease both;">
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <h3 style="font-family: Oswald, sans-serif; font-weight: 500; font-size: 26px; margin: 0; flex: 1;">Политика обработки персональных данных</h3>
+          <button type="button" onClick="{{ closePolicy }}" aria-label="Закрыть" style="background: none; border: 1px solid #E2E0DA; width: 36px; height: 36px; border-radius: 3px; color: #6B6E76;">✕</button>
+        </div>
+        <div style="font-size: 15px; line-height: 1.65; color: #43474E;">
+          <p><strong>Оператор:</strong> ИП Фамилия И. О., ИНН 78XXXXXXXXXX, СПб, Хрустальная улица, 31Ж.</p>
+          <p><strong>Какие данные:</strong> имя и телефон из формы записи; технические данные посещения — идентификатор cookie, сведения о браузере и переходах, собираемые Яндекс Метрикой.</p>
+          <p><strong>Зачем:</strong> связаться по заявке, согласовать время и смету, вести историю обслуживания автомобиля, оценивать удобство сайта.</p>
+          <p><strong>Сроки:</strong> заявки — 3 года с последнего обращения; данные Метрики — по сроку жизни cookie.</p>
+          <p><strong>Права посетителя:</strong> запросить сведения, уточнить, удалить их или отозвать согласие — письмом на почту сервиса или заявлением в сервисе; отключить cookie можно в настройках браузера.</p>
+          <p style="color: #8B8E95; font-size: 13px;">Рабочая заготовка для макета. Перед публикацией юрист заполняет реквизиты оператора, почту для запросов и проверяет необходимость уведомления Роскомнадзора.</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;compactCatalog&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Каталог&quot;},&quot;showBusySlots&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Форма записи&quot;}}">
+const CATS = [
+  { id: 'diag', label: 'Диагностика', note: 'Сначала находим причину, потом считаем ремонт.' },
+  { id: 'to', label: 'ТО и масло', note: 'Регламент производителя, сброс интервала, протокол ТО.' },
+  { id: 'engine', label: 'Двигатель', note: 'Цепь, вентиляция картера, течи, капитальный ремонт.' },
+  { id: 'chassis', label: 'Тормоза и ходовая', note: 'Свой стенд 3D — развал делаем и проверяем на месте.' },
+  { id: 'fuel', label: 'Топливная система', note: 'Форсунки, насосы, давление в контуре под нагрузкой.' },
+  { id: 'electro', label: 'Электрика и кодирование', note: 'Русификация, скрытые функции, поиск обрывов и утечек.' },
+  { id: 'body', label: 'Кузов и сварка', note: 'Пороги, арки, глушитель — с антикором скрытых полостей.' },
+  { id: 'extra', label: 'Доп. оборудование', note: 'Фаркоп, регистратор, предпусковой подогрев.' }
+];
+
+const SERVICES = [
+  { id: 'diag-comp', cat: 'diag', name: 'Компьютерная диагностика', short: 'Опрос всех блоков дилерским ПО, расшифровка ошибок, план ремонта.', price: 'от 1 000 ₽', time: '40–60 мин', warranty: '—', works: ['Считывание и расшифровка ошибок по всем блокам', 'Проверка живых параметров на прогретом двигателе', 'Письменное заключение и смета по приоритетам'] },
+  { id: 'diag-hod', cat: 'diag', name: 'Диагностика ходовой на подъёмнике', short: 'Люфты, пыльники, сайлентблоки, состояние тормозов и приводов.', price: 'от 1 500 ₽', time: '30–40 мин', warranty: '—', works: ['Проверка рулевого и подвески под нагрузкой', 'Замер толщины колодок и дисков', 'Список работ с делением на «срочно» и «можно позже»'] },
+  { id: 'diag-symp', cat: 'diag', name: 'Поиск неисправности по симптому', short: 'Когда ошибок нет, а проблема есть: стук, вибрация, плавающая неисправность.', price: 'от 2 500 ₽', time: '1–3 часа', warranty: '—', works: ['Тест-драйв с диагностом и фиксацией условий', 'Замеры осциллографом и мотортестером', 'Заключение с вариантами устранения и ценой каждого'] },
+  { id: 'to-oil', cat: 'to', name: 'Замена масла ДВС', short: 'Масло и фильтр, сброс сервисного интервала в системе.', price: 'от 1 500 ₽', time: '40 мин', warranty: '6 мес', works: ['Замена масла и фильтра, новая прокладка пробки', 'Сброс сервисного интервала дилерским ПО', 'Осмотр на подтёки и запись в сервисную историю'] },
+  { id: 'to-1', cat: 'to', name: 'ТО-1 по регламенту', short: 'Масло, фильтры, осмотр по чек-листу производителя.', price: 'от 6 500 ₽', time: '2–3 часа', warranty: '1 год', works: ['Масло ДВС, воздушный и салонный фильтры', 'Осмотр по чек-листу: тормоза, подвеска, утечки, АКБ', 'Протокол ТО с фотофиксацией'] },
+  { id: 'to-2', cat: 'to', name: 'ТО-2 полное', short: 'Расширенный регламент: плюс свечи, топливный фильтр, тормозная жидкость.', price: 'от 14 000 ₽', time: '4–6 часов', warranty: '1 год', works: ['Всё из ТО-1 плюс свечи и топливный фильтр', 'Замена тормозной жидкости с прокачкой контуров', 'Проверка цепи и вентиляции картера'] },
+  { id: 'to-plugs', cat: 'to', name: 'Замена свечей зажигания', short: 'Комплект свечей, проверка катушек и колодцев.', price: 'от 2 500 ₽', time: '1 час', warranty: '1 год', works: ['Снятие катушек, проверка на пробой', 'Установка свечей с моментом по регламенту', 'Контрольный замер пропусков зажигания'] },
+  { id: 'eng-chain', cat: 'engine', name: 'Замена цепи ГРМ', short: 'Комплект цепи, натяжитель, успокоители, контроль фаз.', price: 'от 28 000 ₽', time: '2–3 дня', warranty: '2 года', works: ['Снятие навесного, замена цепи и натяжителя', 'Проверка фаз и состояния звёзд распредвалов', 'Промывка системы смазки и замена масла'] },
+  { id: 'eng-kvkg', cat: 'engine', name: 'Ремонт вентиляции картера', short: 'Частая причина масложора, дымления и ошибок смеси.', price: 'от 7 000 ₽', time: '4–8 часов', warranty: '1 год', works: ['Замена клапана и патрубков КВКГ', 'Проверка разрежения и герметичности впуска', 'Контрольный замер расхода масла после ремонта'] },
+  { id: 'eng-gasket', cat: 'engine', name: 'Замена прокладки клапанной крышки', short: 'Устраняем течь масла и запах гари в салоне.', price: 'от 9 000 ₽', time: '1 день', warranty: '1 год', works: ['Снятие крышки, зачистка плоскостей', 'Новая прокладка и уплотнения свечных колодцев', 'Мойка подкапотного и контроль под нагрузкой'] },
+  { id: 'eng-big', cat: 'engine', name: 'Капитальный ремонт двигателя', short: 'С дефектовкой, расчётом и фотоотчётом по каждому этапу.', price: 'от 90 000 ₽', time: '2–4 недели', warranty: '2 года', works: ['Снятие и полная дефектовка с замерами', 'Расточка, шлифовка, замена комплектующих', 'Обкатка и контрольная диагностика'] },
+  { id: 'ch-align', cat: 'chassis', name: 'Развал-схождение 3D', short: 'Свой стенд, регулировка по заводским допускам, протокол на руки.', price: 'от 3 000 ₽', time: '1–1,5 часа', warranty: '6 мес', works: ['Проверка геометрии и люфтов перед регулировкой', 'Регулировка углов по допускам производителя', 'Распечатка протокола «до» и «после»'] },
+  { id: 'ch-pads', cat: 'chassis', name: 'Замена тормозных колодок', short: 'С обслуживанием направляющих и сбросом датчика износа.', price: 'от 2 500 ₽', time: '1–2 часа', warranty: '1 год', works: ['Замена колодок, чистка и смазка направляющих', 'Замер дисков и рекомендация по замене', 'Сброс датчика износа и притирка'] },
+  { id: 'ch-arms', cat: 'chassis', name: 'Замена рычагов передней подвески', short: 'Убираем стуки и «плавающий» руль на неровностях.', price: 'от 9 000 ₽', time: '1 день', warranty: '1 год', works: ['Замена рычагов и шаровых с новым крепежом', 'Контроль опор и стоек стабилизатора', 'Обязательный развал-схождение после сборки'] },
+  { id: 'ch-shock', cat: 'chassis', name: 'Замена амортизаторов', short: 'Стойки, опоры, пыльники — комплектом по оси.', price: 'от 6 000 ₽', time: '3–5 часов', warranty: '1 год', works: ['Замена стоек с опорами и отбойниками', 'Проверка пневмоэлементов и датчиков уровня', 'Тест-драйв и регулировка геометрии'] },
+  { id: 'fu-inj', cat: 'fuel', name: 'Чистка форсунок', short: 'Проверка распыла на стенде, чистка или замена по результату.', price: 'от 5 500 ₽', time: '1 день', warranty: '6 мес', works: ['Демонтаж, проверка производительности и распыла', 'Ультразвуковая чистка, замена уплотнений', 'Адаптация и контроль коррекций после установки'] },
+  { id: 'fu-pump', cat: 'fuel', name: 'Замена топливного насоса', short: 'Провалы тяги, ошибки давления в рампе, глохнет на горячую.', price: 'от 8 000 ₽', time: '4–6 часов', warranty: '1 год', works: ['Замер давления в контуре до и после ремонта', 'Замена насоса и сетки, чистка бака при необходимости', 'Проверка под нагрузкой на тест-драйве'] },
+  { id: 'el-rus', cat: 'electro', name: 'Русификация и кодирование', short: 'Русский интерфейс, навигация, скрытые функции, CarPlay.', price: 'от 10 000 ₽', time: '1 день', warranty: '1 год', works: ['Прошивка головного устройства с русским языком', 'Активация навигации, CarPlay и функций по списку', 'Резервная копия настроек до вмешательства'] },
+  { id: 'el-chip', cat: 'electro', name: 'Чип-тюнинг Stage 1', short: 'Прошивка под задачу владельца с логами до и после.', price: 'от 18 000 ₽', time: '1 день', warranty: '1 год', works: ['Диагностика мотора и оценка запаса по узлам', 'Калибровка прошивки, замеры логов', 'Сохранение стока и возможность вернуться'] },
+  { id: 'el-wire', cat: 'electro', name: 'Ремонт электрики, поиск обрыва', short: 'Проводка, разъёмы, паразитный разряд аккумулятора.', price: 'от 3 000 ₽', time: '2 часа – 2 дня', warranty: '1 год', works: ['Поиск обрыва и утечек тока по схемам', 'Ремонт жгутов и разъёмов с термоизоляцией', 'Проверка токов покоя после ремонта'] },
+  { id: 'el-akb', cat: 'electro', name: 'Замена АКБ с регистрацией', short: 'Без регистрации в системе новая батарея живёт недолго.', price: 'от 1 500 ₽', time: '30 мин', warranty: '6 мес', works: ['Подбор батареи по типу и ёмкости', 'Регистрация в системе питания автомобиля', 'Проверка генератора и токов утечки'] },
+  { id: 'bo-weld', cat: 'body', name: 'Сварочные работы', short: 'Кузов, пороги, глушитель, ремонтные вставки.', price: 'от 4 000 ₽', time: '1–3 дня', warranty: '1 год', works: ['Вырезание повреждённого участка и подгонка вставки', 'Сварка полуавтоматом, зачистка швов', 'Антикоррозийная обработка и герметизация'] },
+  { id: 'bo-sill', cat: 'body', name: 'Ремонт порогов и арок', short: 'С обработкой изнутри, чтобы не вернулось через год.', price: 'от 12 000 ₽', time: '3–5 дней', warranty: '1 год', works: ['Демонтаж накладок, оценка глубины коррозии', 'Замена участков металла, антикор скрытых полостей', 'Подготовка под окраску или окраска у партнёра'] },
+  { id: 'ex-tow', cat: 'extra', name: 'Установка фаркопа', short: 'Штатное крепление и корректная электрика с кодированием.', price: 'от 9 000 ₽', time: '1 день', warranty: '1 год', works: ['Монтаж фаркопа на штатные точки', 'Блок согласования и кодирование прицепа', 'Проверка света прицепа и системы стабилизации'] },
+  { id: 'ex-dvr', cat: 'extra', name: 'Установка видеорегистратора', short: 'Скрытая проводка, питание от штатной цепи.', price: 'от 3 500 ₽', time: '2–3 часа', warranty: '6 мес', works: ['Скрытая укладка провода под обшивкой', 'Подключение к штатной цепи с защитой от разряда', 'Настройка и проверка записи'] },
+  { id: 'ex-heat', cat: 'extra', name: 'Установка предпускового подогрева', short: 'Запуск с телефона, готовая машина зимой.', price: 'от 26 000 ₽', time: '2 дня', warranty: '1 год', works: ['Монтаж подогревателя в контур охлаждения', 'Интеграция в штатное управление и модуль связи', 'Прогонка режимов и инструктаж владельца'] }
+];
+
+const SYMPTOMS = [
+  { id: 'err', label: 'Ошибка на дисплее', ids: ['diag-comp', 'el-wire', 'fu-inj'] },
+  { id: 'knock', label: 'Стук на неровностях', ids: ['diag-hod', 'ch-arms', 'ch-shock'] },
+  { id: 'oil', label: 'Течь или расход масла', ids: ['eng-kvkg', 'eng-gasket', 'to-oil'] },
+  { id: 'noise', label: 'Шум на холодном пуске', ids: ['diag-symp', 'eng-chain', 'to-oil'] },
+  { id: 'power', label: 'Провалы тяги', ids: ['diag-comp', 'fu-inj', 'fu-pump'] },
+  { id: 'brake', label: 'Скрип или вибрация тормозов', ids: ['ch-pads', 'diag-hod', 'ch-align'] },
+  { id: 'lang', label: 'Нет русского меню / CarPlay', ids: ['el-rus', 'el-chip'] },
+  { id: 'rust', label: 'Коррозия, пороги', ids: ['bo-sill', 'bo-weld'] },
+  { id: 'to', label: 'Плановое ТО', ids: ['to-1', 'to-2', 'to-oil'] }
+];
+
+const CASES = [
+  { photo: 'Фото: цепь ГРМ до/после', car: 'F10 535i · 2013 · 180 000 км', title: 'Шум цепи на холодном пуске', text: 'Растянутая цепь и износ натяжителя. Заменили комплект, проверили фазы, промыли систему смазки.', days: '3 дня', sum: '68 400 ₽' },
+  { photo: 'Фото: сварка порога', car: 'E70 X5 · 2009 · кузов', title: 'Коррозия порога и арки', text: 'Вырезали гниль, вварили ремонтные вставки, обработали изнутри антикором и загерметизировали швы.', days: '5 дней', sum: '41 000 ₽' },
+  { photo: 'Фото: экран iDrive', car: 'G30 530d · 2018 · электроника', title: 'Русский интерфейс и CarPlay', text: 'Прошили головное устройство, включили русский язык и навигацию, активировали беспроводной CarPlay.', days: '1 день', sum: '14 500 ₽' },
+  { photo: 'Фото: стенд развала', car: 'F25 X3 · 2015 · ходовая', title: 'Уводило в сторону после ям', text: 'Заменили рычаги и опоры, выставили геометрию на своём стенде, отдали протокол «до» и «после».', days: '2 дня', sum: '27 800 ₽' }
+];
+
+const MODELS = ['1 серия', '3 серия', '5 серия', '7 серия', 'X1 / X2', 'X3 / X4', 'X5 / X6', 'M-серия'];
+const GENS = {
+  '1 серия': ['E87 (2004–2011)', 'F20 (2011–2019)', 'F40 (2019–)'],
+  '3 серия': ['E90 / E91 (2005–2012)', 'F30 / F31 (2011–2019)', 'G20 (2018–)'],
+  '5 серия': ['E60 (2003–2010)', 'F10 (2010–2017)', 'G30 (2017–)'],
+  '7 серия': ['E65 (2001–2008)', 'F01 (2008–2015)', 'G11 (2015–)'],
+  'X1 / X2': ['E84 (2009–2015)', 'F48 (2015–2022)'],
+  'X3 / X4': ['E83 (2003–2010)', 'F25 (2010–2017)', 'G01 (2017–)'],
+  'X5 / X6': ['E70 / E71 (2006–2013)', 'F15 / F16 (2013–2018)', 'G05 / G06 (2018–)'],
+  'M-серия': ['E-кузова', 'F-кузова', 'G-кузова']
+};
+const SLOTS = [
+  { label: '09:30', busy: false }, { label: '11:00', busy: false }, { label: '12:30', busy: true },
+  { label: '14:00', busy: false }, { label: '16:00', busy: false }, { label: '18:30', busy: true }
+];
+const FAQ = [
+  { q: 'Что взять с собой на диагностику?', a: 'Второй ключ, сервисную книжку или историю обслуживания, если она есть, и документы на автомобиль. Если неисправность плавающая — запишите, при каких условиях она появляется: на холодную, на скорости, после стоянки.' },
+  { q: 'Сколько занимает диагностика?', a: 'Компьютерная — 40–60 минут, поиск по симптому — до трёх часов. Есть зона ожидания; если работа затягивается, заранее договоримся, когда забрать машину.' },
+  { q: 'Оригинал или аналог?', a: 'Предлагаем оба варианта с ценой и сроком поставки и объясняем, где аналог уместен, а где советуем только оригинал. Решение за владельцем, фиксируем его в заказ-наряде.' },
+  { q: 'Как работает гарантия 2 года?', a: 'Гарантия — 2 года или 20 000 км на работы и на детали, поставленные нами. Условия печатаются в заказ-наряде. Если в течение срока проблема повторилась по нашей части, переделываем без доплаты.' },
+  { q: 'Можно ли оплатить картой и нужен ли документ?', a: 'Да, картой, переводом или наличными. На каждую работу выдаём заказ-наряд и чек — они же основание для гарантии.' },
+  { q: 'Вы официальный дилер BMW?', a: 'Нет. WCG Technology — независимая мастерская, мы не связаны с BMW AG и не представляем марку. Мы специализируемся на ремонте автомобилей BMW и говорим об этом прямо.' }
+];
+
+class Component extends DCLogic {
+  state = {
+    lang: 'ru', model: '3 серия', gen: 'F30 / F31 (2011–2019)', symptom: 'err',
+    cat: 'diag', modal: null, bookOpen: false, svc: 'diag-comp',
+    day: 1, slot: '11:00', name: '', phone: '', note: '', consent: false,
+    sent: false, error: '', policy: false, cookies: true, faq: 0
+  };
+
+  chip(active, extra) {
+    return 'padding: 10px 14px; border-radius: 3px; font-size: 14px; border: 1px solid ' +
+      (active ? '#E2542B' : '#D5D3CC') + '; background: ' + (active ? '#FDEDE7' : '#FFF') +
+      '; color: ' + (active ? '#8A3C1E' : '#43474E') + '; font-weight: ' + (active ? '500' : '400') + ';' + (extra || '');
+  }
+
+  dayList() {
+    const dows = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      out.push({ dow: i === 0 ? 'сегодня' : i === 1 ? 'завтра' : dows[d.getDay()], num: d.getDate() });
+    }
+    return out;
+  }
+
+  byId(id) { return SERVICES.filter((x) => x.id === id)[0]; }
+
+  renderVals() {
+    const s = this.state;
+    const sym = SYMPTOMS.filter((x) => x.id === s.symptom)[0] || SYMPTOMS[0];
+    const matched = sym.ids.map((id) => this.byId(id)).filter(Boolean);
+    const cat = CATS.filter((c) => c.id === s.cat)[0] || CATS[0];
+    const visible = SERVICES.filter((x) => x.cat === cat.id);
+    const modal = s.modal ? this.byId(s.modal) : null;
+    const svcObj = this.byId(s.svc) || SERVICES[0];
+    const days = this.dayList();
+    const busyOn = this.props.showBusySlots !== false;
+    const compact = this.props.compactCatalog !== false;
+    const dayLabel = () => {
+      const d = days[s.day];
+      return d ? d.dow + ', ' + d.num + ' число' : '';
+    };
+
+    return {
+      isEn: s.lang === 'en',
+      setRu: () => this.setState({ lang: 'ru' }),
+      setEn: () => this.setState({ lang: 'en' }),
+      langRuStyle: 'border: none; border-radius: 2px; padding: 4px 9px; font-size: 12px; background: ' + (s.lang === 'ru' ? '#FFF' : 'transparent') + '; color: ' + (s.lang === 'ru' ? '#17191D' : '#6B6E76') + ';',
+      langEnStyle: 'border: none; border-radius: 2px; padding: 4px 9px; font-size: 12px; background: ' + (s.lang === 'en' ? '#FFF' : 'transparent') + '; color: ' + (s.lang === 'en' ? '#17191D' : '#6B6E76') + ';',
+
+      models: MODELS,
+      gens: GENS[s.model] || [],
+      model: s.model,
+      gen: s.gen,
+      setModel: (e) => { const v = e.target.value; this.setState({ model: v, gen: (GENS[v] || [''])[0] }); },
+      setGen: (e) => this.setState({ gen: e.target.value }),
+
+      symptoms: SYMPTOMS.map((x) => ({ label: x.label, style: this.chip(x.id === s.symptom), pick: () => this.setState({ symptom: x.id }) })),
+      matchNote: 'Для ' + s.model + ' ' + (s.gen || '').split(' (')[0] + ' с симптомом «' + sym.label.toLowerCase() + '» обычно начинаем так:',
+      matched: matched.map((x) => ({
+        name: x.name, price: x.price, time: x.time,
+        open: () => this.setState({ modal: x.id })
+      })),
+      bookMatched: () => this.setState({ svc: matched[0].id, bookOpen: true, sent: false, error: '' }),
+
+      cats: CATS.map((c) => ({
+        label: c.label,
+        count: SERVICES.filter((x) => x.cat === c.id).length,
+        style: 'display: flex; gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 3px; font-size: 15px; border: 1px solid ' +
+          (c.id === s.cat ? '#17191D' : 'transparent') + '; background: ' + (c.id === s.cat ? '#17191D' : '#FFF') +
+          '; color: ' + (c.id === s.cat ? '#FFF' : '#43474E') + ';',
+        pick: () => this.setState({ cat: c.id })
+      })),
+      catTitle: cat.label,
+      catNote: cat.note,
+      visibleServices: visible.map((x) => ({
+        name: x.name, short: compact ? x.short : x.short + ' ' + x.works[0] + '.', price: x.price, time: x.time,
+        open: () => this.setState({ modal: x.id }),
+        book: () => this.setState({ svc: x.id, bookOpen: true, sent: false, error: '' })
+      })),
+      cases: CASES,
+
+      faqItems: FAQ.map((f, i) => ({
+        q: f.q, a: f.a, sign: s.faq === i ? '−' : '+', open: s.faq === i,
+        bodyStyle: s.faq === i ? 'font-size: 15px; line-height: 1.6; color: #43474E; padding: 0 0 20px; max-width: 72ch;' : 'display: none;',
+        toggle: () => this.setState({ faq: s.faq === i ? -1 : i })
+      })),
+
+      modalOpen: !!modal,
+      modalTitle: modal ? modal.name : '',
+      modalCat: modal ? (CATS.filter((c) => c.id === modal.cat)[0] || {}).label : '',
+      modalText: modal ? modal.short : '',
+      modalPrice: modal ? modal.price : '',
+      modalTime: modal ? modal.time : '',
+      modalWarranty: modal ? modal.warranty : '',
+      modalWorks: modal ? modal.works : [],
+      closeModal: () => this.setState({ modal: null }),
+      bookModal: () => this.setState({ svc: s.modal, modal: null, bookOpen: true, sent: false, error: '' }),
+      stop: (e) => e.stopPropagation(),
+
+      bookOpen: s.bookOpen,
+      openBook: () => this.setState({ bookOpen: true, sent: false, error: '' }),
+      closeBook: () => this.setState({ bookOpen: false }),
+      svc: s.svc,
+      svcOptions: SERVICES.map((x) => ({ id: x.id, label: x.name + ' · ' + x.price })),
+      setSvc: (e) => this.setState({ svc: e.target.value }),
+      days: days.map((d, i) => ({ dow: d.dow, num: d.num, style: this.chip(i === s.day, ' min-width: 66px; text-align: center; padding: 8px 10px;'), pick: () => this.setState({ day: i }) })),
+      slots: SLOTS.map((o) => ({ label: o.label, busy: o.busy && busyOn })).map((x) => ({
+        label: x.label, busy: x.busy,
+        style: x.busy
+          ? 'padding: 10px 14px; border-radius: 3px; font-size: 14px; border: 1px dashed #D5D3CC; background: #F5F4F1; color: #A9ACB3; text-decoration: line-through; cursor: not-allowed;'
+          : this.chip(x.label === s.slot),
+        pick: () => this.setState({ slot: x.label })
+      })),
+      name: s.name, phone: s.phone, note: s.note, consent: s.consent,
+      setName: (e) => this.setState({ name: e.target.value }),
+      setPhone: (e) => this.setState({ phone: e.target.value }),
+      setNote: (e) => this.setState({ note: e.target.value }),
+      toggleConsent: () => this.setState({ consent: !s.consent }),
+      submit: (e) => {
+        e.preventDefault();
+        if (!s.name.trim()) return this.setState({ error: 'Укажите имя — как к вам обращаться при звонке.' });
+        if (s.phone.replace(/\D/g, '').length < 10) return this.setState({ error: 'Проверьте телефон: нужно 10 цифр после +7.' });
+        if (!s.consent) return this.setState({ error: 'Нужно согласие на обработку имени и телефона.' });
+        this.setState({ sent: true, error: '' });
+      },
+      reset: () => this.setState({ sent: false }),
+      sent: s.sent, notSent: !s.sent, hasError: !!s.error, error: s.error,
+      summary: [
+        { k: 'Услуга', v: svcObj.name },
+        { k: 'Автомобиль', v: s.model + ' · ' + (s.gen || '').split(' (')[0] },
+        { k: 'Дата и время', v: dayLabel() + ', ' + s.slot },
+        { k: 'Телефон', v: s.phone || '—' }
+      ],
+
+      policyOpen: s.policy,
+      openPolicy: () => this.setState({ policy: true }),
+      closePolicy: () => this.setState({ policy: false }),
+      showCookies: s.cookies,
+      acceptCookies: () => this.setState({ cookies: false })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

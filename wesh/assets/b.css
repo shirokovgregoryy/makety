@@ -1,0 +1,59 @@
+
+.storefront .header{padding-inline:40px}
+.storefront .header-main{grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;min-height:0;padding:25px 0 0}
+.storefront .header-main>.wordmark{grid-column:2;grid-row:1;justify-self:center;font-size:clamp(4rem,3rem + 4vw,7rem);letter-spacing:-.07em}
+.masthead-note{grid-column:1;grid-row:1;font-size:.75rem;color:var(--secondary);line-height:1.7;max-width:180px}
+.storefront .header-actions{grid-column:3;grid-row:1;padding:0;gap:20px}
+.storefront .navigation{grid-column:1/-1;grid-row:2;justify-content:center;border-top:1px solid var(--line);margin-top:20px;padding-block:12px;gap:35px;width:100%;font-size:.8125rem}
+.storefront .search-row{padding-top:20px}
+.store-hero{position:relative}
+.store-hero>img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:center 45%}
+.store-hero .hero-original{aspect-ratio:16/8;object-position:center 30%}
+.store-hero-copy{position:absolute;inset:auto auto 55px 6%;color:var(--ink);max-width:450px}
+.store-hero-copy .eyebrow{color:var(--secondary);margin-bottom:18px;font-size:.7rem}
+.store-hero h1{font-family:Prata,Georgia,serif;font-size:clamp(2rem,1rem + 2.4vw,3.2rem);line-height:1.35;letter-spacing:-.025em;margin-bottom:20px}
+.store-hero-copy .text-link{border-bottom-color:currentColor;margin-top:0;color:var(--accent)}
+.store-intro{text-align:center;padding:58px 25px 0}
+.store-intro p{max-width:540px;margin:auto;font-size:.875rem;line-height:1.8}
+.category-section{padding-top:65px;margin-inline:40px}
+.store-section-title{font-family:Prata,Georgia,serif;font-size:1.8rem;letter-spacing:-.03em;text-align:center;margin-bottom:30px}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.category-tile{display:block;text-align:center}
+.category-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--media)}
+.category-media img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out}
+.category-tile:hover img{transform:scale(1.025)}
+.category-tile h3{font-size:.875rem;letter-spacing:.03em;margin-top:17px}
+.category-tile:hover{text-decoration:none}.category-tile:hover h3{text-decoration:underline;text-underline-offset:5px}
+.category-tile .image-label{position:absolute;inset:auto 12px 12px;color:#fff;font-size:.65rem;text-shadow:0 1px 3px #000}
+.storefront .collection{margin-inline:40px;padding-top:85px}
+.storefront .collection-heading{justify-content:center;margin-bottom:15px}.storefront .quiet-note{display:none}
+.storefront .collection-heading h2{font-size:1.8rem}
+.storefront .collection-toolbar{position:relative;justify-content:center}
+.storefront .results-count{position:absolute;right:0}
+.storefront .product-grid{gap:20px}
+.storefront .product-meta{text-align:center;padding-top:18px}
+.storefront .product-name{margin-inline:auto;font-size:.8125rem}
+.storefront .product-brand{font-size:.6875rem;letter-spacing:.07em;text-transform:uppercase}
+.storefront .product-details{font-size:.7rem}
+.storefront .demo-note{text-align:center}
+.storefront .detail-copy .demo-note{text-align:start}
+.storefront .favorite{background:var(--paper);color:var(--ink);filter:none;width:32px;height:32px;top:auto;bottom:10px;right:10px}
+.storefront .favorite[aria-pressed=true] svg{fill:var(--ink)}
+.store-story{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:60px;background:var(--surface);padding:50px;margin-top:90px}
+.store-story-image{height:430px;overflow:hidden}
+.store-story-image img{width:100%;height:100%;object-fit:cover;object-position:65% 45%}
+.store-story-copy{max-width:420px;padding:10px 15px}
+.store-story-copy h2{font-family:Prata,Georgia,serif;font-size:clamp(1.7rem,1rem + 1.3vw,2.4rem);line-height:1.4;letter-spacing:-.025em;margin-bottom:24px}
+.store-story-copy>p{font-size:.875rem;line-height:1.8}
+.brand-strip{padding:65px 40px;text-align:center}
+.brand-strip .eyebrow{margin-bottom:25px}
+.brand-names{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 50px}
+.brand-names span{font-size:1rem;letter-spacing:.05em}
+.storefront .footer{background:var(--footer)}
+@media(max-width:1100px){.storefront .header-actions{gap:14px}.storefront .header-actions span{display:none}.storefront .header-actions svg{display:block}.store-hero>img{aspect-ratio:16/10}.store-hero-copy{bottom:35px}.store-story{gap:30px;padding:35px}.store-story-image{height:400px}}
+@media(max-width:700px){.storefront .header{padding-inline:20px}.storefront .header-main{grid-template-columns:30px 1fr auto;padding:22px 0;gap:10px}.storefront .header-main>.wordmark{grid-column:2;grid-row:1;font-size:2.6rem;justify-self:start}.storefront .mobile-menu{grid-column:1;grid-row:1}.masthead-note{display:none}.storefront .header-actions{grid-column:3;grid-row:1;gap:12px}.storefront .navigation{grid-column:1/-1;grid-row:2;margin-top:10px;padding-block:15px 0;justify-content:start;gap:0}.storefront .navigation a{flex-basis:33.333%}.storefront .search-row{padding-top:0}.store-hero>img,.store-hero .hero-original{aspect-ratio:4/5;object-position:62% 50%}.store-hero-copy{inset:auto 24px 24px;max-width:75%}.store-hero h1{font-size:1.8rem;line-height:1.4;margin-bottom:15px}.store-hero-copy .eyebrow{font-size:.625rem;margin-bottom:12px}.store-hero-copy .text-link{font-size:.75rem}.store-intro{padding-top:35px}.store-intro p{font-size:.8125rem}.category-section{padding-top:40px;margin-inline:20px}.store-section-title{font-size:1.5rem;margin-bottom:25px}.category-grid{gap:8px}.category-media{aspect-ratio:3/4}.category-tile h3{font-size:.75rem;letter-spacing:0;margin-top:10px}.category-tile .image-label{font-size:.5rem;inset:auto 5px 5px}.storefront .collection{margin-inline:20px;padding-top:50px}.storefront .collection-heading h2{font-size:1.5rem}.storefront .product-grid{gap:25px 8px}.storefront .product-name{font-size:.75rem}.storefront .product-brand{font-size:.625rem;letter-spacing:.035em}.store-story{margin-top:55px;padding:25px 20px 35px;grid-template-columns:1fr;gap:25px}.store-story-image{height:auto;aspect-ratio:4/3}.store-story-copy{padding:0}.store-story-copy h2{font-size:1.6rem}.brand-strip{padding:40px 20px}.brand-names{gap:18px 25px}.brand-names span{font-size:.8125rem}.storefront .detail-copy .demo-note{text-align:start}}
+@media(prefers-reduced-motion:reduce){.category-media img{transition:none}.category-tile:hover img{transform:none}}
+
+
+.storefront .filters button[aria-pressed="true"],
+.storefront .text-link { color: var(--accent); border-color: currentColor; }

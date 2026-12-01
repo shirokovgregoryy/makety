@@ -1,0 +1,26 @@
+:root {
+  /* Light tones from the stone and cream fleece in the supplied photos. */
+  --paper: #fdfbf8;
+  --surface: #f5f0e9;
+  --line: #e1d7cc;
+  --media: #ede4d9;
+  --campaign-deep: #e6d9ca;
+  --ink: #2f231a;
+  --secondary: #625044;
+  --accent: #664930;
+  --control: #7f6856;
+  --primary-hover: #4c311d;
+
+  --media-ink: var(--ink);
+  --focus: var(--accent);
+  --footer: var(--surface);
+  --edit: var(--surface);
+  --campaign-light: var(--surface);
+  --campaign-stone: var(--media);
+
+  /* Names used in the early draft. */
+  --page: var(--paper);
+  --muted: var(--secondary);
+  --panel: var(--surface);
+  --gold: var(--accent);
+}

@@ -89,7 +89,7 @@ function detail(p) {
     <p>${p.brand || p.group} · ${p.color}</p><p class="price">${money(p.price)}</p>
     <p class="label">Выбрать размер</p><div class="sizes">${sizeButtons(p)}</div>
     <button class="under" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Убрать из избранного' : 'В избранное'}</button>
-    <p class="muted">Размеры и цена приведены для примерки интерфейса.</p>`);
+    <a class="under" href="help.html#sizes">Замеры и состояние вещей</a><p class="muted">Размеры и цена приведены для примерки интерфейса.</p>`);
 }
 function thumbnail(p) { return '<span class="thumb">' + media(p.front) + '</span>'; }
 function showCart() {
@@ -117,26 +117,24 @@ function openPanel(type) {
   if (type === 'saved') return panel('Избранное', saved.size ? [...saved].map(id => {
     const p = find(id); return `<div class="row">${thumbnail(p)}<div><button class="under" data-detail="${id}">${p.name}</button><p>${money(p.price)}</p><button data-unsave="${id}">Убрать</button></div></div>`;
   }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p>');
-  if (type === 'menu') return panel('Меню', '<nav class="menu-list">' + groups.map(g => `<a href="#catalog" data-group="${g}">${g === 'Все' ? 'Коллекции' : g}</a>`).join('') + '<a data-jump href="#editorial">Editorial</a><button data-panel="search">Поиск</button><button data-panel="saved">Избранное (' + saved.size + ')</button></nav>');
+  if (type === 'menu') return panel('Меню', '<nav class="menu-list">' + groups.map(g => `<a href="#catalog" data-group="${g}">${g === 'Все' ? 'Коллекции' : g}</a>`).join('') + '<a data-jump href="#editorial">Editorial</a><a href="about.html">О нас</a><button data-panel="saved">Избранное (' + saved.size + ')</button></nav>');
   if (type === 'filters') {
     panel('Фильтры', `<form id="filter-form" class="fields"><label>Размер<select name="size">${options(['',...new Set(products.flatMap(p => p.sizes))],sizeFilter)}</select></label><label>Цвет<select name="color">${options(['',...new Set(products.map(p => p.color))],colorFilter)}</select></label><button class="primary">Показать вещи</button><button type="button" class="under" data-clear-filters>Сбросить фильтры</button></form>`);
     return;
   }
-  panel('Поиск','<form id="search-form" class="fields"><label>Название, бренд или цвет<input type="search" name="query" autocomplete="off"></label><button class="primary">Найти</button></form>');
-  const input = body.querySelector('input');
-  input.value = query; input.focus();
+
 }
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (!['search-form','footer-search','filter-form'].includes(form.id)) return;
+  if (!['header-search','footer-search','filter-form'].includes(form.id)) return;
   event.preventDefault();
   const data = new FormData(form);
-  if (form.id !== 'filter-form') { category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('query').trim(); }
+  if (form.id !== 'filter-form') { category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('q').trim(); }
   else { sizeFilter = data.get('size'); colorFilter = data.get('color'); }
   renderCatalog();
   if (drawer.open) drawer.close();
   get('catalog').scrollIntoView();
-  if (form.id === 'footer-search') get('catalog').querySelector('h2').focus({preventScroll:true});
+  if (form.id !== 'filter-form') get('catalog').querySelector('h2').focus({preventScroll:true});
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
@@ -172,5 +170,6 @@ document.querySelectorAll('button[data-cols]').forEach(b => b.addEventListener('
 const phone = matchMedia('(max-width:680px)');
 phone.addEventListener('change', () => { if (!userSetColumns) columns(phone.matches ? 2 : 4); });
 columns(phone.matches ? 2 : 4);
+query = new URLSearchParams(location.search).get('q')?.trim() || '';
 renderCatalog(); sync();
 

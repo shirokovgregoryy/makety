@@ -1,0 +1,148 @@
+/* Shared rhythm for the three storefronts under review. */
+.reviewed {
+  --page-edge: clamp(16px, 4vw, 64px);
+  --section-gap: clamp(48px, 7vw, 104px);
+}
+
+.reviewed h1,
+.reviewed .collection-heading h2 {
+  font-family: Prata, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: -.035em;
+}
+
+.reviewed h1 { font-size: clamp(1.75rem, 1.25rem + 2.25vw, 3.5rem); }
+.reviewed .collection-heading h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); }
+.reviewed .filters button { min-height: 44px; }
+.reviewed .product-meta { text-align: start; padding-inline: 0; }
+.reviewed .product-name { margin-inline: 0; text-align: start; font-size: .875rem; }
+.reviewed .product-brand { text-transform: none; letter-spacing: 0; font-size: .75rem; }
+.reviewed .product-meta .product-details,
+.reviewed .product-meta .product-price { display: none; }
+.reviewed .favorite {
+  inset: 8px 8px auto auto;
+  width: 40px;
+  height: 40px;
+  background: var(--paper);
+  color: var(--ink);
+  filter: none;
+}
+.reviewed .favorite[aria-pressed="true"] svg { fill: currentColor; }
+.reviewed .footer-main h3 { font-weight: 500; }
+
+/* А. A campaign frame and a garment study share a baseline. */
+.editorial .header-main {
+  align-items: center;
+  min-height: 86px;
+  padding-block: 16px;
+}
+.editorial .opening {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(16px, 3vw, 48px);
+  margin-inline: var(--page-edge);
+}
+.editorial .opening figure { margin: 0; }
+.editorial .opening-frame {
+  aspect-ratio: 2 / 1;
+  align-content: end;
+  justify-items: start;
+  padding: clamp(12px, 2vw, 24px);
+  text-align: start;
+}
+.editorial .opening img { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.editorial .opening figcaption { margin-block-start: 10px; font-size: .75rem; color: var(--secondary); }
+.editorial .opening-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 24px var(--page-edge) 0;
+}
+.editorial .opening-copy .text-link { margin: 0; }
+.editorial .collection,
+.editorial .selection-story { padding-block-start: var(--section-gap); }
+.editorial .selection-story .story-image { padding-block-start: 0; }
+.editorial .selection-story .story-detail { align-self: center; }
+.editorial .collection, .editorial .about { margin-inline: var(--page-edge); }
+.editorial .about { padding-block: var(--section-gap); }
+
+/* Б. The home page starts with three category entrances. */
+.reviewed.storefront .header { padding-inline: var(--page-edge); }
+.reviewed.storefront .header-main { padding-block-start: 14px; }
+.reviewed.storefront .header-main > .wordmark {
+  font-size: clamp(2rem, 1.3rem + 3vw, 4.5rem);
+}
+.reviewed.storefront .navigation { margin-block-start: 10px; }
+.reviewed.storefront .category-section {
+  margin-inline: var(--page-edge);
+  padding-block-start: clamp(20px, 3vw, 44px);
+}
+.reviewed.storefront .category-section h1 { text-align: start; margin-block-end: 20px; }
+.reviewed.storefront .category-grid { grid-template-columns: 1fr 1fr .72fr; gap: 12px; }
+.reviewed.storefront .category-media { aspect-ratio: auto; height: clamp(260px, 31vw, 410px); }
+.reviewed.storefront .category-media img { object-position: center 30%; }
+.reviewed.storefront .category-tile { text-align: start; }
+.reviewed.storefront .category-tile h2 { font-size: .875rem; margin-block: 0 9px; }
+.reviewed.storefront .category-tile:hover h2 { text-decoration: underline; text-underline-offset: .3em; }
+.reviewed.storefront .collection { margin-inline: var(--page-edge); padding-block-start: var(--section-gap); }
+.reviewed.storefront .collection-heading,
+.reviewed.storefront .collection-toolbar { justify-content: start; }
+.reviewed.storefront .store-story { margin-block-start: var(--section-gap); }
+.reviewed.storefront .store-story-image { height: auto; aspect-ratio: 4 / 3; }
+.reviewed.storefront .store-story-image img { object-position: center 28%; }
+.reviewed.storefront .brand-strip { padding-block: 44px; }
+
+/* В. The catalog leads. The editorial spread follows the product grid. */
+.reviewed.curated .collection { padding: clamp(32px, 5vw, 72px) var(--page-edge) var(--section-gap); }
+.reviewed.curated .collection-toolbar { margin-block: 16px 22px; }
+.reviewed.curated .collection-heading { align-items: end; }
+.reviewed.curated .collection-heading p { color: var(--secondary); font-size: .8125rem; }
+.reviewed.curated .quick-view { width: 40px; height: 40px; }
+.reviewed.curated .one-thing {
+  padding: var(--section-gap) var(--page-edge);
+  background: var(--surface);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+}
+.reviewed.curated .one-image { width: min(100%, 360px); justify-self: center; }
+.reviewed.curated .one-copy h2 {
+  font: 400 clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem)/1.25 Prata, Georgia, serif;
+  text-transform: none;
+  letter-spacing: -.028em;
+}
+
+@media (max-width: 760px) {
+  .editorial .opening { gap: 10px; }
+  .editorial .opening-frame { aspect-ratio: 1; }
+  .editorial .opening figcaption { font-size: .6875rem; }
+  .editorial .opening-copy { margin-block-start: 16px; }
+  .reviewed.storefront .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+  .reviewed.storefront .category-media { height: auto; aspect-ratio: 4 / 5; }
+  .reviewed.storefront .category-tile:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    border-block-start: 1px solid var(--line);
+    padding-block-start: 12px;
+  }
+  .reviewed.storefront .category-tile:last-child .category-media { aspect-ratio: 2 / 1; }
+  .reviewed.storefront .category-tile:last-child h2 { margin: 0; }
+  .reviewed.storefront .category-tile:last-child .media-placeholder { padding: 8px; }
+  .reviewed.curated .collection-heading { display: block; }
+  .reviewed.curated .collection-heading p { margin-block-start: 8px; }
+  .reviewed.curated .one-thing { grid-template-columns: 1fr; }
+  .reviewed.curated .one-image { width: min(78%, 320px); justify-self: start; }
+  .reviewed.curated .one-copy { padding-inline-start: 0; }
+}
+
+@media (max-width: 430px) {
+  .reviewed .favorite, .reviewed.curated .quick-view { width: 36px; height: 36px; }
+  .reviewed .favorite { inset: 4px 4px auto auto; }
+  .reviewed .product-name { font-size: .8125rem; }
+}

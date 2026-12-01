@@ -20,12 +20,14 @@ iframe { border:0; width:100%; min-height:0; flex:1; }
 </style></head><body>
 <header>
 <div class="top"><h1>Типографика «Коллекции»</h1><a class="under" href="../collection/">Открыть исходный макет</a></div>
-<div class="controls"><nav aria-label="Шрифтовые варианты"><a href="#golos">А · Golos Text</a><a href="#lora">Б · Lora</a><a href="#prata">В · Prata</a><a href="#original">Исходный</a></nav>
+<div class="controls"><nav aria-label="Шрифтовые варианты"><a href="#oranienbaum">Oranienbaum + Inter</a><a href="#forum">Forum + Inter</a><a href="#original">Исходный</a></nav>
 <label>Раздел <select id="section"><option value="editorial">Выбор редакции</option><option value="cover">Обложка</option><option value="catalog">Каталог</option><option value="about">О бренде</option></select></label></div>
 <p id="note" aria-live="polite"></p></header>
 <iframe id="shop" title="Коллекция в выбранном шрифте"></iframe>
 <script>
 const notes = {
+  oranienbaum:'Oranienbaum · заголовки прописными с небольшим интервалом между буквами. Меню, описания и цены — Inter.',
+  forum:'Forum · заголовки со строчными буквами и лёгкими засечками. Меню, описания и цены — Inter.',
   golos:'Golos Text в заголовках и интерфейсе. Акцент на силуэте вещи и рисунке букв вывески.',
   lora:'Lora в заголовках, Inter в интерфейсе. Мягкие засечки и открытые формы кириллицы.',
   prata:'Prata в заголовках, Golos Text в интерфейсе. Выраженный контраст штрихов и широкие прописные.',
@@ -35,7 +37,7 @@ const frame = document.querySelector('#shop');
 const section = document.querySelector('#section');
 function choose() {
   const key = location.hash.slice(1);
-  const current = Object.hasOwn(notes,key) ? key : 'golos';
+  const current = Object.hasOwn(notes,key) ? key : 'oranienbaum';
   document.querySelector('#note').textContent = notes[current];
   document.querySelectorAll('nav a').forEach(link => link.setAttribute('aria-current',String(link.hash === '#'+current)));
   if (frame.contentDocument) frame.contentDocument.documentElement.dataset.type = current;
@@ -44,7 +46,7 @@ function jump() {frame.contentDocument?.getElementById(section.value)?.scrollInt
 frame.addEventListener('load', () => {
   const css = frame.contentDocument.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('samples.css',location.href).href;
+  css.href = new URL('samples.css?v=2',location.href).href;
   css.onload = () => { frame.contentDocument.fonts.ready.then(jump); };
   frame.contentDocument.head.append(css);
   choose(); jump();

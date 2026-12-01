@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=4">
-  <script defer src="shop.js?v=4"></script>
+  <link rel="stylesheet" href="endings.css?v=5">
+  <script defer src="shop.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
@@ -32,17 +32,27 @@
     </div>
     <p id="criteria" hidden></p><div class="listing grid" id="listing"></div><p id="no-results" hidden>По этому выбору пока нет вещей. <button class="under" id="clear">Сбросить выбор</button></p>
   </section>
-  <section id="about" class="about-store about-panorama" aria-labelledby="about-heading">
-    <h2 id="about-heading">О нас</h2>
-    <div class="about-slot">Фотография для раздела</div>
-    <div class="about-copy"><p>«ВЕЩЬ» — проект магазина европейской одежды. Он вырос из интереса к стоку и секонд-хенду: среди вещей знакомых марок можно найти хороший крой и добротную ткань по доступной цене.</p><a class="under" href="about.html">Подробнее о магазине</a></div>
+  <section id="about" class="about-journal" aria-labelledby="about-heading">
+    <header><h2 id="about-heading">О нас</h2>
+      <p>«ВЕЩЬ» — магазин европейского стока и секонд-хенда. В подборке встречаются спортивный флис, деним и вещи на каждый день. Нас объединяет интерес к хорошему крою и одежде, которую хочется носить долго.</p></header>
+    <nav class="journal-contents" aria-label="Главы о магазине">
+      <a href="about.html#beginnings"><span class="journal-frame">Место для фотографии подборки</span>
+        <span class="chapter-title">С чего всё началось <i aria-hidden="true">↗</i></span></a>
+      <a href="about.html#selection"><span class="journal-frame detail-frame">Место для фотографии детали</span>
+        <span class="chapter-title">Как мы выбираем вещи <i aria-hidden="true">↗</i></span></a>
+    </nav>
   </section>
-  <script>
-    const composition = new URLSearchParams(location.search).get('about');
-    if (composition === 'inset' || composition === 'margin') {
-      document.getElementById('about').classList.replace('about-panorama', 'about-' + composition);
-    }
-  </script>
+  <section class="letters" id="newsletter" aria-labelledby="letters-title">
+    <div><h2 id="letters-title">Письма о новых находках</h2>
+      <p>В рассылке — новые подборки «ВЕЩИ» и короткие заметки о вещах, которые в них вошли.</p></div>
+    <form id="letters-form" aria-label="Подписка на рассылку">
+      <label for="letters-email">Электронная почта</label>
+      <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="mail@example.ru" aria-describedby="letters-info">
+        <button type="submit" disabled>Подписаться</button></div>
+      <small id="letters-info">Пробная форма до запуска рассылки. Адрес не сохраняется.</small>
+      <p id="letters-result" role="status"></p>
+    </form>
+  </section>
 </main>
 <footer class="store-footer">
   <div class="footer-body">

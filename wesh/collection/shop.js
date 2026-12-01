@@ -174,3 +174,14 @@ columns(phone.matches ? 2 : 4);
 query = new URLSearchParams(location.search).get('q')?.trim() || '';
 renderCatalog(); sync();
 
+const lettersForm = document.getElementById('letters-form');
+lettersForm.querySelector('button').disabled = false;
+lettersForm.addEventListener('submit', event => {
+  event.preventDefault();
+  lettersForm.reset();
+  document.getElementById('letters-result').textContent = 'Форма проверена. Подписка откроется вместе с магазином.';
+});
+lettersForm.addEventListener('input', () => {
+  document.getElementById('letters-result').textContent = '';
+});
+

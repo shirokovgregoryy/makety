@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
+  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css">
+  <script defer src="shop.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalog">К каталогу</a>
+<header class="mast sticky top-0 grid items-center">
+  <nav aria-label="Основная навигация" class="wide flex items-center"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Все">Коллекции</a><a href="#editorial">Editorial</a></nav>
+  <button class="compact" data-panel="menu">Меню</button>
+  <a href="#cover" class="brand justify-self-center" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a>
+  <div class="tools flex items-center justify-end"><button class="wide" data-panel="search">Поиск</button><button class="wide" data-panel="saved">Избранное (<span data-count="saved">0</span>)</button><button data-panel="cart">Корзина (<span data-count="cart">0</span>)</button></div>
+</header>
+<main>
+  <section id="cover" class="cover relative overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1770644935636-7105430e2e52?w=2200&amp;q=87&amp;fm=jpg" alt="Модель в пальто песочного цвета у Балтийского моря" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover">
+    <div class="cover-type absolute"><h1>Верхний слой</h1><a class="under" href="#catalog" data-group="Все">Смотреть коллекцию</a></div>
+  </section>
+  <section id="editorial" class="section"><div class="section-title flex items-end justify-between"><h2>Выбор редакции</h2><span class="label">Флис и деним</span></div>
+    <div class="edit-grid grid"><figure><img class="look w-full object-cover" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"><figcaption>Прямая линия джинсов и мягкий объём флиса.</figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
+  </section>
+  <section id="catalog" class="section"><div class="section-title flex items-end justify-between"><h2>Коллекция</h2><span class="label">Демонстрационный каталог</span></div>
+    <div class="bar flex flex-wrap items-center">
+      <nav aria-label="Разделы каталога" id="categories" class="flex flex-wrap items-center"></nav>
+      <button id="filters-button" class="label" data-panel="filters">Фильтры +</button>
+      <label class="sort"><span>Сортировка</span> <select id="sort"><option value="default">По подборке</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+      <div class="views flex" role="group" aria-label="Колонок в каталоге"><button data-cols="2" aria-label="2 колонки" aria-pressed="false">2</button><span>/</span><button data-cols="4" aria-label="4 колонки" aria-pressed="true">4</button></div>
+    </div>
+    <p id="criteria" hidden></p><div class="listing grid" id="listing"></div><p id="no-results" hidden>По этому выбору пока нет вещей. <button class="under" id="clear">Сбросить выбор</button></p>
+  </section>
+</main>
+<footer class="flex flex-wrap items-center justify-between"><a href="../album/index.html" class="under">Другой вариант — Альбом вещей</a><p>Фотографии обложки и тренча — <a href="https://unsplash.com/photos/oMVzDzJ-8Wk" class="under">Margo Evardson</a> и <a href="https://unsplash.com/photos/0AKg9Pv7LkI" class="under">Nordgreen</a></p></footer>
+<dialog id="drawer" aria-labelledby="panel-title" closedby="any"><div class="panel-head flex items-center justify-between"><h2 id="panel-title"></h2><form method="dialog"><button autofocus>Закрыть</button></form></div><div id="panel-body"></div></dialog>
+</body></html>

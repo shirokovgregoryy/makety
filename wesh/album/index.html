@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Альбом вещей</title>
+  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="album.css">
+  <script defer src="album.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalog">К каталогу</a>
+<header><a class="brand" href="#top" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a>
+  <nav aria-label="Разделы"><a data-cat="Женское" href="#catalog">Женское</a><a data-cat="Мужское" href="#catalog">Мужское</a><a data-cat="Детское" href="#catalog">Детское</a></nav>
+  <a class="about-link" href="#about">О проекте</a>
+</header>
+<main id="top">
+  <section class="spread" aria-label="Фотоальбом">
+    <figure class="plate"><img id="portrait" src="../photos/05-white-fleece-on-person.svg" alt="Молочная флиска на человеке в тёплом боковом свете" fetchpriority="high"></figure>
+    <div class="leaf">
+      <div class="folio"><span class="label">Альбом вещей</span><span id="counter">01 / 03</span></div>
+      <div class="editorial" aria-live="polite"><h1 id="spread-title">Молочный<br>флис</h1><p id="caption">Тонкий узор на рукаве и высокий воротник на молнии.</p><a id="open-item" class="under" href="#catalog">Рассмотреть вещь</a></div>
+      <div class="footnote"><figure><div class="detail"><img id="texture" src="../photos/05-white-fleece-on-person.svg" alt=""></div><figcaption id="detail-title">Деталь рукава</figcaption></figure>
+      <div class="turn"><button id="prev" aria-label="Предыдущий разворот">←</button><button id="next" aria-label="Следующий разворот">→</button></div></div>
+    </div>
+  </section>
+  <section id="catalog"><div class="section-head"><h2>Указатель вещей</h2><nav aria-label="Фильтр указателя" id="tabs"></nav></div><div id="items" class="items"></div><p id="empty" hidden>Фотографии детских вещей ещё готовятся.</p></section>
+  <section id="about"><h2>О проекте</h2><p>«ВЕЩЬ» — проект магазина европейского стока и секонд-хенда. В альбоме можно рассмотреть силуэт, посадку и детали каждой вещи.</p></section>
+</main>
+<footer><a href="#top">К началу ↑</a><a class="under" href="../collection/index.html">Другой вариант — Коллекция</a></footer>
+<dialog id="item" closedby="any" aria-labelledby="item-title"><div class="dialog-inner"><form method="dialog"><button autofocus>Закрыть</button></form><img id="item-img" alt=""><div><span id="item-brand" class="label"></span><h2 id="item-title"></h2><p id="item-copy"></p></div></div></dialog>
+</body></html>

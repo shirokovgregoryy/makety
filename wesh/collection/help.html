@@ -4,13 +4,27 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Помощь покупателю — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=9">
+  <link rel="stylesheet" href="endings.css?v=10">
   
+  <script defer src="shop.js?v=8"></script>
 </head>
-<body><header class="info-mast"><a href="index.html#catalog">Каталог</a><a class="brand" href="index.html" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a><form class="mini-search" id="header-search" action="index.html#catalog" role="search" aria-label="Поиск в шапке"><input type="search" name="q" aria-label="Поиск по коллекции" placeholder="Найти вещь"><button aria-label="Найти в коллекции">→</button></form></header><main class="info-page"><h1>Помощь покупателю</h1><h2 id="sizes">Как сверить замеры</h2><p>Разложите похожую вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника до низа. У джинсов — ширину пояса и длину по внутреннему шву. Сравните результат с замерами конкретной вещи.</p><h2 id="condition">Состояние</h2><p>В подборку входят новые вещи с бирками и одежда, которую уже носили. В описании каждой вещи будут указаны её состояние и заметные следы носки.</p><h2 id="delivery">Доставка и возврат</h2><p>Мы готовим доставку по России. Способы получения, стоимость и условия возврата появятся здесь перед открытием магазина.</p></main><footer class="sewn-footer">
+<body><header class="mast sticky top-0 grid items-center">
+  <nav class="wide flex items-center" aria-label="Основная навигация"><a data-group="Все" href="index.html#catalog">Каталог</a><a data-group="Женщинам" href="index.html?group=Женщинам#catalog">Женщинам</a><a data-group="Мужчинам" href="index.html?group=Мужчинам#catalog">Мужчинам</a><a href="contacts.html">Контакты</a></nav>
+  <button class="compact" data-panel="menu">Меню</button>
+  <a href="index.html" class="brand justify-self-center" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
+  <div class="tools flex items-center justify-end">
+    <button class="action-icon" popovertarget="search-panel" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <button class="action-icon" data-panel="profile" aria-label="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></button>
+    <button class="action-icon" data-panel="cart" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7.5h14l1 13H4l1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-total" data-count="cart" hidden></span></button>
+  </div>
+  <section id="search-panel" popover aria-label="Поиск по каталогу">
+    <form id="header-search" action="index.html#catalog" role="search"><input type="search" name="q" placeholder="Название, бренд или цвет" aria-label="Название, бренд или цвет" autocomplete="off" autofocus><button>Найти</button></form>
+    <p id="suggest-label">Из подборки</p><div id="suggest-items"></div><span class="sr-label" id="search-status" role="status"></span>
+  </section>
+</header><main class="info-page"><h1>Помощь покупателю</h1><h2 id="sizes">Как сверить замеры</h2><p>Разложите похожую вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника до низа. У джинсов — ширину пояса и длину по внутреннему шву. Сравните результат с замерами конкретной вещи.</p><h2 id="condition">Состояние</h2><p>В подборку входят новые вещи с бирками и одежда, которую уже носили. В описании каждой вещи будут указаны её состояние и заметные следы носки.</p><h2 id="delivery">Доставка и возврат</h2><p>Мы готовим доставку по России. Способы получения, стоимость и условия возврата появятся здесь перед открытием магазина.</p></main><footer class="sewn-footer">
   <div class="sewn-grid">
     <div class="foot-brand"><a href="index.html#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><p>Магазин европейского стока и секонд-хенда</p></div>
-    <nav aria-label="Коллекция"><h2>Коллекция</h2><a href="index.html#catalog">Все вещи</a><a href="index.html#editorial">Выбор редакции</a>
+    <nav aria-label="Каталог"><h2><a href="index.html#catalog">Каталог</a></h2>
     <form class="mini-search" id="footer-search" action="index.html#catalog" role="search" aria-label="Поиск внизу страницы"><input name="q" type="search" placeholder="Найти вещь" aria-label="Название или бренд"><button aria-label="Искать в каталоге">→</button></form></nav>
     <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
     <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
@@ -22,4 +36,5 @@
   <p class="platform-note">* Instagram принадлежит Meta Platforms Inc., деятельность которой по реализации Facebook и Instagram признана экстремистской и запрещена в России.</p>
   <div class="sewn-legal"><span>© 2026 ВЕЩЬ</span><a href="privacy.html">Политика конфиденциальности</a></div>
 </footer>
+<dialog id="drawer" aria-labelledby="panel-title" closedby="any"><div class="panel-head flex items-center justify-between"><h2 id="panel-title"></h2><form method="dialog"><button autofocus>Закрыть</button></form></div><div id="panel-body"></div></dialog>
 </body></html>

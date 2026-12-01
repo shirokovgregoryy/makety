@@ -11,7 +11,7 @@ const products = [
   {id:'beanie', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
   {id:'sneakers', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
   {id:'white', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes, front:photo('05-white-fleece-on-person.svg'), back:{...photo('05-white-fleece-on-person.svg'),crop:[538,252,365],width:960,height:1280}},
-  {id:'trench', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:{src:'https://images.unsplash.com/photo-1579171931975-97962e46be2d?w=1450&q=86&fm=jpg'}, back:{src:'https://images.unsplash.com/photo-1579171931975-97962e46be2d?w=1450&q=86&fm=jpg',crop:[345,120,835],width:1450,height:2175}},
+  {id:'trench', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
   {id:'hoodie', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.svg'), back:photo('02-hoodie-on-person.svg')},
   {id:'taupe', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes, front:photo('06-taupe-fleece-hanger.svg'), back:{...photo('06-taupe-fleece-hanger.svg'),crop:[307,290,410],width:960,height:1280}}
 ];
@@ -38,6 +38,7 @@ function sync() {
   } catch { /* The demo still works in memory when storage is unavailable. */ }
 }
 function media(view, extra = '') {
+  if (!view) return extra ? '' : '<span class="media product-placeholder">Фото готовится</span>';
   let style = '';
   if (view.crop) {
     const [x,y,w] = view.crop, h = w * 4/3;

@@ -128,12 +128,15 @@ function openPanel(type) {
 }
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (!['search-form','filter-form'].includes(form.id)) return;
+  if (!['search-form','footer-search','filter-form'].includes(form.id)) return;
   event.preventDefault();
   const data = new FormData(form);
-  if (form.id === 'search-form') { category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('query').trim(); }
+  if (form.id !== 'filter-form') { category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('query').trim(); }
   else { sizeFilter = data.get('size'); colorFilter = data.get('color'); }
-  renderCatalog(); drawer.close(); get('catalog').scrollIntoView();
+  renderCatalog();
+  if (drawer.open) drawer.close();
+  get('catalog').scrollIntoView();
+  if (form.id === 'footer-search') get('catalog').querySelector('h2').focus({preventScroll:true});
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
@@ -170,3 +173,4 @@ const phone = matchMedia('(max-width:680px)');
 phone.addEventListener('change', () => { if (!userSetColumns) columns(phone.matches ? 2 : 4); });
 columns(phone.matches ? 2 : 4);
 renderCatalog(); sync();
+

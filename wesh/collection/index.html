@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=1">
-  <script defer src="shop.js"></script>
+  <link rel="stylesheet" href="endings.css?v=2">
+  <script defer src="shop.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
@@ -23,7 +23,7 @@
   <section id="editorial" class="section"><div class="section-title flex items-end justify-between"><h2>Выбор редакции</h2><span class="label">Флис и деним</span></div>
     <div class="edit-grid grid"><figure class="look-sheet"><div class="look-window"><img class="look" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"></div><figcaption><span>Флис на молнии и прямые джинсы</span><small>The North Face · образ целиком</small></figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
   </section>
-  <section id="catalog" class="section"><div class="section-title flex items-end justify-between"><h2>Коллекция</h2><span class="label">Демонстрационный каталог</span></div>
+  <section id="catalog" class="section"><div class="section-title flex items-end justify-between"><h2 tabindex="-1">Коллекция</h2><span class="label">Демонстрационный каталог</span></div>
     <div class="bar flex flex-wrap items-center">
       <nav aria-label="Разделы каталога" id="categories" class="flex flex-wrap items-center"></nav>
       <button id="filters-button" class="label" data-panel="filters">Фильтры +</button>
@@ -32,23 +32,32 @@
     </div>
     <p id="criteria" hidden></p><div class="listing grid" id="listing"></div><p id="no-results" hidden>По этому выбору пока нет вещей. <button class="under" id="clear">Сбросить выбор</button></p>
   </section>
-<section id="about" class="ending note" aria-label="О магазине"><div class="note-layout"><h2>От владелицы</h2><div><blockquote>«Рука словно приносит покупателю ту самую вещь».</blockquote><p>С этого образа началась «ВЕЩЬ». Мы готовим подборку европейского стока и секонд-хенда. Большинство вещей — в одном экземпляре.</p><details><summary>Как сверить замеры</summary><p>Разложите свою вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника. У джинсов — ширину пояса и длину по внутреннему шву.</p></details></div></div></section>
+  <section id="about" class="about-store" aria-labelledby="about-heading">
+    <h2 id="about-heading">О нас</h2>
+    <div class="about-text">
+      <blockquote>«Рука словно приносит покупателю ту самую вещь».</blockquote>
+      <p>Так владелица описывает идею «ВЕЩИ». Мы собираем сток и секонд-хенд из Европы: одежду знакомых марок, которую хочется носить каждый день. Нам важны ткань, состояние и разумная цена.</p>
+      <p>Большинство вещей встречаются в одном экземпляре. Поэтому у каждой будут свои фотографии и замеры.</p>
+    </div>
+  </section>
 </main>
-<footer class="ending-foot note"><div class="foot-line"><a href="#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><nav aria-label="Разделы каталога"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Детям">Детям</a></nav><nav aria-label="Быстрые ссылки"><a href="#editorial">Выбор редакции</a><button data-panel="saved">Избранное</button></nav></div><div class="foot-end"><small>Фото тренча — <a href="https://unsplash.com/photos/0AKg9Pv7LkI">Nordgreen</a></small><a href="#cover">Наверх ↑</a></div></footer>
-<template id="folio-story"><div class="folio-layout"><figure><img src="../photos/06-taupe-fleece-hanger.svg" width="960" height="1280" loading="lazy" alt="Флиска The North Face цвета тауп на вешалке"><figcaption>The North Face · флис с капюшоном</figcaption></figure><div><h2>Как мы выбираем</h2><p>Сначала смотрим на саму вещь: как держит форму капюшон, как проложены швы, как выглядит ткань вблизи.</p><p>В подборке «ВЕЩИ» — европейский сток и секонд-хенд. Состояние и замеры будут указаны для каждого экземпляра.</p><details><summary>Как сверить замеры</summary><p>Разложите свою вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника. У джинсов — ширину пояса и длину по внутреннему шву.</p></details></div></div></template>
-<template id="folio-foot"><div class="folio-foot"><nav aria-label="Разделы каталога"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Детям">Детям</a></nav><nav aria-label="Быстрые ссылки"><a href="#editorial">Выбор редакции</a><button data-panel="saved">Избранное</button></nav></div><div class="folio-sign"><a href="#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><small>Фото тренча — <a href="https://unsplash.com/photos/0AKg9Pv7LkI">Nordgreen</a></small></div></template>
-<template id="guide-story"><div class="guide-layout"><div><h2>О магазине</h2><p>«ВЕЩЬ» собирает одежду европейских марок. Чтобы выбрать вещь онлайн, важно знать, как она сидит и в каком она состоянии.</p></div><div><details open><summary>Что входит в подборку</summary><p>Женская, мужская и детская одежда из стока и секонд-хенда. Среди вещей есть новые, с бирками.</p></details><details><summary>Как сверить замеры</summary><p>Разложите свою вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника. У джинсов — ширину пояса и длину по внутреннему шву.</p></details><details><summary>Что будет в карточке</summary><p>Размер на бирке, фактические замеры, описание состояния и фотографии деталей. Для детской одежды — также возраст и рост.</p></details></div></div></template>
-<template id="guide-foot"><div class="index-foot"><a href="#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><div><p>Каталог</p><nav aria-label="Разделы каталога"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Детям">Детям</a></nav></div><div><p>На сайте</p><nav aria-label="Быстрые ссылки"><a href="#editorial">Выбор редакции</a><button data-panel="saved">Избранное</button></nav></div></div><div class="foot-end"><small>Фото тренча — <a href="https://unsplash.com/photos/0AKg9Pv7LkI">Nordgreen</a></small><a href="#cover">Наверх ↑</a></div></template>
-<script>
-const ending = new URLSearchParams(location.search).get('ending');
-if (['folio', 'guide'].includes(ending)) {
-  for (const [selector, part] of [['#about', 'story'], ['.ending-foot', 'foot']]) {
-    const block = document.querySelector(selector);
-    block.classList.replace('note', ending);
-    block.replaceChildren(document.getElementById(ending + '-' + part).content.cloneNode(true));
-  }
-}
-</script>
+<footer class="store-footer" aria-label="Поиск и помощь покупателю">
+  <div class="footer-body">
+    <form id="footer-search" role="search" aria-labelledby="find-title">
+      <h2 id="find-title"><label for="find-item">Найти вещь</label></h2>
+      <div class="search-line"><input type="search" name="query" id="find-item" placeholder="Название, бренд или цвет"><button type="submit">Найти <span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="footer-guide">
+      <details><summary>Размеры и замеры</summary><p>Разложите похожую вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника до низа. У джинсов — ширину пояса и длину по внутреннему шву.</p></details>
+      <details><summary>Состояние вещей</summary><p>В подборке встречаются новые вещи с бирками и вещи, которые уже носили. В карточке будет указано состояние конкретного экземпляра, а на фотографиях можно будет рассмотреть ткань, швы и бирки.</p></details>
+      <details><summary>Разделы коллекции</summary><nav aria-label="Разделы коллекции"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Детям">Детям</a></nav></details>
+    </div>
+  </div>
+  <div class="footer-base"><a href="#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a>
+    <nav aria-label="Ссылки внизу страницы"><a href="#editorial">Выбор редакции</a><button data-panel="saved">Избранное</button></nav>
+    <small>Фото тренча — <a href="https://unsplash.com/photos/0AKg9Pv7LkI">Nordgreen</a></small>
+  </div>
+</footer>
 <dialog id="drawer" aria-labelledby="panel-title" closedby="any"><div class="panel-head flex items-center justify-between"><h2 id="panel-title"></h2><form method="dialog"><button autofocus>Закрыть</button></form></div><div id="panel-body"></div></dialog>
 </body></html>
 

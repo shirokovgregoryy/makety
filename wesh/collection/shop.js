@@ -118,7 +118,7 @@ function openPanel(type) {
   if (type === 'saved') return panel('Избранное', saved.size ? [...saved].map(id => {
     const p = find(id); return `<div class="row">${thumbnail(p)}<div><button class="under" data-detail="${id}">${p.name}</button><p>${money(p.price)}</p><button data-unsave="${id}">Убрать</button></div></div>`;
   }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p>');
-  if (type === 'menu') return panel('Меню', '<nav class="menu-list">' + groups.map(g => `<a href="#catalog" data-group="${g}">${g === 'Все' ? 'Коллекции' : g}</a>`).join('') + '<a data-jump href="#editorial">Editorial</a><a href="about.html">О нас</a><button data-panel="saved">Избранное (' + saved.size + ')</button></nav>');
+  if (type === 'menu') return panel('Меню', '<nav class="menu-list">' + groups.map(g => `<a href="#catalog" data-group="${g}">${g === 'Все' ? 'Каталог' : g}</a>`).join('') + '<a href="about.html">О нас</a><button data-panel="saved">Избранное (' + saved.size + ')</button></nav>');
   if (type === 'filters') {
     panel('Фильтры', `<form id="filter-form" class="fields"><label>Размер<select name="size">${options(['',...new Set(products.flatMap(p => p.sizes))],sizeFilter)}</select></label><label>Цвет<select name="color">${options(['',...new Set(products.map(p => p.color))],colorFilter)}</select></label><button class="primary">Показать вещи</button><button type="button" class="under" data-clear-filters>Сбросить фильтры</button></form>`);
     return;
@@ -173,5 +173,4 @@ phone.addEventListener('change', () => { if (!userSetColumns) columns(phone.matc
 columns(phone.matches ? 2 : 4);
 query = new URLSearchParams(location.search).get('q')?.trim() || '';
 renderCatalog(); sync();
-
 

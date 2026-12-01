@@ -4,16 +4,16 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=8">
-  <script defer src="shop.js?v=6"></script>
+  <link rel="stylesheet" href="endings.css?v=9">
+  <script defer src="shop.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
 <header class="mast sticky top-0 grid items-center">
-  <nav aria-label="Основная навигация" class="wide flex items-center"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Все">Коллекции</a><a href="#editorial">Editorial</a></nav>
+  <nav aria-label="Основная навигация" class="wide flex items-center"><a href="#catalog" data-group="Женщинам">Женщинам</a><a href="#catalog" data-group="Мужчинам">Мужчинам</a><a href="#catalog" data-group="Все">Каталог</a></nav>
   <button class="compact" data-panel="menu">Меню</button>
   <a href="#cover" class="brand justify-self-center" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a>
-  <div class="tools flex items-center justify-end"><form class="mini-search" id="header-search" action="index.html#catalog" role="search" aria-label="Поиск в шапке"><input type="search" name="q" aria-label="Поиск по коллекции" placeholder="Поиск"><button aria-label="Найти в коллекции">→</button></form><button class="wide" data-panel="saved">Избранное (<span data-count="saved">0</span>)</button><button data-panel="cart">Корзина (<span data-count="cart">0</span>)</button></div>
+  <div class="tools flex items-center justify-end"><form class="mini-search" id="header-search" action="index.html#catalog" role="search" aria-label="Поиск в шапке"><input type="search" name="q" aria-label="Поиск по коллекции" placeholder="Найти вещь"><button aria-label="Найти в коллекции">→</button></form><button class="wide" data-panel="saved">Избранное (<span data-count="saved">0</span>)</button><button data-panel="cart">Корзина (<span data-count="cart">0</span>)</button></div>
 </header>
 <main>
   <section id="cover" class="cover relative overflow-hidden">
@@ -41,10 +41,10 @@
     </div><div class="story-proof">Место для фотографии подборки</div>
   </section>
   <section id="newsletter" class="letter-invite" aria-labelledby="letters-title">
-    <div><h2 id="letters-title">Письма о находках</h2><p>В рассылке — новые подборки «ВЕЩИ» и короткие заметки о вещах, которые в них вошли.</p></div>
+    <h2 id="letters-title">Письма о находках</h2>
     <form id="letters-form" aria-label="Подписка на рассылку">
-      <label for="letters-email">Электронная почта</label>
-      <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="mail@example.ru" aria-describedby="letters-info"><button type="submit" disabled>Подписаться</button></div>
+      <label class="sr-label" for="letters-email">Электронная почта</label>
+      <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled>Подписаться</button></div>
       <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
     </form>
   </section>
@@ -56,11 +56,14 @@
     <form class="mini-search" id="footer-search" action="index.html#catalog" role="search" aria-label="Поиск внизу страницы"><input name="q" type="search" placeholder="Найти вещь" aria-label="Название или бренд"><button aria-label="Искать в каталоге">→</button></form></nav>
     <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
     <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
-    <nav aria-label="Контакты и соцсети"><h2>Контакты и соцсети</h2><a href="contacts.html">Контакты магазина</a><a href="contacts.html#social">Telegram, ВКонтакте и Instagram</a></nav>
+    <section class="footer-contacts" aria-labelledby="contact-title"><h2 id="contact-title"><a href="contacts.html">Контакты</a></h2>
+      <p>Телефон появится к открытию</p>
+      <ul><li>Telegram</li><li>ВКонтакте</li><li>Instagram*</li></ul>
+    </section>
   </div>
+  <p class="platform-note">* Instagram принадлежит Meta Platforms Inc., деятельность которой по реализации Facebook и Instagram признана экстремистской и запрещена в России.</p>
   <div class="sewn-legal"><span>© 2026 ВЕЩЬ</span><a href="privacy.html">Политика конфиденциальности</a></div>
 </footer>
 <script defer src="newsletter.js"></script>
 <dialog id="drawer" aria-labelledby="panel-title" closedby="any"><div class="panel-head flex items-center justify-between"><h2 id="panel-title"></h2><form method="dialog"><button autofocus>Закрыть</button></form></div><div id="panel-body"></div></dialog>
 </body></html>
-

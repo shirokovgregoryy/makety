@@ -4,9 +4,10 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Помощь покупателю — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=12">
+  <link rel="stylesheet" href="endings.css?v=15">
   
   <script defer src="shop.js?v=10"></script>
+  <script defer src="newsletter.js"></script>
 </head>
 <body><header class="mast sticky top-0 grid items-center">
   <nav class="wide flex items-center" aria-label="Основная навигация"><a data-group="Все" href="catalog.html#catalog">Каталог</a><a data-group="Женщинам" href="catalog.html?group=Женщинам#catalog">Женщинам</a><a data-group="Мужчинам" href="catalog.html?group=Мужчинам#catalog">Мужчинам</a><a href="contacts.html">Контакты</a></nav>
@@ -31,9 +32,15 @@
     
     
     <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
-    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
-    <nav aria-label="Каталог"><h2><a href="catalog.html#catalog">Каталог</a></h2>
-    <form class="mini-search" id="footer-search" action="catalog.html#catalog" role="search" aria-label="Поиск внизу страницы"><input name="q" type="search" placeholder="Найти вещь" aria-label="Название или бренд"><button aria-label="Искать в каталоге">→</button></form></nav>
+    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
+    <section id="newsletter" class="footer-newsletter" aria-labelledby="letters-title">
+      <h2 id="letters-title">Письма о находках</h2>
+      <form id="letters-form" aria-label="Подписка на рассылку">
+        <label class="sr-label" for="letters-email">Электронная почта</label>
+        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">→</button></div>
+        <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
+      </form>
+    </section>
   </div>
   <p class="platform-note">* Instagram принадлежит Meta Platforms Inc., деятельность которой по реализации Facebook и Instagram признана экстремистской и запрещена в России.</p>
   <div class="sewn-legal"><span>© 2026 ВЕЩЬ</span><a href="privacy.html">Политика конфиденциальности</a></div>

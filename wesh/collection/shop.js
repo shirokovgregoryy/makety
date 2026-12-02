@@ -209,9 +209,7 @@ if (get('catalog-preview')) {
     `<button type="button" data-preview-group="${group}" aria-controls="catalog-preview">${group}</button>`
   ).join('');
   const rail = get('catalog-preview');
-  const more = get('rail-more');
   const catalogLink = document.querySelector('.catalog-more a');
-  let currentMatches = [];
   function updateArrows() {
     get('rail-prev').disabled = rail.scrollLeft < 2;
     get('rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
@@ -227,30 +225,15 @@ if (get('catalog-preview')) {
   get('rail-next').onclick = () => moveByCard(1);
   rail.addEventListener('scroll', updateArrows, {passive:true});
   new ResizeObserver(updateArrows).observe(rail);
-  more.onclick = () => {
-    const start = rail.children.length;
-    rail.insertAdjacentHTML('beforeend',currentMatches.slice(start).map(card).join(''));
-    const firstNew = rail.children[start];
-    more.hidden = true;
-    catalogLink.hidden = false;
-    if (firstNew) {
-      firstNew.querySelector('button').focus({preventScroll:true});
-      moveTo(firstNew.offsetLeft);
-    }
-    updateArrows();
-  };
   function renderPreview(group) {
     const matching = group === 'Все' ? products : products.filter(p => p.group === group);
     const selected = matching.slice(0, 6);
     get('catalog-preview').innerHTML = selected.map(card).join('');
-    currentMatches = matching;
-    more.hidden = selected.length >= matching.length;
-    catalogLink.hidden = !more.hidden;
     rail.scrollLeft = 0;
     updateArrows();
     previewFilters.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.dataset.previewGroup === group)));
-    document.querySelector('.catalog-more a').href = group === 'Все'
+    catalogLink.href = group === 'Все'
       ? 'catalog.html' : 'catalog.html?group=' + encodeURIComponent(group) + '#catalog';
   }
   previewFilters.addEventListener('click', event => {

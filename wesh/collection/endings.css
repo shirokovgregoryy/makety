@@ -41,6 +41,7 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 .house-story { margin:var(--story-gap) var(--gutter); scroll-margin-top:76px; }
 .house-story > h2 { font-size:clamp(36px,4vw,56px); line-height:.95; margin:0 0 clamp(28px,4vw,60px); }
 .story-spread { display:grid; grid-template-columns:1fr 3fr; gap:clamp(20px,4vw,68px); }
+.mast a.brand:hover, .sewn-footer a.brand:hover { text-decoration:none; }
 .sewn-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
 .story-prose { max-width:850px; }
 .story-intro { max-width:24ch; font:400 clamp(24px,2.3vw,36px)/1.03 Forum,Georgia,serif; }

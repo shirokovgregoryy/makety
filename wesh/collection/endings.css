@@ -122,7 +122,7 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 
 /* Collection photography, captions and chapter spacing */
 :root { --chapter-gap:clamp(96px,11vw,176px); }
-.section-title h2,.lookbook-head h2,.capsule h2 { font-size:clamp(28px,3vw,42px); }
+.section-title :is(h1,h2) { font-size:clamp(28px,3vw,42px); }
 #catalog,#editorial { padding-top:var(--chapter-gap); }
 #catalog .section-title { justify-content:center; margin-bottom:clamp(28px,4vw,64px); }
 #catalog-total { position:absolute; right:var(--gutter); }
@@ -141,18 +141,11 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 .look-window .look { max-width:none; width:159.44%; height:auto; top:0; left:0; }
 .edit-items { gap:clamp(18px,2vw,36px) clamp(18px,3vw,54px); width:88%; max-width:570px; justify-self:center; }
 .fashion-chapter { margin:var(--chapter-gap) var(--gutter) 0; }
-.lookbook-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-.rail-controls { display:flex; }
-.rail-controls button { width:42px; height:42px; font-size:18px; }
-#lookbook-rail { position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:46%; gap:clamp(10px,1.3vw,20px); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
-#lookbook-rail figure { min-width:0; scroll-snap-align:start; }
-#lookbook-rail figure button { width:100%; display:block; }
-#lookbook-rail img { width:100%; aspect-ratio:4/5; object-fit:cover; }
-#lookbook-rail figcaption { font-size:12px; margin:9px 0; }
-.capsule > figure { width:min(48%,520px); margin:0 auto clamp(34px,5vw,80px); }
-.capsule > figure img { width:100%; }
-.capsule > figure figcaption { margin-top:12px; color:var(--ink); }
-.capsule-items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); width:min(100%,1050px); margin-inline:auto; }
+.capsule { margin-inline:0; }
+.capsule > figure { margin:0 0 clamp(34px,5vw,80px); }
+.capsule > figure img { display:block; width:100%; height:calc(100svh - var(--mast-height)); object-fit:cover; object-position:50% 40%; }
+
+.capsule-items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); width:min(calc(100% - 2 * var(--gutter)),1050px); margin-inline:auto; }
 .letter-invite { margin:var(--chapter-gap) var(--gutter) clamp(40px,5vw,80px); grid-template-columns:1fr 1fr; }
 .letter-invite h2 { font-size:clamp(23px,2vw,30px); }
 .letters-line { margin:0 0 4px; }
@@ -164,7 +157,7 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 .sewn-footer .mini-search { max-width:none; margin-top:1px; }
 .sewn-footer .mini-search input { font-size:14px; }
 .footer-contacts ul { display:flex; flex-wrap:wrap; gap:3px 12px; }
-.sewn-footer .foot-brand { margin:10px var(--gutter) 24px; display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
+.sewn-footer .foot-brand { margin:0 var(--gutter); padding-top:clamp(32px,4vw,60px); display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
 .foot-brand p { margin:0; max-width:none; font-size:12px; }
 .full-story .about-cover { position:relative; display:grid; place-items:center; min-height:clamp(220px,36vw,490px); background:#e9e3d9; }
 .about-cover span { position:absolute; bottom:16px; font-size:11px; color:var(--sub); }
@@ -178,8 +171,7 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
  #catalog-total { position:static; }
  .edit-grid { grid-template-columns:1fr; gap:28px; }
  .edit-items { width:100%; }
- #lookbook-rail { grid-auto-columns:82%; }
- .capsule > figure { width:76%; }
+
  .letter-invite { grid-template-columns:1fr; gap:8px; }
  .sewn-footer .mini-search input { font-size:16px; }
  .sewn-grid nav[aria-label="Каталог"] { grid-column:1/-1; grid-row:auto; }
@@ -187,3 +179,8 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
  .quick-plus { right:3px; bottom:3px; }
  .listing[data-cols="4"] .card-name,.listing[data-cols="4"] .price { margin-inline-start:0; }
 }
+
+.catalog-more { text-align:center; margin-top:clamp(24px,3.5vw,52px); }
+.catalog-more a { display:inline-block; padding:10px; }
+.catalog-page { padding-bottom:var(--section-gap); }
+.catalog-page #catalog { padding-top:clamp(32px,4vw,64px); }

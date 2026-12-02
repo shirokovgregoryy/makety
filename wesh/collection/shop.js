@@ -122,7 +122,7 @@ function detail(p) {
 }
 function thumbnail(p) { return '<span class="thumb">' + media(p.front) + '</span>'; }
 function showCart() {
-  if (!cart.length) { panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="index.html#catalog">Перейти в каталог</a>'); return; }
+  if (!cart.length) { panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="catalog.html#catalog">Перейти в каталог</a>'); return; }
   const rows = cart.map(({id,size,qty},i) => {
     const p = find(id);
     return `<div class="row">${thumbnail(p)}<div><div class="line"><b>${p.name}</b><span class="price">${money(p.price*qty)}</span></div><p class="muted">Размер ${size}</p>
@@ -166,7 +166,7 @@ document.addEventListener('submit', event => {
   renderCatalog();
   if (drawer.open) drawer.close();
   get('catalog').scrollIntoView();
-  if (form.id !== 'filter-form') get('catalog').querySelector('h2').focus({preventScroll:true});
+  if (form.id !== 'filter-form') get('catalog').querySelector('h1').focus({preventScroll:true});
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
@@ -198,24 +198,15 @@ document.addEventListener('click', event => {
   else if ('clearFilters' in d) { sizeFilter = ''; colorFilter = ''; renderCatalog(); drawer.close(); }
   else if ('checkout' in d) panel('Оформление', '<p>Вы дошли до конца демонстрационного заказа. Заказ не отправлен, оплата не требуется.</p><button data-panel="cart" class="primary">Вернуться в корзину</button>');
 });
-if (onCatalogPage) {
-  get('categories').innerHTML = groups.map(g => `<button class="label" data-group="${g}">${g}</button>`).join('');
-  const rail = get('lookbook-rail');
-  function updateRail() {
-    get('rail-prev').disabled = rail.scrollLeft < 2;
-    get('rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-  }
-  function stepRail(direction) {
-    const distance = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-    rail.scrollBy({left:direction * distance, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  }
-  get('rail-prev').onclick = () => stepRail(-1);
-  get('rail-next').onclick = () => stepRail(1);
-  rail.addEventListener('scroll', updateRail, {passive:true});
-  new ResizeObserver(updateRail).observe(rail);
-  updateRail();
+if (get('catalog-preview')) {
+  const params = new URLSearchParams(location.search);
+  if (params.has('q') || params.has('group')) location.replace('catalog.html' + location.search + '#catalog');
+  get('catalog-preview').innerHTML = ['fleece','hoodie','white','taupe'].map(id => card(find(id))).join('');
   get('capsule-items').innerHTML = ['taupe','white','fleece'].map(id => card(find(id))).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
+}
+if (onCatalogPage) {
+  get('categories').innerHTML = groups.map(g => `<button class="label" data-group="${g}">${g}</button>`).join('');
   get('sort').onchange = renderCatalog;
   get('clear').onclick = () => reset();
   let userSetColumns = false;

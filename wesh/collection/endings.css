@@ -243,3 +243,30 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
  .category-tile { aspect-ratio:2/3; }
  .category-tile span { left:5%; bottom:6%; padding:3px 5px; max-width:90%; }
 }
+
+/* Share the image and caption tracks so both sides end on the same edge. */
+@media (min-width:681px) {
+ .edit-grid {
+   width:min(88%,1000px); margin-inline:auto; align-items:stretch;
+   grid-template-columns:minmax(0,3fr) minmax(0,5fr);
+   column-gap:clamp(40px,6vw,92px); row-gap:0;
+ }
+ .look-sheet,.edit-items,.edit-items .card { grid-template-rows:subgrid; }
+ .look-sheet,.edit-items { grid-row:1 / span 6; }
+ .look-sheet { grid-column:1; }
+ .edit-items { grid-column:2; gap:0 clamp(18px,2vw,32px); }
+ .edit-items .card { display:grid; grid-row:span 3; grid-template-columns:auto 1fr; align-items:start; row-gap:0; }
+ .edit-items .frame,.edit-items .card-name { grid-column:1/-1; }
+ .edit-items .card-name { justify-self:start; margin:9px 0 2px; }
+ .edit-items .price { margin-left:0; }
+ .edit-items .swatch { align-self:center; }
+ .edit-items .card:nth-child(n+3) .frame { margin-top:clamp(20px,2.5vw,36px); }
+ .look-window { grid-row:1 / span 4; aspect-ratio:auto; min-height:0; }
+ .look-window .look { height:100%; object-fit:cover; object-position:left center; }
+ .look-sheet figcaption { grid-row:5 / span 2; }
+}
+@media (max-width:680px) {
+ .edit-grid { gap:36px; }
+ .look-sheet { width:min(88%,340px); }
+ .edit-items { max-width:460px; gap:24px 18px; }
+}

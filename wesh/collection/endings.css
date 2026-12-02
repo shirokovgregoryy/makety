@@ -140,7 +140,7 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 .edit-items { gap:var(--grid-gap); width:100%; }
 .fashion-chapter { margin:var(--chapter-gap) var(--gutter) 0; }
 .capsule { margin-inline:0; }
-.capsule > figure { margin:0 0 clamp(34px,5vw,80px); }
+.capsule > figure { position:relative; margin:0; }
 
 .capsule-items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); width:min(calc(100% - 2 * var(--gutter)),1050px); margin-inline:auto; }
 
@@ -190,7 +190,10 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
 .home-main .capsule figcaption { padding-inline:0; }
 .home-main > :is(#catalog,#editorial) { padding-block:0; }
 .capsule-placeholder { width:100%; aspect-ratio:3/1; max-height:54svh; background:#e9e3d9; }
-.capsule figcaption { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding-inline:var(--gutter); margin-top:12px; color:var(--ink); }
+.capsule figcaption { position:absolute; inset:auto 0 clamp(18px,3vw,44px); display:grid; justify-items:center; gap:9px; margin:0; text-align:center; font-size:12px; line-height:1.5; color:var(--ink); }
+#capsule-products { scroll-margin-top:var(--mast-height); }
+.capsule-link { margin:0; padding:clamp(18px,2.2vw,32px) 0; font-size:12px; }
+.capsule-link a,.capsule figcaption a { text-underline-offset:3px; }
 .preview-bar,#preview-categories { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px clamp(16px,2vw,32px); }
 .preview-bar { justify-content:space-between; margin-bottom:18px; }
 .preview-bar button { min-height:40px; }

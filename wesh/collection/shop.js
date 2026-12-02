@@ -80,10 +80,12 @@ searchPanel.addEventListener('toggle', event => {
   }
 });
 showSuggestions();
+const arrivalIds = ['white','hoodie','taupe'];
+let newArrivals = new URLSearchParams(location.search).get('edit') === 'new';
 function renderCatalog() {
   let result = products.filter(p => (category === 'Все' || p.group === category) &&
     (!sizeFilter || p.sizes.includes(sizeFilter)) && (!colorFilter || p.color === colorFilter) &&
-    matchesQuery(p, query));
+    matchesQuery(p, query) && (!newArrivals || arrivalIds.includes(p.id)));
   if (get('sort').value !== 'default') {
     const direction = get('sort').value === 'asc' ? 1 : -1;
     result.sort((a,b) => direction * (a.price-b.price));
@@ -91,14 +93,14 @@ function renderCatalog() {
   get('catalog-total').textContent = 'Моделей в макете: ' + result.length;
   get('listing').innerHTML = result.map(card).join('');
   get('no-results').hidden = result.length > 0;
-  const criteria = [query && 'Поиск «' + query + '»',sizeFilter && 'Размер ' + sizeFilter,colorFilter].filter(Boolean);
+  const criteria = [newArrivals && 'Новые поступления', query && 'Поиск «' + query + '»',sizeFilter && 'Размер ' + sizeFilter,colorFilter].filter(Boolean);
   get('criteria').textContent = criteria.join(' · ');
   get('criteria').hidden = !criteria.length;
   get('filters-button').textContent = (sizeFilter || colorFilter) ? 'Фильтры (' + [sizeFilter,colorFilter].filter(Boolean).length + ')' : 'Фильтры +';
   get('categories').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === category)));
 }
 function reset(group = 'Все') {
-  category = group; sizeFilter = ''; colorFilter = ''; query = '';
+  newArrivals = false; category = group; sizeFilter = ''; colorFilter = ''; query = '';
   renderCatalog();
 }
 function columns(n) {
@@ -161,7 +163,7 @@ document.addEventListener('submit', event => {
   event.preventDefault();
   if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
   const data = new FormData(form);
-  if (form.id !== 'filter-form') { category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('q').trim(); }
+  if (form.id !== 'filter-form') { newArrivals = false; category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('q').trim(); }
   else { sizeFilter = data.get('size'); colorFilter = data.get('color'); }
   renderCatalog();
   if (drawer.open) drawer.close();
@@ -206,11 +208,46 @@ if (get('catalog-preview')) {
   previewFilters.innerHTML = previewGroups.map(group =>
     `<button type="button" data-preview-group="${group}" aria-controls="catalog-preview">${group}</button>`
   ).join('');
+  const rail = get('catalog-preview');
+  const more = get('rail-more');
+  const catalogLink = document.querySelector('.catalog-more a');
+  let currentMatches = [];
+  function updateArrows() {
+    get('rail-prev').disabled = rail.scrollLeft < 2;
+    get('rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  }
+  function moveTo(left) {
+    rail.scrollTo({left, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  function moveByCard(direction) {
+    const item = rail.firstElementChild;
+    if (item) moveTo(rail.scrollLeft + direction * (item.offsetWidth + parseFloat(getComputedStyle(rail).columnGap)));
+  }
+  get('rail-prev').onclick = () => moveByCard(-1);
+  get('rail-next').onclick = () => moveByCard(1);
+  rail.addEventListener('scroll', updateArrows, {passive:true});
+  new ResizeObserver(updateArrows).observe(rail);
+  more.onclick = () => {
+    const start = rail.children.length;
+    rail.insertAdjacentHTML('beforeend',currentMatches.slice(start).map(card).join(''));
+    const firstNew = rail.children[start];
+    more.hidden = true;
+    catalogLink.hidden = false;
+    if (firstNew) {
+      firstNew.querySelector('button').focus({preventScroll:true});
+      moveTo(firstNew.offsetLeft);
+    }
+    updateArrows();
+  };
   function renderPreview(group) {
     const matching = group === 'Все' ? products : products.filter(p => p.group === group);
     const selected = matching.slice(0, 6);
     get('catalog-preview').innerHTML = selected.map(card).join('');
-    get('preview-count').textContent = selected.length + ' из ' + matching.length;
+    currentMatches = matching;
+    more.hidden = selected.length >= matching.length;
+    catalogLink.hidden = !more.hidden;
+    rail.scrollLeft = 0;
+    updateArrows();
     previewFilters.querySelectorAll('button').forEach(button =>
       button.setAttribute('aria-pressed', String(button.dataset.previewGroup === group)));
     document.querySelector('.catalog-more a').href = group === 'Все'

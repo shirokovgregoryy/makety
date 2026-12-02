@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=15">
-  <script defer src="shop.js?v=11"></script>
+  <link rel="stylesheet" href="endings.css?v=16">
+  <script defer src="shop.js?v=12"></script>
   <script defer src="newsletter.js"></script>
 </head>
 <body>
@@ -32,17 +32,26 @@
   <section id="catalog" class="section" aria-label="Вещи из каталога">
     <div class="preview-bar">
       <div id="preview-categories" role="group" aria-label="Вещи в подборке"></div>
-      <span id="preview-count" role="status"></span>
+
     </div>
-    <div class="listing grid" id="catalog-preview"></div>
-    <p class="catalog-more"><a class="under" href="catalog.html">Перейти в каталог</a></p>
+    <div class="rail-wrap">
+      <button class="rail-arrow prev" id="rail-prev" aria-label="Предыдущие вещи" aria-controls="catalog-preview">‹</button>
+      <div class="listing grid" id="catalog-preview" tabindex="0" role="region" aria-label="Вещи в подборке"></div>
+      <button class="rail-arrow next" id="rail-next" aria-label="Следующие вещи" aria-controls="catalog-preview">›</button>
+    </div>
+    <p class="catalog-more"><button class="under" id="rail-more" aria-controls="catalog-preview">Показать ещё</button><a hidden class="under" href="catalog.html">Перейти в каталог</a></p>
   </section>
-  <section id="editorial" class="section" aria-label="Выбор редакции">
-    <div class="edit-grid grid"><figure class="look-sheet"><div class="look-window"><img class="look" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"></div><figcaption><span>Флис на молнии и прямые джинсы</span><small>The North Face · образ целиком</small></figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
-  </section>
+  <nav id="category-tiles" aria-label="Подборки каталога">
+    <a class="category-tile " href="catalog.html?edit=new#catalog"><img src="../photos/05-white-fleece-on-person.svg" loading="lazy" alt=""><span>Новые поступления</span></a>
+    <a class="category-tile denim-tile" href="catalog.html?q=джинсы#catalog"><img src="../photos/03-navy-fleece-collage.svg" loading="lazy" alt=""><span>Брюки и джинсы</span></a>
+    <a class="category-tile " href="catalog.html?q=флис#catalog"><img src="../photos/06-taupe-fleece-hanger.svg" loading="lazy" alt=""><span>Флис</span></a>
+  </nav>
   <section class="fashion-chapter capsule" id="collection" aria-label="Коллекция флиса">
     <figure><div class="capsule-placeholder" aria-hidden="true"></div><figcaption>Коллекция флиса<span>Три модели The North Face</span></figcaption></figure>
     <div class="capsule-items" id="capsule-items"></div>
+  </section>
+  <section id="editorial" class="section" aria-label="Выбор редакции">
+    <div class="edit-grid grid"><figure class="look-sheet"><div class="look-window"><img class="look" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"></div><figcaption><span>Флис на молнии и прямые джинсы</span><small>The North Face · образ целиком</small></figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
   </section>
 </main>
 <footer class="sewn-footer">
@@ -60,7 +69,7 @@
       <h2 id="letters-title">Письма о находках</h2>
       <form id="letters-form" aria-label="Подписка на рассылку">
         <label class="sr-label" for="letters-email">Электронная почта</label>
-        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">→</button></div>
+        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
         <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
       </form>
     </section>

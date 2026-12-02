@@ -201,7 +201,26 @@ document.addEventListener('click', event => {
 if (get('catalog-preview')) {
   const params = new URLSearchParams(location.search);
   if (params.has('q') || params.has('group')) location.replace('catalog.html' + location.search + '#catalog');
-  get('catalog-preview').innerHTML = ['fleece','hoodie','white','taupe'].map(id => card(find(id))).join('');
+  const previewFilters = get('preview-categories');
+  const previewGroups = groups.filter(group => group === 'Все' || products.some(p => p.group === group));
+  previewFilters.innerHTML = previewGroups.map(group =>
+    `<button type="button" data-preview-group="${group}" aria-controls="catalog-preview">${group}</button>`
+  ).join('');
+  function renderPreview(group) {
+    const matching = group === 'Все' ? products : products.filter(p => p.group === group);
+    const selected = matching.slice(0, 6);
+    get('catalog-preview').innerHTML = selected.map(card).join('');
+    get('preview-count').textContent = selected.length + ' из ' + matching.length;
+    previewFilters.querySelectorAll('button').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.previewGroup === group)));
+    document.querySelector('.catalog-more a').href = group === 'Все'
+      ? 'catalog.html' : 'catalog.html?group=' + encodeURIComponent(group) + '#catalog';
+  }
+  previewFilters.addEventListener('click', event => {
+    const button = event.target.closest('[data-preview-group]');
+    if (button) renderPreview(button.dataset.previewGroup);
+  });
+  renderPreview('Все');
   get('capsule-items').innerHTML = ['taupe','white','fleece'].map(id => card(find(id))).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
 }

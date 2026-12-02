@@ -55,7 +55,7 @@ function sizeButtons(p) {
   return p.sizes.map(s => `<button data-add="${p.id}" data-size="${s}" aria-label="Добавить: ${p.name}, размер ${s}">${s}</button>`).join('');
 }
 function card(p) {
-  return `<article class="card"><div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}">${media(p.front)}${media(p.back,'alternate')}</button><div class="quick" aria-label="Быстрый выбор размера">${sizeButtons(p)}</div></div>
+  return `<article class="card"><div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}">${media(p.front)}${media(p.back,'alternate')}</button><button class="quick-plus" data-quick="${p.id}" aria-label="Добавить в корзину: ${p.name}">+</button></div>
     <button class="card-name text-link" data-detail="${p.id}" title="${p.name}">${p.name}</button>
     <span class="price">${money(p.price)}</span><span class="swatch" style="background:${p.hex}" title="${p.color}" aria-label="Цвет: ${p.color}" role="img"></span></article>`;
 }
@@ -176,6 +176,11 @@ document.addEventListener('click', event => {
   else if ('jump' in d && drawer.open) drawer.close();
   else if (d.panel) openPanel(d.panel);
   else if (d.detail) detail(find(d.detail));
+  else if (d.quick) {
+    const product = find(d.quick);
+    if (product.sizes.length === 1) add(product.id, product.sizes[0]);
+    else panel(product.name, thumbnail(product) + '<p>Выберите размер</p><div class="sizes">' + sizeButtons(product) + '</div>');
+  }
   else if (d.add) add(d.add,d.size);
   else if (d.cols) columns(d.cols);
   else if (d.save) {
@@ -195,6 +200,21 @@ document.addEventListener('click', event => {
 });
 if (onCatalogPage) {
   get('categories').innerHTML = groups.map(g => `<button class="label" data-group="${g}">${g}</button>`).join('');
+  const rail = get('lookbook-rail');
+  function updateRail() {
+    get('rail-prev').disabled = rail.scrollLeft < 2;
+    get('rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  }
+  function stepRail(direction) {
+    const distance = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    rail.scrollBy({left:direction * distance, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  get('rail-prev').onclick = () => stepRail(-1);
+  get('rail-next').onclick = () => stepRail(1);
+  rail.addEventListener('scroll', updateRail, {passive:true});
+  new ResizeObserver(updateRail).observe(rail);
+  updateRail();
+  get('capsule-items').innerHTML = ['taupe','white','fleece'].map(id => card(find(id))).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
   get('sort').onchange = renderCatalog;
   get('clear').onclick = () => reset();

@@ -119,3 +119,71 @@ html:not([data-type]) :is(h1,h2) { font-family:Forum,Georgia,serif; font-weight:
  .sewn-grid nav[aria-label="Каталог"] { grid-column:1/-1; grid-row:2; }
  .sewn-footer .mini-search { max-width:100%; }
 }
+
+/* Collection photography, captions and chapter spacing */
+:root { --chapter-gap:clamp(96px,11vw,176px); }
+.section-title h2,.lookbook-head h2,.capsule h2 { font-size:clamp(28px,3vw,42px); }
+#catalog,#editorial { padding-top:var(--chapter-gap); }
+#catalog .section-title { justify-content:center; margin-bottom:clamp(28px,4vw,64px); }
+#catalog-total { position:absolute; right:var(--gutter); }
+.listing { column-gap:clamp(8px,1vw,16px); row-gap:clamp(30px,3.6vw,58px); }
+.card { font-size:12px; line-height:1.45; }
+.card .frame { aspect-ratio:5/7; }
+.card .card-name { margin:12px 7px 2px; max-width:calc(100% - 14px); font-size:12px; text-align:left; white-space:normal; }
+.card > .price { margin-inline-start:7px; }
+.card .swatch { width:7px; height:7px; }
+.quick-plus { position:absolute; right:6px; bottom:6px; width:30px; height:30px; display:grid; place-items:center; background:var(--paper); font:400 19px/1 Inter,Arial,sans-serif; }
+.quick-plus:hover { background:var(--ink); color:var(--paper); }
+#panel-body > .thumb { display:block; }
+.edit-grid { align-items:center; grid-template-columns:1.05fr 1fr; gap:clamp(32px,8vw,144px); }
+.look-sheet { width:min(100%,clamp(265px,27vw,390px)); justify-self:center; }
+.look-window { aspect-ratio:535/1280; overflow:hidden; }
+.look-window .look { max-width:none; width:159.44%; height:auto; top:0; left:0; }
+.edit-items { gap:clamp(18px,2vw,36px) clamp(18px,3vw,54px); width:88%; max-width:570px; justify-self:center; }
+.fashion-chapter { margin:var(--chapter-gap) var(--gutter) 0; }
+.lookbook-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.rail-controls { display:flex; }
+.rail-controls button { width:42px; height:42px; font-size:18px; }
+#lookbook-rail { position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:46%; gap:clamp(10px,1.3vw,20px); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+#lookbook-rail figure { min-width:0; scroll-snap-align:start; }
+#lookbook-rail figure button { width:100%; display:block; }
+#lookbook-rail img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+#lookbook-rail figcaption { font-size:12px; margin:9px 0; }
+.capsule > figure { width:min(48%,520px); margin:0 auto clamp(34px,5vw,80px); }
+.capsule > figure img { width:100%; }
+.capsule > figure figcaption { margin-top:12px; color:var(--ink); }
+.capsule-items { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); width:min(100%,1050px); margin-inline:auto; }
+.letter-invite { margin:var(--chapter-gap) var(--gutter) clamp(40px,5vw,80px); grid-template-columns:1fr 1fr; }
+.letter-invite h2 { font-size:clamp(23px,2vw,30px); }
+.letters-line { margin:0 0 4px; }
+.letters-line button { width:40px; height:42px; font-size:16px; }
+.sewn-grid { grid-template-columns:1.05fr .9fr 1fr minmax(0,1.85fr); gap:clamp(16px,3vw,52px); }
+.sewn-footer { font-size:12px; }
+.sewn-grid h2 { font-size:11px!important; margin-bottom:10px; }
+.sewn-grid nav { gap:5px; }
+.sewn-footer .mini-search { max-width:none; margin-top:1px; }
+.sewn-footer .mini-search input { font-size:14px; }
+.footer-contacts ul { display:flex; flex-wrap:wrap; gap:3px 12px; }
+.sewn-footer .foot-brand { margin:10px var(--gutter) 24px; display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
+.foot-brand p { margin:0; max-width:none; font-size:12px; }
+.full-story .about-cover { position:relative; display:grid; place-items:center; min-height:clamp(220px,36vw,490px); background:#e9e3d9; }
+.about-cover span { position:absolute; bottom:16px; font-size:11px; color:var(--sub); }
+.full-story .lead { max-width:58ch; margin:clamp(48px,6vw,96px) auto; font-family:Forum,Georgia,serif; text-align:center; font-size:clamp(23px,2.2vw,32px); }
+@media(max-width:800px) {
+ .sewn-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .edit-items { width:100%; }
+}
+@media(max-width:680px) {
+ #catalog .section-title { align-items:center; }
+ #catalog-total { position:static; }
+ .edit-grid { grid-template-columns:1fr; gap:28px; }
+ .edit-items { width:100%; }
+ #lookbook-rail { grid-auto-columns:82%; }
+ .capsule > figure { width:76%; }
+ .letter-invite { grid-template-columns:1fr; gap:8px; }
+ .sewn-footer .mini-search input { font-size:16px; }
+ .sewn-grid nav[aria-label="Каталог"] { grid-column:1/-1; grid-row:auto; }
+ .sewn-footer .foot-brand { align-items:start; flex-direction:column; gap:5px; }
+ .quick-plus { right:3px; bottom:3px; }
+ .listing[data-cols="4"] .card-name,.listing[data-cols="4"] .price { margin-inline-start:0; }
+}

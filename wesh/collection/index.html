@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=10">
-  <script defer src="shop.js?v=8"></script>
+  <link rel="stylesheet" href="endings.css?v=11">
+  <script defer src="shop.js?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">К каталогу</a>
@@ -28,9 +28,6 @@
     <span class="cover-slot">Место для фотографии коллекции</span>
     <div class="cover-type absolute"><h1>Верхний слой</h1><a class="under" href="#catalog" data-group="Все">Смотреть коллекцию</a></div>
   </section>
-  <section id="editorial" class="section"><div class="section-title flex items-end justify-between"><h2>Выбор редакции</h2><span class="label">Флис и деним</span></div>
-    <div class="edit-grid grid"><figure class="look-sheet"><div class="look-window"><img class="look" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"></div><figcaption><span>Флис на молнии и прямые джинсы</span><small>The North Face · образ целиком</small></figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
-  </section>
   <section id="catalog" class="section"><div class="section-title flex items-end justify-between"><h2 tabindex="-1">Каталог</h2><span class="label" id="catalog-total"></span></div>
     <div class="bar flex flex-wrap items-center">
       <nav aria-label="Разделы каталога" id="categories" class="flex flex-wrap items-center"></nav>
@@ -40,35 +37,40 @@
     </div>
     <p id="criteria" hidden></p><div class="listing grid" id="listing"></div><p id="no-results" hidden>По этому выбору пока нет вещей. <button class="under" id="clear">Сбросить выбор</button></p>
   </section>
-  <section id="about" class="house-story" aria-labelledby="about-heading">
-    <h2 id="about-heading">О нас</h2>
-    <div class="story-spread"><p class="about-aside">В подборке — одежда для женщин, мужчин и детей. Среди находок есть и новые вещи с бирками.</p>
-      <div class="story-prose"><p class="story-intro">«ВЕЩЬ» — магазин европейского стока и секонд-хенда.</p>
-      <div class="story-columns"><p>Идея магазина выросла из интереса к одежде знакомых марок: крою джинсов, плотности флиса, деталям спортивных худи.</p><p>Для подборки мы ищем повседневные вещи в хорошем состоянии. Нам важно, чтобы качественная одежда оставалась доступной.</p></div>
-      <a class="under" href="about.html">Подробнее о магазине</a></div>
-    </div><div class="story-proof">Место для фотографии подборки</div>
+  <section id="editorial" class="section"><div class="section-title flex items-end justify-between"><h2>Выбор редакции</h2><span class="label">Флис и деним</span></div>
+    <div class="edit-grid grid"><figure class="look-sheet"><div class="look-window"><img class="look" src="../photos/03-navy-fleece-collage.svg" alt="Образ с синим флисом, тёмными джинсами, шапкой и кроссовками" loading="lazy"></div><figcaption><span>Флис на молнии и прямые джинсы</span><small>The North Face · образ целиком</small></figcaption></figure><div id="edit-items" class="edit-items grid grid-cols-2"></div></div>
+  </section>
+  <section class="fashion-chapter" id="lookbook" aria-labelledby="lookbook-title">
+    <div class="lookbook-head"><h2 id="lookbook-title">Лукбук</h2><div class="rail-controls"><button id="rail-prev" aria-label="Предыдущий кадр">←</button><button id="rail-next" aria-label="Следующий кадр">→</button></div></div>
+    <div id="lookbook-rail" tabindex="0" aria-label="Кадры лукбука"><figure><button data-detail="hoodie" aria-label="Рассмотреть: Худи с вышивкой"><img src="../photos/02-hoodie-on-person.svg" alt="Худи с вышивкой — на человеке" loading="lazy"></button><figcaption>Худи с вышивкой</figcaption></figure><figure><button data-detail="white" aria-label="Рассмотреть: Флис с узором"><img src="../photos/05-white-fleece-on-person.svg" alt="Флис с узором — на человеке" loading="lazy"></button><figcaption>Флис с узором</figcaption></figure><figure><button data-detail="fleece" aria-label="Рассмотреть: Флис и деним"><img src="../photos/03-navy-fleece-collage.svg" alt="Флис и деним — на человеке" loading="lazy"></button><figcaption>Флис и деним</figcaption></figure></div>
+  </section>
+  <section class="fashion-chapter capsule" id="collection" aria-labelledby="capsule-title">
+    <figure><img src="../photos/06-taupe-fleece-hanger.svg" alt="Серо-коричневый флис на вешалке" loading="lazy"><figcaption><h2 id="capsule-title">Коллекция флиса</h2></figcaption></figure>
+    <div class="capsule-items" id="capsule-items"></div>
   </section>
   <section id="newsletter" class="letter-invite" aria-labelledby="letters-title">
     <h2 id="letters-title">Письма о находках</h2>
     <form id="letters-form" aria-label="Подписка на рассылку">
       <label class="sr-label" for="letters-email">Электронная почта</label>
-      <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled>Подписаться</button></div>
+      <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">→</button></div>
       <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
     </form>
   </section>
 </main>
 <footer class="sewn-footer">
   <div class="sewn-grid">
-    <div class="foot-brand"><a href="index.html#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><p>Магазин европейского стока и секонд-хенда</p></div>
-    <nav aria-label="Каталог"><h2><a href="index.html#catalog">Каталог</a></h2>
-    <form class="mini-search" id="footer-search" action="index.html#catalog" role="search" aria-label="Поиск внизу страницы"><input name="q" type="search" placeholder="Найти вещь" aria-label="Название или бренд"><button aria-label="Искать в каталоге">→</button></form></nav>
-    <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
-    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
     <section class="footer-contacts" aria-labelledby="contact-title"><h2 id="contact-title"><a href="contacts.html">Контакты</a></h2>
       <p>Телефон появится к открытию</p>
       <ul><li>Telegram</li><li>ВКонтакте</li><li>Instagram*</li></ul>
     </section>
+    
+    
+    <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
+    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
+    <nav aria-label="Каталог"><h2><a href="index.html#catalog">Каталог</a></h2>
+    <form class="mini-search" id="footer-search" action="index.html#catalog" role="search" aria-label="Поиск внизу страницы"><input name="q" type="search" placeholder="Найти вещь" aria-label="Название или бренд"><button aria-label="Искать в каталоге">→</button></form></nav>
   </div>
+  <div class="foot-brand"><a href="index.html#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><p>Магазин европейского стока и секонд-хенда</p></div>
   <p class="platform-note">* Instagram принадлежит Meta Platforms Inc., деятельность которой по реализации Facebook и Instagram признана экстремистской и запрещена в России.</p>
   <div class="sewn-legal"><span>© 2026 ВЕЩЬ</span><a href="privacy.html">Политика конфиденциальности</a></div>
 </footer>

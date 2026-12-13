@@ -4,9 +4,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Политика конфиденциальности — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=24">
+  <link rel="stylesheet" href="endings.css?v=25">
   
-  <script defer src="shop.js?v=14"></script>
+  <script defer src="shop.js?v=15"></script>
   <script defer src="newsletter.js"></script>
 </head>
 <body><header class="mast sticky top-0 grid items-center">
@@ -15,7 +15,7 @@
   <a href="index.html" class="brand justify-self-center" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
   <div class="tools flex items-center justify-end">
     <button class="action-icon" popovertarget="search-panel" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-    <button class="action-icon" data-panel="profile" aria-label="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></button>
+    <button class="action-icon" disabled aria-label="Профиль" title="Личный кабинет пока недоступен"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></button>
     <button class="action-icon" data-panel="cart" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7.5h14l1 13H4l1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-total" data-count="cart" hidden></span></button>
   </div>
   <section id="search-panel" popover aria-label="Поиск по каталогу">
@@ -32,7 +32,7 @@
     
     
     <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
-    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
+    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><button class="text-link" data-panel="saved" aria-haspopup="dialog" aria-controls="drawer">Избранное</button><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
     <section id="newsletter" class="footer-newsletter" aria-labelledby="letters-title">
       <h2 id="letters-title">Письма о находках</h2>
       <form id="letters-form" aria-label="Подписка на рассылку">

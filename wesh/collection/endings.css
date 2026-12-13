@@ -73,7 +73,11 @@ body { font-size:var(--ui); letter-spacing:.01em; }
 .cover { height:clamp(460px,min(78svh,60vw),960px); color:var(--paper); }
 .cover-pair { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; }
 .cover-pair img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:50% 37%; }
-.cover-type { inset:auto 0 clamp(44px,6.5vh,88px) 50%; text-align:center; }
+@media(min-width:681px) {
+  .cover-pair::after { content:""; position:absolute; inset:0; background:rgb(20 14 9 / .25); }
+  .cover-type { text-shadow:0 1px 5px rgb(24 14 6 / .65); }
+}
+.cover-type { inset:auto 0 clamp(44px,6.5vh,88px); text-align:center; }
 .cover-type h1 { font-size:clamp(2.375rem,3.5vw,3.25rem); margin-bottom:6px; text-wrap:balance; }
 .cover-type a { display:inline-block; padding:10px 4px; text-underline-offset:6px; }
 @media(max-width:680px) {
@@ -253,7 +257,9 @@ body { font-size:var(--ui); letter-spacing:.01em; }
 
 /* Product, filters, size picker and bag */
 html:has(#drawer[open]) { overflow:hidden; }
-#drawer { background:var(--paper); --pad:clamp(16px,4vw,28px); padding:0 var(--pad); }
+#drawer[open] { animation-name:enter-left; }
+@keyframes enter-left { from { transform:translateX(-100%); } }
+#drawer { inset:0 auto 0 0; margin:0; background:var(--paper); --pad:clamp(16px,4vw,28px); padding:0 var(--pad); }
 .panel-head { padding:16px 0; border:0; position:sticky; top:0; z-index:2; background:var(--paper); }
 .panel-head h2 { font-size:clamp(1.625rem,5vw,2rem); overflow-wrap:anywhere; }
 .panel-head button { width:44px; height:44px; display:grid; place-items:center; margin-inline-end:-12px; }

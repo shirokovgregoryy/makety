@@ -262,7 +262,6 @@ function openPanel(type) {
   if (type === 'saved') return panel('Избранное', saved.size ? [...saved].map(id => {
     const p = find(id); return `<div class="row">${thumbnail(p)}<div><button class="under" data-detail="${id}">${p.name}</button><p>${money(p.price)}</p><button data-unsave="${id}">Убрать</button></div></div>`;
   }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p>');
-  if (type === 'profile') return panel('Профиль', '<p>Ваши сохранённые вещи на этом устройстве.</p><button class="under" data-panel="saved">Избранное (' + saved.size + ')</button>');
   if (type === 'menu') {
     const links = document.querySelector('.mast nav').innerHTML;
     panel('Меню', `<nav class="menu-list">${links}</nav>

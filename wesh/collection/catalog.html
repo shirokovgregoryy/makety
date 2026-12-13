@@ -4,9 +4,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Каталог — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=27">
-  <script defer src="shop.js?v=16"></script>
-  <script defer src="catalog.js?v=1"></script>
+  <link rel="stylesheet" href="endings.css?v=28">
+  <script defer src="shop.js?v=17"></script>
+  <script defer src="catalog.js?v=2"></script>
   <script defer src="newsletter.js"></script>
 </head>
 <body>
@@ -32,13 +32,15 @@
         <h1 id="catalog-title" tabindex="-1">Каталог</h1>
         <span id="catalog-total" role="status"></span>
       </div>
-      <nav aria-label="Разделы каталога" id="categories"></nav>
-      <div class="catalog-tools">
+      <div class="catalog-tools" role="group" aria-label="Управление каталогом">
         <button id="filters-button" aria-haspopup="dialog" aria-controls="drawer">
           <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 6h5m4 0h9M1 14h10m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
           <span>Фильтры</span>
         </button>
-        <button id="brand-button" aria-haspopup="dialog" aria-controls="drawer">Бренд</button>
+        <div class="views" role="group" aria-label="Вид каталога">
+          <button data-cols="2" aria-label="2 колонки"></button>
+          <button data-cols="4" aria-label="4 колонки"></button>
+        </div>
         <label class="sort"><span id="sort-caption">Сортировка</span>
           <select id="sort" aria-label="Сортировка">
             <option value="default">По умолчанию</option>
@@ -47,21 +49,14 @@
             <option value="desc">Сначала дороже</option>
           </select>
         </label>
-        <div class="views" role="group" aria-label="Вид каталога">
-          <button data-cols="2" aria-label="2 колонки"></button>
-          <button data-cols="4" aria-label="4 колонки"></button>
-        </div>
       </div>
     </div>
-    <div class="catalog-layout">
-      <aside id="facets" aria-label="Фильтры каталога"></aside>
-      <div class="catalog-results">
-        <div id="criteria" role="group" aria-label="Выбранные фильтры" hidden></div>
-        <div class="listing grid" id="listing"></div>
-        <div id="no-results" hidden>
-          <p id="empty-heading"></p><p id="empty-text"></p>
-          <button class="under" id="clear">Сбросить выбор</button>
-        </div>
+    <div class="catalog-results">
+      <div id="criteria" role="group" aria-label="Выбранные фильтры" hidden></div>
+      <div class="listing grid" id="listing"></div>
+      <div id="no-results" hidden>
+        <p id="empty-heading"></p><p id="empty-text"></p>
+        <button class="under" id="clear">Сбросить выбор</button>
       </div>
     </div>
   </section>

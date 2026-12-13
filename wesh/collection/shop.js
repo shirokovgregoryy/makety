@@ -1,21 +1,28 @@
-const photoDir = '../photos/';
-const collage = photoDir + '03-navy-fleece-collage.svg';
+const photoDir = 'photos/';
+const collage = photoDir + '03-navy-fleece-collage.webp';
 const sizes = ['XS', 'S', 'M', 'L'];
 // A frame may isolate a single view inside the owner's contact sheet.
 // Rectangles are in source pixels, with a 3:4 aspect ratio.
 const sheet = (x, y, width) => ({src:collage, crop:[x,y,width], width:853, height:1280});
 const photo = name => ({src:photoDir + name});
 const products = [
-  {id:'fleece', kind:'Флис', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes, front:photo('04-navy-fleece-hanger.svg'), back:sheet(10,115,510)},
+  {id:'fleece', kind:'Флис', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes, front:photo('04-navy-fleece-hanger.webp'), back:sheet(10,115,510)},
   {id:'denim', kind:'Брюки и джинсы', name:'Прямые джинсы', group:'Мужчинам', color:'Графит', hex:'#3e3b36', price:3200, sizes, front:sheet(5,613,485), back:sheet(542,875,308)},
   {id:'beanie', kind:'Аксессуары', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
   {id:'sneakers', kind:'Обувь', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
-  {id:'white', kind:'Флис', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes, front:photo('05-white-fleece-on-person.svg'), back:{...photo('05-white-fleece-on-person.svg'),crop:[538,252,365],width:960,height:1280}},
+  {id:'white', kind:'Флис', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes, front:photo('05-white-fleece-on-person.webp'), back:{...photo('05-white-fleece-on-person.webp'),crop:[538,252,365],width:960,height:1280}},
   {id:'trench', kind:'Верхняя одежда', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
-  {id:'hoodie', kind:'Худи', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.svg'), back:photo('02-hoodie-on-person.svg')},
-  {id:'taupe', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes, front:photo('06-taupe-fleece-hanger.svg'), back:{...photo('06-taupe-fleece-hanger.svg'),crop:[307,290,410],width:960,height:1280}}
+  {id:'hoodie', kind:'Худи', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.webp'), back:photo('02-hoodie-on-person.webp')},
+  {id:'taupe', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes, front:photo('06-taupe-fleece-hanger.webp'), back:{...photo('06-taupe-fleece-hanger.webp'),crop:[307,290,410],width:960,height:1280}}
 ];
 const groups = ['Все','Женщинам','Мужчинам','Детям'];
+// The burger uses the same links. Don't send customers to an empty department.
+if (products.some(p => p.group === 'Детям')) {
+  const kids = document.createElement('a');
+  kids.dataset.group = kids.textContent = 'Детям';
+  kids.href = 'catalog.html?group=Детям#catalog';
+  document.querySelector('.mast nav [data-group="Мужчинам"]').after(kids);
+}
 const get = id => document.getElementById(id);
 const find = id => products.find(product => product.id === id);
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + '\u00a0₽';
@@ -60,10 +67,10 @@ function media(view, extra = '') {
   return `<span class="media ${extra}"><img class="${view.crop ? '' : 'full'}" src="${view.src}" alt="" loading="lazy" style="${style}"></span>`;
 }
 function sizeButtons(p) {
-  return p.sizes.map(s => `<button data-add="${p.id}" data-size="${s}" aria-label="Добавить: ${p.name}, размер ${s}">${s}</button>`).join('');
+  return p.sizes.map(s => `<button data-add="${p.id}" data-size="${s}" ${s===sizeFilter?'class="matched-size"':''} aria-label="Добавить: ${p.name}, размер ${s}${s===sizeFilter?', выбран в фильтрах':''}">${s}</button>`).join('');
 }
 function productFrame(p) {
-  return `<div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}">${media(p.front)}${media(p.back,'alternate')}</button><button class="quick-plus" data-quick="${p.id}" aria-label="Добавить в корзину: ${p.name}">+</button></div>`;
+  return `<div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}${p.front ? '' : '. Фото готовится'}">${media(p.front)}${media(p.back,'alternate')}</button><button class="quick-plus" data-quick="${p.id}" aria-label="${p.sizes.length === 1 ? 'Добавить в корзину' : 'Выбрать размер'}: ${p.name}">+</button></div>`;
 }
 function card(p) {
   return `<article class="card">${productFrame(p)}

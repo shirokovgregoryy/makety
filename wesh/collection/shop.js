@@ -18,7 +18,7 @@ const products = [
 const groups = ['Все','Женщинам','Мужчинам','Детям'];
 const get = id => document.getElementById(id);
 const find = id => products.find(product => product.id === id);
-const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+const money = value => new Intl.NumberFormat('ru-RU').format(value) + '\u00a0₽';
 const drawer = get('drawer');
 const searchPanel = get('search-panel');
 const onCatalogPage = Boolean(get('listing'));
@@ -60,8 +60,9 @@ function card(p) {
     <span class="price">${money(p.price)}</span><span class="swatch" style="background:${p.hex}" title="${p.color}" aria-label="Цвет: ${p.color}" role="img"></span></article>`;
 }
 function matchesQuery(product, term) {
-  const text = [product.name, product.brand, product.color].join(' ').toLocaleLowerCase('ru');
-  return term.trim().toLocaleLowerCase('ru').split(/\s+/).every(word => text.includes(word));
+  const normalize = s => s.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+  const text = normalize([product.name, product.brand, product.color].join(' '));
+  return normalize(term).split(/\s+/).every(word => text.includes(word));
 }
 function showSuggestions() {
   const term = get('header-search').elements.q.value.trim();
@@ -80,58 +81,151 @@ searchPanel.addEventListener('toggle', event => {
   }
 });
 showSuggestions();
-const arrivalIds = ['white','hoodie','taupe'];
-let newArrivals = new URLSearchParams(location.search).get('edit') === 'new';
-function renderCatalog() {
-  let result = products.filter(p => (category === 'Все' || p.group === category) &&
-    (!sizeFilter || p.sizes.includes(sizeFilter)) && (!colorFilter || p.color === colorFilter) &&
-    matchesQuery(p, query) && (!newArrivals || arrivalIds.includes(p.id)));
-  if (get('sort').value !== 'default') {
-    const direction = get('sort').value === 'asc' ? 1 : -1;
+const edits = {
+  new: {title:'Новые поступления', ids:['white','hoodie','taupe']},
+  layers: {title:'Верхний слой', ids:['white','hoodie','taupe','fleece','trench']},
+  denim: {title:'Брюки и джинсы', ids:['denim']},
+  fleece: {title:'Флис', ids:['fleece','taupe','white']},
+  north: {title:'Флис The North Face', ids:['taupe','white','fleece']}
+};
+const byId = ids => ids.map(find);
+const catalogOrder = byId(['taupe','hoodie','white','fleece','denim','beanie','sneakers','trench']);
+const unique = values => [...new Set(values)];
+const allSizes = unique(products.flatMap(p => p.sizes));
+const colors = unique(products.map(p => p.color));
+const phone = matchMedia('(max-width:680px)');
+let edit = '';
+
+function matching(size = sizeFilter, color = colorFilter) {
+  const base = edit ? byId(edits[edit].ids) : catalogOrder;
+  return base.filter(p => (category === 'Все' || p.group === category) &&
+    (!size || p.sizes.includes(size)) && (!color || p.color === color) && matchesQuery(p, query));
+}
+function countText(n) {
+  return n + (n === 1 ? ' модель' : n >= 2 && n <= 4 ? ' модели' : ' моделей');
+}
+function renderCatalog(writeURL = true) {
+  const result = matching();
+  const sort = get('sort').value;
+  if (sort !== 'default') {
+    const direction = sort === 'asc' ? 1 : -1;
     result.sort((a,b) => direction * (a.price-b.price));
   }
-  get('catalog-total').textContent = 'Моделей в макете: ' + result.length;
+  get('catalog').querySelector('h1').textContent = edit ? edits[edit].title : query ? 'Результаты поиска' : 'Каталог';
+  get('catalog-total').textContent = countText(result.length);
   get('listing').innerHTML = result.map(card).join('');
   get('no-results').hidden = result.length > 0;
-  const criteria = [newArrivals && 'Новые поступления', query && 'Поиск «' + query + '»',sizeFilter && 'Размер ' + sizeFilter,colorFilter].filter(Boolean);
-  get('criteria').textContent = criteria.join(' · ');
-  get('criteria').hidden = !criteria.length;
-  get('filters-button').textContent = (sizeFilter || colorFilter) ? 'Фильтры (' + [sizeFilter,colorFilter].filter(Boolean).length + ')' : 'Фильтры +';
+  const active = {edit: edits[edit]?.title, q: query && '«' + query + '»', size: sizeFilter && 'Размер ' + sizeFilter, color: colorFilter};
+  const criteria = get('criteria');
+  criteria.replaceChildren();
+  for (const [key,label] of Object.entries(active)) {
+    if (!label) continue;
+    const clear = document.createElement('button');
+    clear.dataset.clear = key;
+    clear.textContent = key === 'edit' ? 'Весь каталог' : label;
+    if (key !== 'edit') clear.setAttribute('aria-label','Убрать фильтр «' + label + '»');
+    criteria.append(clear);
+  }
+  criteria.hidden = !criteria.childElementCount;
+  const n = [sizeFilter,colorFilter].filter(Boolean).length;
+  get('filters-button').textContent = n ? 'Фильтры (' + n + ')' : 'Фильтры';
   get('categories').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === category)));
+  if (writeURL) {
+    const params = new URLSearchParams();
+    for (const [key,value] of Object.entries({edit,group:category === 'Все' ? '' : category,q:query,size:sizeFilter,color:colorFilter,sort:sort === 'default' ? '' : sort})) {
+      if (value) params.set(key,value);
+    }
+    const url = new URL(location.href);
+    url.search = params.toString();
+    if (url.href !== location.href) history.pushState(null,'',url);
+  }
 }
-function reset(group = 'Все') {
-  newArrivals = false; category = group; sizeFilter = ''; colorFilter = ''; query = '';
+function restoreCatalog() {
+  const params = new URLSearchParams(location.search);
+  edit = Object.hasOwn(edits,params.get('edit')) ? params.get('edit') : '';
+  category = groups.includes(params.get('group')) ? params.get('group') : 'Все';
+  query = params.get('q')?.trim() || '';
+  sizeFilter = allSizes.includes(params.get('size')) ? params.get('size') : '';
+  colorFilter = colors.includes(params.get('color')) ? params.get('color') : '';
+  get('sort').value = ['asc','desc'].includes(params.get('sort')) ? params.get('sort') : 'default';
+  get('header-search').elements.q.value = query;
+  renderCatalog(false);
+}
+function reset(group = 'Все', term = '') {
+  edit = ''; category = group; sizeFilter = ''; colorFilter = ''; query = term;
+  get('header-search').elements.q.value = term;
+  get('sort').value = 'default';
   renderCatalog();
 }
 function columns(n) {
   get('listing').dataset.cols = n;
-  document.querySelectorAll('[data-cols]:is(button)').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cols === String(n))));
+  document.querySelectorAll('button[data-cols]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cols === String(n))));
 }
-function panel(title, html) {
+function setViewChoices() {
+  const choices = phone.matches ? [1,2] : [2,4];
+  document.querySelectorAll('button[data-cols]').forEach((b,i) => {
+    const n = choices[i];
+    b.dataset.cols = n;
+    b.setAttribute('aria-label', n + (n === 1 ? ' колонка' : ' колонки'));
+    b.innerHTML = '<span aria-hidden="true">' + '<i></i>'.repeat(n*n) + '</span>';
+  });
+  columns(choices[1]);
+}
+function panel(title, html, type = 'standard') {
+  drawer.dataset.type = type;
   if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
   const wasOpen = drawer.open;
   get('panel-title').textContent = title;
   body.innerHTML = html;
   drawer.scrollTop = 0;
   if (!wasOpen) drawer.showModal();
+  else drawer.querySelector("form[method=dialog] button").focus({preventScroll:true});
+}
+function productInfo(p) {
+  return `<div class="product-info"><div>
+    <p>${p.brand || p.group}</p>
+    <span class="muted">${p.color}</span><span aria-hidden="true" class="swatch" style="background:${p.hex}"></span>
+  </div><span class="price">${money(p.price)}</span></div>`;
 }
 function detail(p) {
-  panel(p.name, `<div class="frame detail-photo">${media(p.front)}</div>
-    <p>${p.brand || p.group} · ${p.color}</p><p class="price">${money(p.price)}</p>
-    <p class="label">Выбрать размер</p><div class="sizes">${sizeButtons(p)}</div>
-    <button class="under" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Убрать из избранного' : 'В избранное'}</button>
-    <a class="under" href="help.html#sizes">Замеры и состояние вещей</a><p class="muted">Размеры и цена приведены для примерки интерфейса.</p>`);
+  const views = [p.front,p.back].filter(Boolean);
+  panel(p.name, `<div class="gallery">
+    <div class="photos" tabindex="0" role="region" aria-label="Фотографии — ${p.name}">
+      ${views.length ? views.map(view => '<div class="frame">' + media(view) + '</div>').join('') : '<div class="frame">' + media(null) + '</div>'}
+    </div>
+    ${views.length > 1 ? '<div class="photo-steps"><button data-photo="0" aria-label="Первый кадр" aria-pressed="true"></button><button data-photo="1" aria-label="Второй кадр" aria-pressed="false"></button></div>' : ''}
+  </div>
+  ${productInfo(p)}
+  <form id="choose-size" data-product="${p.id}">
+    <div class="line"><span>Размер</span><a class="under muted" href="help.html#sizes">Как сверить замеры</a></div>
+    <div class="sizes">${p.sizes.map(s => `<label><input name="size" type="radio" required value="${s}" ${p.sizes.length === 1 || sizeFilter === s ? 'checked' : ''}><span>${s}</span></label>`).join('')}</div>
+    <button class="primary">Добавить в корзину</button>
+  </form>
+  <button class="under save-item" data-save="${p.id}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Убрать из избранного' : 'В избранное'}</button>
+  <p class="muted">Демонстрационная карточка. Цена и размеры указаны для примера.</p>`, 'product');
+  const photos = body.querySelector('.photos');
+  photos.addEventListener('scroll', () => {
+    const current = Math.round(Math.abs(photos.scrollLeft) / photos.clientWidth);
+    body.querySelectorAll('[data-photo]').forEach((b,i) => b.setAttribute('aria-pressed', String(current === i)));
+  }, {passive:true});
+}
+function quickView(p) {
+  panel(p.name, `<div class="quick-summary">${thumbnail(p)}<div>${productInfo(p)}
+    <button class="under" data-detail="${p.id}">Подробнее о вещи</button></div></div>
+    <div class="line"><span>Размер</span><a href="help.html#sizes" class="under muted">Как сверить замеры</a></div>
+    <div class="sizes">${sizeButtons(p)}</div>
+    <p class="muted">Выберите размер, чтобы добавить вещь в корзину.</p>`, 'quick');
 }
 function thumbnail(p) { return '<span class="thumb">' + media(p.front) + '</span>'; }
 function showCart() {
   if (!cart.length) { panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="catalog.html#catalog">Перейти в каталог</a>'); return; }
   const rows = cart.map(({id,size,qty},i) => {
     const p = find(id);
-    return `<div class="row">${thumbnail(p)}<div><div class="line"><b>${p.name}</b><span class="price">${money(p.price*qty)}</span></div><p class="muted">Размер ${size}</p>
+    return `<div class="row">${thumbnail(p)}<div><div class="line"><button class="text-link" data-detail="${p.id}">${p.name}</button><span class="price">${money(p.price*qty)}</span></div><p class="muted">${p.color} · Размер ${size}</p>
      <div class="line"><div class="quant"><button data-change="-1" data-row="${i}" aria-label="Уменьшить количество">−</button><span>${qty}</span><button data-change="1" data-row="${i}" aria-label="Увеличить количество" ${qty >= 99 ? 'disabled' : ''}>+</button></div><button data-remove="${i}" class="under">Убрать</button></div></div></div>`;
   }).join('');
   const total = cart.reduce((n,row) => n + find(row.id).price * row.qty,0);
-  panel('Корзина', rows + `<div class="line"><span>Итого</span><strong class="price">${money(total)}</strong></div><button class="primary" data-checkout>Оформить заказ</button><p class="muted">Демонстрационный заказ. Оплата отключена.</p>`);
+  panel('Корзина', rows + `<div class="cart-summary"><div class="line"><span>Итого</span><span class="price">${money(total)}</span></div><button class="primary" data-checkout>Оформить заказ</button><p class="muted">Демонстрационный заказ. Оплата отключена.</p></div>`, 'cart');
 }
 function add(id,size) {
   const p = find(id);
@@ -140,8 +234,28 @@ function add(id,size) {
   if (row) row.qty = Math.min(99,row.qty + 1); else cart.push({id,size,qty:1});
   sync(); showCart();
 }
-function options(values, selected) {
-  return values.map(v => `<option value="${v}" ${v === selected ? 'selected' : ''}>${v || 'Все'}</option>`).join('');
+function filterPanel() {
+  const choices = (key,values,current) => values.map(v => {
+    const item = key === 'color' && products.find(p => p.color === v);
+    const swatch = item ? '<i class="swatch" style="background:' + item.hex + '"></i>' : '';
+    return `<label><input type="radio" name="${key}" value="${v}" ${current === v ? 'checked' : ''}><span>${swatch}${v || 'Все'}</span></label>`;
+  }).join('');
+  panel('Фильтры', `<form id="filter-form">
+    <fieldset><legend>Размер</legend><div class="options">${choices('size',['',...allSizes],sizeFilter)}</div></fieldset>
+    <fieldset><legend>Цвет</legend><div class="options">${choices('color',['',...colors],colorFilter)}</div></fieldset>
+    <button class="primary" aria-live="polite">Показать вещи</button>
+    <button type="button" class="under" data-clear-filters>Сбросить фильтры</button>
+  </form>`, 'filters');
+  const form = get('filter-form');
+  function updateCount() {
+    const data = new FormData(form);
+    const n = matching(data.get('size'),data.get('color')).length;
+    const apply = form.querySelector('.primary');
+    apply.textContent = n ? 'Показать ' + countText(n) : 'Нет подходящих вещей';
+    apply.disabled = !n;
+  }
+  form.onchange = updateCount;
+  updateCount();
 }
 function openPanel(type) {
   if (type === 'cart') return showCart();
@@ -149,23 +263,34 @@ function openPanel(type) {
     const p = find(id); return `<div class="row">${thumbnail(p)}<div><button class="under" data-detail="${id}">${p.name}</button><p>${money(p.price)}</p><button data-unsave="${id}">Убрать</button></div></div>`;
   }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p>');
   if (type === 'profile') return panel('Профиль', '<p>Ваши сохранённые вещи на этом устройстве.</p><button class="under" data-panel="saved">Избранное (' + saved.size + ')</button>');
-  if (type === 'menu') return panel('Меню', '<nav class="menu-list">' + document.querySelector('.mast nav').innerHTML + '</nav>');
-  if (type === 'filters') {
-    panel('Фильтры', `<form id="filter-form" class="fields"><label>Размер<select name="size">${options(['',...new Set(products.flatMap(p => p.sizes))],sizeFilter)}</select></label><label>Цвет<select name="color">${options(['',...new Set(products.map(p => p.color))],colorFilter)}</select></label><button class="primary">Показать вещи</button><button type="button" class="under" data-clear-filters>Сбросить фильтры</button></form>`);
+  if (type === 'menu') {
+    const links = document.querySelector('.mast nav').innerHTML;
+    panel('Меню', `<nav class="menu-list">${links}</nav>
+      <nav class="menu-list secondary" aria-label="Подборки">
+        <a href="catalog.html?edit=new#catalog">Новые поступления</a>
+        <a href="catalog.html?edit=layers#catalog">Верхний слой</a>
+        <button data-panel="saved">Избранное (${saved.size})</button>
+      </nav>`);
     return;
   }
-
+  if (type === 'filters') return filterPanel();
 }
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (!['header-search','footer-search','filter-form'].includes(form.id)) return;
+  if (form.id === 'choose-size') {
+    event.preventDefault();
+    add(form.dataset.product,new FormData(form).get('size'));
+    return;
+  }
+  if (!['header-search','filter-form'].includes(form.id)) return;
   if (!onCatalogPage) return;
   event.preventDefault();
   if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
   const data = new FormData(form);
-  if (form.id !== 'filter-form') { newArrivals = false; category = 'Все'; sizeFilter = ''; colorFilter = ''; query = data.get('q').trim(); }
-  else { sizeFilter = data.get('size'); colorFilter = data.get('color'); }
-  renderCatalog();
+  if (form.id === 'filter-form') {
+    sizeFilter = data.get('size'); colorFilter = data.get('color');
+    renderCatalog();
+  } else reset('Все',data.get('q').trim());
   if (drawer.open) drawer.close();
   get('catalog').scrollIntoView();
   if (form.id !== 'filter-form') get('catalog').querySelector('h1').focus({preventScroll:true});
@@ -174,20 +299,40 @@ document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
   if (!target) return;
   const d = target.dataset;
-  if (d.group) { if (onCatalogPage) reset(d.group); if (drawer.open) drawer.close(); }
+  if (d.group) {
+    if (onCatalogPage && target.tagName === 'BUTTON') {
+      category = d.group;
+      renderCatalog();
+    }
+    if (drawer.open) drawer.close();
+  }
+  else if (d.clear) {
+    if (d.clear === 'edit') edit = '';
+    if (d.clear === 'q') { query = ''; get('header-search').elements.q.value = ''; }
+    if (d.clear === 'size') sizeFilter = '';
+    if (d.clear === 'color') colorFilter = '';
+    renderCatalog();
+    (get('criteria').firstElementChild || get('filters-button')).focus({preventScroll:true});
+  }
+  else if (d.photo) {
+    const photos = body.querySelector('.photos');
+    photos.children[Number(d.photo)].scrollIntoView({block:'nearest',inline:'start',behavior:motion()});
+  }
   else if ('jump' in d && drawer.open) drawer.close();
   else if (d.panel) openPanel(d.panel);
   else if (d.detail) detail(find(d.detail));
   else if (d.quick) {
     const product = find(d.quick);
     if (product.sizes.length === 1) add(product.id, product.sizes[0]);
-    else panel(product.name, thumbnail(product) + '<p>Выберите размер</p><div class="sizes">' + sizeButtons(product) + '</div>');
+    else quickView(product);
   }
   else if (d.add) add(d.add,d.size);
   else if (d.cols) columns(d.cols);
   else if (d.save) {
     if (saved.has(d.save)) saved.delete(d.save); else saved.add(d.save);
-    sync(); detail(find(d.save)); body.querySelector('[data-save]').focus();
+    sync();
+    target.setAttribute('aria-pressed', String(saved.has(d.save)));
+    target.textContent = saved.has(d.save) ? 'Убрать из избранного' : 'В избранное';
   }
   else if (d.unsave) { saved.delete(d.unsave); sync(); openPanel('saved'); }
   else if ('change' in d || 'remove' in d) {
@@ -200,6 +345,7 @@ document.addEventListener('click', event => {
   else if ('clearFilters' in d) { sizeFilter = ''; colorFilter = ''; renderCatalog(); drawer.close(); }
   else if ('checkout' in d) panel('Оформление', '<p>Вы дошли до конца демонстрационного заказа. Заказ не отправлен, оплата не требуется.</p><button data-panel="cart" class="primary">Вернуться в корзину</button>');
 });
+const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 if (get('catalog-preview')) {
   const params = new URLSearchParams(location.search);
   if (params.has('q') || params.has('group')) location.replace('catalog.html' + location.search + '#catalog');
@@ -211,23 +357,23 @@ if (get('catalog-preview')) {
   const rail = get('catalog-preview');
   const catalogLink = document.querySelector('.catalog-more a');
   function updateArrows() {
-    get('rail-prev').disabled = rail.scrollLeft < 2;
-    get('rail-next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
-  }
-  function moveTo(left) {
-    rail.scrollTo({left, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    const offset = Math.abs(rail.scrollLeft);
+    get('rail-prev').disabled = offset < 2;
+    get('rail-next').disabled = offset + rail.clientWidth >= rail.scrollWidth - 2;
+    document.querySelector('.rail-controls').hidden = rail.scrollWidth <= rail.clientWidth + 2;
   }
   function moveByCard(direction) {
-    const item = rail.firstElementChild;
-    if (item) moveTo(rail.scrollLeft + direction * (item.offsetWidth + parseFloat(getComputedStyle(rail).columnGap)));
+    const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
+    const index = Math.round(Math.abs(rail.scrollLeft) / step);
+    const next = rail.children[index + direction];
+    if (next) rail.scrollTo({left:(index + direction)*step*(getComputedStyle(rail).direction === 'rtl' ? -1 : 1),behavior:motion()});
   }
   get('rail-prev').onclick = () => moveByCard(-1);
   get('rail-next').onclick = () => moveByCard(1);
   rail.addEventListener('scroll', updateArrows, {passive:true});
   new ResizeObserver(updateArrows).observe(rail);
   function renderPreview(group) {
-    const matching = group === 'Все' ? products : products.filter(p => p.group === group);
-    const selected = matching.slice(0, 6);
+    const selected = catalogOrder.filter(p => group === 'Все' || p.group === group);
     get('catalog-preview').innerHTML = selected.map(card).join('');
     rail.scrollLeft = 0;
     updateArrows();
@@ -241,21 +387,19 @@ if (get('catalog-preview')) {
     if (button) renderPreview(button.dataset.previewGroup);
   });
   renderPreview('Все');
-  get('capsule-items').innerHTML = ['taupe','white','fleece'].map(id => card(find(id))).join('');
+  get('capsule-items').innerHTML = byId(edits.north.ids).map(card).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
 }
 if (onCatalogPage) {
   get('categories').innerHTML = groups.map(g => `<button class="label" data-group="${g}">${g}</button>`).join('');
-  get('sort').onchange = renderCatalog;
+  get('sort').onchange = () => renderCatalog();
   get('clear').onclick = () => reset();
-  let userSetColumns = false;
-  document.querySelectorAll('button[data-cols]').forEach(b => b.addEventListener('click', () => { userSetColumns = true; }));
-  const phone = matchMedia('(max-width:680px)');
-  phone.addEventListener('change', () => { if (!userSetColumns) columns(phone.matches ? 2 : 4); });
-  columns(phone.matches ? 2 : 4);
-  query = new URLSearchParams(location.search).get('q')?.trim() || '';
-  const initialGroup = new URLSearchParams(location.search).get('group');
-  if (groups.includes(initialGroup)) category = initialGroup;
-  renderCatalog();
+  phone.addEventListener('change',setViewChoices);
+  setViewChoices();
+  restoreCatalog();
+  addEventListener('popstate', () => {
+    if (drawer.open) drawer.close();
+    restoreCatalog();
+  });
 }
 sync();

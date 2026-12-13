@@ -6,14 +6,14 @@ const sizes = ['XS', 'S', 'M', 'L'];
 const sheet = (x, y, width) => ({src:collage, crop:[x,y,width], width:853, height:1280});
 const photo = name => ({src:photoDir + name});
 const products = [
-  {id:'fleece', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes, front:photo('04-navy-fleece-hanger.svg'), back:sheet(10,115,510)},
-  {id:'denim', name:'Прямые джинсы', group:'Мужчинам', color:'Графит', hex:'#3e3b36', price:3200, sizes, front:sheet(5,613,485), back:sheet(542,875,308)},
-  {id:'beanie', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
-  {id:'sneakers', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
-  {id:'white', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes, front:photo('05-white-fleece-on-person.svg'), back:{...photo('05-white-fleece-on-person.svg'),crop:[538,252,365],width:960,height:1280}},
-  {id:'trench', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
-  {id:'hoodie', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.svg'), back:photo('02-hoodie-on-person.svg')},
-  {id:'taupe', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes, front:photo('06-taupe-fleece-hanger.svg'), back:{...photo('06-taupe-fleece-hanger.svg'),crop:[307,290,410],width:960,height:1280}}
+  {id:'fleece', kind:'Флис', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes, front:photo('04-navy-fleece-hanger.svg'), back:sheet(10,115,510)},
+  {id:'denim', kind:'Брюки и джинсы', name:'Прямые джинсы', group:'Мужчинам', color:'Графит', hex:'#3e3b36', price:3200, sizes, front:sheet(5,613,485), back:sheet(542,875,308)},
+  {id:'beanie', kind:'Аксессуары', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
+  {id:'sneakers', kind:'Обувь', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
+  {id:'white', kind:'Флис', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes, front:photo('05-white-fleece-on-person.svg'), back:{...photo('05-white-fleece-on-person.svg'),crop:[538,252,365],width:960,height:1280}},
+  {id:'trench', kind:'Верхняя одежда', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
+  {id:'hoodie', kind:'Худи', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.svg'), back:photo('02-hoodie-on-person.svg')},
+  {id:'taupe', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes, front:photo('06-taupe-fleece-hanger.svg'), back:{...photo('06-taupe-fleece-hanger.svg'),crop:[307,290,410],width:960,height:1280}}
 ];
 const groups = ['Все','Женщинам','Мужчинам','Детям'];
 const get = id => document.getElementById(id);
@@ -21,19 +21,27 @@ const find = id => products.find(product => product.id === id);
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + '\u00a0₽';
 const drawer = get('drawer');
 const searchPanel = get('search-panel');
-const onCatalogPage = Boolean(get('listing'));
 const body = get('panel-body');
-let category = 'Все', sizeFilter = '', colorFilter = '', query = '';
+let sizeFilter = '';
 function read(key) {
   try { const value = JSON.parse(localStorage.getItem('vesh.collection.' + key)); return Array.isArray(value) ? value : []; }
   catch { return []; }
 }
 let cart = read('cart').filter(row => row && find(row.id)?.sizes.includes(row.size) && Number.isInteger(row.qty) && row.qty > 0 && row.qty <= 99);
 let saved = new Set(read('saved').filter(id => find(id)));
+function syncBookmarks() {
+  document.querySelectorAll('[data-bookmark]').forEach(button => {
+    const product = find(button.dataset.bookmark);
+    const active = saved.has(product.id);
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', (active ? 'Убрать из избранного' : 'В избранное') + ': ' + product.name);
+  });
+}
 function sync() {
   document.querySelectorAll('[data-count]').forEach(el => {
     el.textContent = el.dataset.count === 'cart' ? cart.reduce((n,row) => n + row.qty,0) : saved.size;
   });
+  syncBookmarks();
   const badge = document.querySelector('.cart-total');
   badge.hidden = badge.textContent === '0';
   badge.parentElement.setAttribute('aria-label', 'Корзина, количество: ' + badge.textContent);
@@ -54,14 +62,17 @@ function media(view, extra = '') {
 function sizeButtons(p) {
   return p.sizes.map(s => `<button data-add="${p.id}" data-size="${s}" aria-label="Добавить: ${p.name}, размер ${s}">${s}</button>`).join('');
 }
+function productFrame(p) {
+  return `<div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}">${media(p.front)}${media(p.back,'alternate')}</button><button class="quick-plus" data-quick="${p.id}" aria-label="Добавить в корзину: ${p.name}">+</button></div>`;
+}
 function card(p) {
-  return `<article class="card"><div class="frame"><button class="pic" data-detail="${p.id}" aria-label="Рассмотреть: ${p.name}">${media(p.front)}${media(p.back,'alternate')}</button><button class="quick-plus" data-quick="${p.id}" aria-label="Добавить в корзину: ${p.name}">+</button></div>
+  return `<article class="card">${productFrame(p)}
     <button class="card-name text-link" data-detail="${p.id}" title="${p.name}">${p.name}</button>
     <span class="price">${money(p.price)}</span><span class="swatch" style="background:${p.hex}" title="${p.color}" aria-label="Цвет: ${p.color}" role="img"></span></article>`;
 }
 function matchesQuery(product, term) {
   const normalize = s => s.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
-  const text = normalize([product.name, product.brand, product.color].join(' '));
+  const text = normalize([product.name, product.brand, product.color, product.kind].join(' '));
   return normalize(term).split(/\s+/).every(word => text.includes(word));
 }
 function showSuggestions() {
@@ -90,87 +101,7 @@ const edits = {
 };
 const byId = ids => ids.map(find);
 const catalogOrder = byId(['taupe','hoodie','white','fleece','denim','beanie','sneakers','trench']);
-const unique = values => [...new Set(values)];
-const allSizes = unique(products.flatMap(p => p.sizes));
-const colors = unique(products.map(p => p.color));
-const phone = matchMedia('(max-width:680px)');
-let edit = '';
-
-function matching(size = sizeFilter, color = colorFilter) {
-  const base = edit ? byId(edits[edit].ids) : catalogOrder;
-  return base.filter(p => (category === 'Все' || p.group === category) &&
-    (!size || p.sizes.includes(size)) && (!color || p.color === color) && matchesQuery(p, query));
-}
-function countText(n) {
-  return n + (n === 1 ? ' модель' : n >= 2 && n <= 4 ? ' модели' : ' моделей');
-}
-function renderCatalog(writeURL = true) {
-  const result = matching();
-  const sort = get('sort').value;
-  if (sort !== 'default') {
-    const direction = sort === 'asc' ? 1 : -1;
-    result.sort((a,b) => direction * (a.price-b.price));
-  }
-  get('catalog').querySelector('h1').textContent = edit ? edits[edit].title : query ? 'Результаты поиска' : 'Каталог';
-  get('catalog-total').textContent = countText(result.length);
-  get('listing').innerHTML = result.map(card).join('');
-  get('no-results').hidden = result.length > 0;
-  const active = {edit: edits[edit]?.title, q: query && '«' + query + '»', size: sizeFilter && 'Размер ' + sizeFilter, color: colorFilter};
-  const criteria = get('criteria');
-  criteria.replaceChildren();
-  for (const [key,label] of Object.entries(active)) {
-    if (!label) continue;
-    const clear = document.createElement('button');
-    clear.dataset.clear = key;
-    clear.textContent = key === 'edit' ? 'Весь каталог' : label;
-    if (key !== 'edit') clear.setAttribute('aria-label','Убрать фильтр «' + label + '»');
-    criteria.append(clear);
-  }
-  criteria.hidden = !criteria.childElementCount;
-  const n = [sizeFilter,colorFilter].filter(Boolean).length;
-  get('filters-button').textContent = n ? 'Фильтры (' + n + ')' : 'Фильтры';
-  get('categories').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === category)));
-  if (writeURL) {
-    const params = new URLSearchParams();
-    for (const [key,value] of Object.entries({edit,group:category === 'Все' ? '' : category,q:query,size:sizeFilter,color:colorFilter,sort:sort === 'default' ? '' : sort})) {
-      if (value) params.set(key,value);
-    }
-    const url = new URL(location.href);
-    url.search = params.toString();
-    if (url.href !== location.href) history.pushState(null,'',url);
-  }
-}
-function restoreCatalog() {
-  const params = new URLSearchParams(location.search);
-  edit = Object.hasOwn(edits,params.get('edit')) ? params.get('edit') : '';
-  category = groups.includes(params.get('group')) ? params.get('group') : 'Все';
-  query = params.get('q')?.trim() || '';
-  sizeFilter = allSizes.includes(params.get('size')) ? params.get('size') : '';
-  colorFilter = colors.includes(params.get('color')) ? params.get('color') : '';
-  get('sort').value = ['asc','desc'].includes(params.get('sort')) ? params.get('sort') : 'default';
-  get('header-search').elements.q.value = query;
-  renderCatalog(false);
-}
-function reset(group = 'Все', term = '') {
-  edit = ''; category = group; sizeFilter = ''; colorFilter = ''; query = term;
-  get('header-search').elements.q.value = term;
-  get('sort').value = 'default';
-  renderCatalog();
-}
-function columns(n) {
-  get('listing').dataset.cols = n;
-  document.querySelectorAll('button[data-cols]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cols === String(n))));
-}
-function setViewChoices() {
-  const choices = phone.matches ? [1,2] : [2,4];
-  document.querySelectorAll('button[data-cols]').forEach((b,i) => {
-    const n = choices[i];
-    b.dataset.cols = n;
-    b.setAttribute('aria-label', n + (n === 1 ? ' колонка' : ' колонки'));
-    b.innerHTML = '<span aria-hidden="true">' + '<i></i>'.repeat(n*n) + '</span>';
-  });
-  columns(choices[1]);
-}
+catalogOrder.push(...products.filter(p => !catalogOrder.includes(p)));
 function panel(title, html, type = 'standard') {
   drawer.dataset.type = type;
   if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
@@ -234,29 +165,6 @@ function add(id,size) {
   if (row) row.qty = Math.min(99,row.qty + 1); else cart.push({id,size,qty:1});
   sync(); showCart();
 }
-function filterPanel() {
-  const choices = (key,values,current) => values.map(v => {
-    const item = key === 'color' && products.find(p => p.color === v);
-    const swatch = item ? '<i class="swatch" style="background:' + item.hex + '"></i>' : '';
-    return `<label><input type="radio" name="${key}" value="${v}" ${current === v ? 'checked' : ''}><span>${swatch}${v || 'Все'}</span></label>`;
-  }).join('');
-  panel('Фильтры', `<form id="filter-form">
-    <fieldset><legend>Размер</legend><div class="options">${choices('size',['',...allSizes],sizeFilter)}</div></fieldset>
-    <fieldset><legend>Цвет</legend><div class="options">${choices('color',['',...colors],colorFilter)}</div></fieldset>
-    <button class="primary" aria-live="polite">Показать вещи</button>
-    <button type="button" class="under" data-clear-filters>Сбросить фильтры</button>
-  </form>`, 'filters');
-  const form = get('filter-form');
-  function updateCount() {
-    const data = new FormData(form);
-    const n = matching(data.get('size'),data.get('color')).length;
-    const apply = form.querySelector('.primary');
-    apply.textContent = n ? 'Показать ' + countText(n) : 'Нет подходящих вещей';
-    apply.disabled = !n;
-  }
-  form.onchange = updateCount;
-  updateCount();
-}
 function openPanel(type) {
   if (type === 'cart') return showCart();
   if (type === 'saved') return panel('Избранное', saved.size ? [...saved].map(id => {
@@ -272,7 +180,6 @@ function openPanel(type) {
       </nav>`);
     return;
   }
-  if (type === 'filters') return filterPanel();
 }
 document.addEventListener('submit', event => {
   const form = event.target;
@@ -281,38 +188,12 @@ document.addEventListener('submit', event => {
     add(form.dataset.product,new FormData(form).get('size'));
     return;
   }
-  if (!['header-search','filter-form'].includes(form.id)) return;
-  if (!onCatalogPage) return;
-  event.preventDefault();
-  if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
-  const data = new FormData(form);
-  if (form.id === 'filter-form') {
-    sizeFilter = data.get('size'); colorFilter = data.get('color');
-    renderCatalog();
-  } else reset('Все',data.get('q').trim());
-  if (drawer.open) drawer.close();
-  get('catalog').scrollIntoView();
-  if (form.id !== 'filter-form') get('catalog').querySelector('h1').focus({preventScroll:true});
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
   if (!target) return;
   const d = target.dataset;
-  if (d.group) {
-    if (onCatalogPage && target.tagName === 'BUTTON') {
-      category = d.group;
-      renderCatalog();
-    }
-    if (drawer.open) drawer.close();
-  }
-  else if (d.clear) {
-    if (d.clear === 'edit') edit = '';
-    if (d.clear === 'q') { query = ''; get('header-search').elements.q.value = ''; }
-    if (d.clear === 'size') sizeFilter = '';
-    if (d.clear === 'color') colorFilter = '';
-    renderCatalog();
-    (get('criteria').firstElementChild || get('filters-button')).focus({preventScroll:true});
-  }
+  if (d.group && drawer.open) drawer.close();
   else if (d.photo) {
     const photos = body.querySelector('.photos');
     photos.children[Number(d.photo)].scrollIntoView({block:'nearest',inline:'start',behavior:motion()});
@@ -326,10 +207,11 @@ document.addEventListener('click', event => {
     else quickView(product);
   }
   else if (d.add) add(d.add,d.size);
-  else if (d.cols) columns(d.cols);
-  else if (d.save) {
-    if (saved.has(d.save)) saved.delete(d.save); else saved.add(d.save);
+  else if (d.save || d.bookmark) {
+    const id = d.save || d.bookmark;
+    if (saved.has(id)) saved.delete(id); else saved.add(id);
     sync();
+    if (d.bookmark) return;
     target.setAttribute('aria-pressed', String(saved.has(d.save)));
     target.textContent = saved.has(d.save) ? 'Убрать из избранного' : 'В избранное';
   }
@@ -341,7 +223,6 @@ document.addEventListener('click', event => {
     sync(); showCart();
     (body.querySelector(`[data-row="${i}"][data-change="${d.change}"]:enabled`) || drawer.querySelector('form button')).focus();
   }
-  else if ('clearFilters' in d) { sizeFilter = ''; colorFilter = ''; renderCatalog(); drawer.close(); }
   else if ('checkout' in d) panel('Оформление', '<p>Вы дошли до конца демонстрационного заказа. Заказ не отправлен, оплата не требуется.</p><button data-panel="cart" class="primary">Вернуться в корзину</button>');
 });
 const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
@@ -388,17 +269,5 @@ if (get('catalog-preview')) {
   renderPreview('Все');
   get('capsule-items').innerHTML = byId(edits.north.ids).map(card).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
-}
-if (onCatalogPage) {
-  get('categories').innerHTML = groups.map(g => `<button class="label" data-group="${g}">${g}</button>`).join('');
-  get('sort').onchange = () => renderCatalog();
-  get('clear').onclick = () => reset();
-  phone.addEventListener('change',setViewChoices);
-  setViewChoices();
-  restoreCatalog();
-  addEventListener('popstate', () => {
-    if (drawer.open) drawer.close();
-    restoreCatalog();
-  });
 }
 sync();

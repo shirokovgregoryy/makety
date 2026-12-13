@@ -75,16 +75,19 @@ body { font-size:var(--ui); letter-spacing:.01em; }
 .cover-pair img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:50% 37%; }
 @media(min-width:681px) {
   .cover-pair::after { content:""; position:absolute; inset:0; background:rgb(20 14 9 / .25); }
-  .cover-type { text-shadow:0 1px 5px rgb(24 14 6 / .65); }
 }
-.cover-type { inset:auto 0 clamp(44px,6.5vh,88px); text-align:center; }
+.cover-type {
+  inset:auto var(--gutter) clamp(44px,6.5vh,88px);
+  text-align:left;
+  text-shadow:0 1px 5px rgb(24 14 6 / .65);
+}
 .cover-type h1 { font-size:clamp(2.375rem,3.5vw,3.25rem); margin-bottom:6px; text-wrap:balance; }
-.cover-type a { display:inline-block; padding:10px 4px; text-underline-offset:6px; }
+.cover-type a { display:inline-block; padding:10px 0; text-underline-offset:6px; }
 @media(max-width:680px) {
   .cover { height:clamp(380px,min(76svh,150vw),760px); }
   .cover-pair { grid-template-columns:1fr; bottom:-12%; }
   .cover-pair img:first-child { display:none; }
-  .cover-type { inset:auto 0 36px; }
+  .cover-type { bottom:36px; }
 }
 
 /* Consistent product metadata and controls. */

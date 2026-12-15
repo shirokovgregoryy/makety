@@ -3,7 +3,6 @@
 const phone = matchMedia('(max-width:680px)');
 const unique = values => [...new Set(values)];
 const unknown = 'Бренд не указан';
-const sale = item => item.oldPrice > item.price;
 const fresh = item => edits.new.ids.includes(item.id);
 const ages = ['6 мес.', '1 год', '2 года', '3 года', '4 года', ...Array.from({length:6},(_,i)=> (i+5)+' лет'), '11–16 лет'];
 const options = {
@@ -21,7 +20,6 @@ const blank = () => ({...Object.fromEntries(keys.map(k=>[k,[]])), min:'', max:''
 const isPrice = v => /^\d{1,7}$/.test(v);
 const sortShort = {default:'Сортировка',new:'Новые',asc:'Дешевле',desc:'Дороже'};
 const sortNames = {default:'Сортировка',new:'Сначала новые',asc:'Сначала дешевле',desc:'Сначала дороже'};
-const escaped = s => String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const listing = get('listing');
 const search = get('header-search');
 let group = 'Все', query = '', edit = '', selected = blank();
@@ -107,22 +105,6 @@ function countText(n) {
   const last = n % 10;
   const noun = n%100 >= 11 && n%100 <= 14 ? 'моделей' : last===1 ? 'модель' : last>=2 && last<=4 ? 'модели' : 'моделей';
   return n+' '+noun;
-}
-function resultCard(p) {
-  const title = p.brand || p.name;
-  const subtitle = p.brand ? p.name : p.color;
-  const size = p.sizes[0]==='Единый' ? 'Единый размер' : 'Размер ' + escaped(p.sizes[0]);
-  const onlySize = p.sizes.length === 1 ? '<span class="only-size">' + size + '</span>' : '';
-  return `<article class="card">
-    ${productFrame(p)}
-    <div class="item-caption">
-      <button class="item-title" data-detail="${p.id}"><span>${escaped(title)}</span><span>${escaped(subtitle)}</span></button>
-      <button class="bookmark" data-bookmark="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="В избранное: ${escaped(p.name)}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7 3.6 12.2C-1.8 6.4 6.2-1.2 12 5.9c5.8-7.1 13.8.5 8.4 6.3Z"/></svg>
-      </button>
-      <div class="item-price">${sale(p)?'<s>'+money(p.oldPrice)+'</s> ':''}<span class="price">${money(p.price)}</span>${onlySize}</div>
-    </div>
-  </article>`;
 }
 function tokens(choice) {
   const list = keys.flatMap(key=>choice[key].map(value=>[key,value,
@@ -364,4 +346,10 @@ window.addEventListener('popstate',()=>{
 });
 setViewChoices();
 handleURL();
+window.addEventListener('pageshow',()=>{
+  if (history.state?.listingY != null) {
+    window.scrollTo(0,history.state.listingY);
+    history.replaceState(null,'');
+  }
+});
 })();

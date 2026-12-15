@@ -72,7 +72,7 @@
   #purchase .sizes label:hover input:enabled + span { border-color:var(--ink); }
 }
 @media(min-width:1001px) and (min-height:820px) {
-  .product-layout:has(.product-shot:nth-child(3)) #product-copy:not(:has(details[open])) {
+  .product-layout:has(.product-shot:nth-child(3)) #product-copy {
     position:sticky; top:calc(var(--mast-height) + 22px);
   }
 }

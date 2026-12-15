@@ -186,8 +186,7 @@ function showRelated() {
   get('related').hidden=false;
 }
 
-// Use native touch scrolling for the mobile strip. The full-screen viewer
-// reuses the exact same crops as the strip, including the contact sheet.
+// One native strip for paired desktop photos and swipeable mobile photos.
 function setupGallery() {
   const gallery=get('product-gallery');
   if (!shots.length) {
@@ -195,24 +194,72 @@ function setupGallery() {
     return;
   }
   const caption=i=>data.photos?.[i] || 'Фото '+(i+1);
-  gallery.innerHTML=`<div class="product-strip">${shots.map((shot,i)=>
+  gallery.innerHTML=`<div class="gallery-track"><div class="product-strip" id="photo-strip">${shots.map((shot,i)=>
     `<button class="frame product-shot" aria-haspopup="dialog" aria-label="Увеличить фото ${i+1}. ${escaped(caption(i))}">
       ${media(shot,'',i<2)}
-    </button>`).join('')}</div>
+    </button>`).join('')}</div></div>
     ${shots.length>1?`<div class="strip-steps">${shots.map((_,i)=>
       `<button aria-label="Фото ${i+1}. ${escaped(caption(i))}" aria-pressed="${i===0}"></button>`).join('')}</div>`:''}`;
   const strip=gallery.querySelector('.product-strip');
   const frames=[...strip.children];
   const steps=gallery.querySelectorAll('.strip-steps button');
-  const toSlide=i=>frames[i].scrollIntoView({block:'nearest',inline:'start',behavior:motion()});
-  steps.forEach((btn,i)=>btn.onclick=()=>toSlide(i));
-  strip.addEventListener('scroll',()=>{
-    const edge=getComputedStyle(strip).direction==='rtl' ? 'right' : 'left';
-    const start=strip.getBoundingClientRect()[edge];
-    const distance=el=>Math.abs(el.getBoundingClientRect()[edge]-start);
-    const nearest=frames.reduce((best,el,i)=>distance(el)<distance(frames[best]) ? i : best,0);
-    steps.forEach((el,i)=>el.setAttribute('aria-pressed',String(nearest===i)));
-  },{passive:true});
+  let target=null;
+  const stride=()=>Math.abs(frames[1].offsetLeft-frames[0].offsetLeft);
+  const visibleCount=()=>stride()+frames[1].offsetWidth<=strip.clientWidth+1 ? 2 : 1;
+  const lastStart=()=>frames.length-visibleCount();
+  function nearest() {
+    const left=Math.abs(strip.scrollLeft);
+    // The last photo may snap to the far edge instead of the start.
+    return left>=strip.scrollWidth-strip.clientWidth-1 ? lastStart() : Math.round(left/stride());
+  }
+  function toSlide(i) {
+    target=Math.min(i,lastStart());
+    const left=frames[target].offsetLeft-frames[0].offsetLeft;
+    strip.scrollTo({left,behavior:motion()});
+  }
+  function reveal(i) {
+    frames[i].focus({preventScroll:true});
+    const start=nearest();
+    if (i<start || i>=start+visibleCount()) toSlide(i);
+  }
+  if (frames.length>1) {
+    const arrows=['prev','next'].map((name,i)=>{
+      const button=get('view-'+name).cloneNode(true);
+      button.hidden=true;
+      button.id='photo-'+name;
+      button.className='gallery-arrow';
+      button.setAttribute('aria-controls',strip.id);
+      button.onclick=()=>move(i===0?-1:1);
+      strip.parentNode.append(button);
+      return button;
+    });
+    function move(direction) {
+      const positions=lastStart()+1;
+      toSlide(((target??nearest())+direction+positions)%positions);
+    }
+    function syncStrip() {
+      const active=nearest();
+      steps.forEach((el,i)=>el.setAttribute('aria-pressed',String(active===i)));
+      if (active===target) target=null;
+    }
+    new ResizeObserver(()=>{
+      arrows.forEach(btn=>btn.hidden=strip.scrollWidth<=strip.clientWidth+1);
+      target=null;
+      syncStrip();
+    }).observe(strip);
+    steps.forEach((btn,i)=>btn.onclick=()=>toSlide(i));
+    strip.addEventListener('scroll',syncStrip,{passive:true});
+    strip.addEventListener('scrollend',()=>{target=null;});
+    gallery.addEventListener('keydown',e=>{
+      if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+      e.preventDefault();
+      const direction=(e.key==='ArrowRight'?1:-1)*(getComputedStyle(strip).direction==='rtl'?-1:1);
+      const focused=frames.indexOf(e.target);
+      if (focused===-1) return move(direction);
+      const next=(focused+direction+frames.length)%frames.length;
+      reveal(next);
+    });
+  }
   const viewer=get('viewer'), viewport=get('view-window'), image=get('view-image');
   const zoom=get('view-zoom');
   let current=0, magnified=false;
@@ -240,10 +287,7 @@ function setupGallery() {
     select(i);
   });
   viewer.addEventListener('close',()=>{
-    if (strip.scrollWidth>strip.clientWidth) {
-      frames[current].focus({preventScroll:true});
-      toSlide(current);
-    }
+    if (frames.length>1) reveal(current);
   });
   get('view-close').onclick=()=>viewer.close();
   get('view-prev').onclick=()=>select(current-1);

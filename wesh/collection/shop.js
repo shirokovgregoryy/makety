@@ -6,14 +6,14 @@ const sizes = ['XS', 'S', 'M', 'L'];
 const sheet = (x, y, width) => ({src:collage, crop:[x,y,width], width:853, height:1280});
 const photo = name => ({src:photoDir + name});
 const products = [
-  {id:'fleece', kind:'Флис', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes:['M'], front:photo('04-navy-fleece-hanger.webp'), back:sheet(10,115,510)},
-  {id:'denim', kind:'Брюки и джинсы', name:'Прямые джинсы', group:'Мужчинам', color:'Графит', hex:'#3e3b36', price:3200, sizes, stock:{M:2}, unavailable:['XL'], front:sheet(5,613,485), back:sheet(542,864,308)},
-  {id:'beanie', kind:'Аксессуары', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
-  {id:'sneakers', kind:'Обувь', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
-  {id:'white', kind:'Флис', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes:['M'], front:photo('05-white-fleece-on-person.webp'), back:{...photo('05-white-fleece-on-person.webp'),crop:[538,252,365],width:960,height:1280}},
-  {id:'trench', kind:'Верхняя одежда', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
-  {id:'hoodie', kind:'Худи', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.webp'), back:photo('02-hoodie-on-person.webp')},
-  {id:'taupe', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes:['S'], front:photo('06-taupe-fleece-hanger.webp'), back:{...photo('06-taupe-fleece-hanger.webp'),crop:[307,290,410],width:960,height:1280}}
+  {id:'fleece', condition:'Отличное', kind:'Флис', name:'Флис на молнии', brand:'The North Face', group:'Мужчинам', color:'Индиго', hex:'#282a3a', price:3900, sizes:['M'], front:photo('04-navy-fleece-hanger.webp'), back:sheet(10,115,510)},
+  {id:'denim', condition:'Хорошее', kind:'Брюки и джинсы', name:'Прямые джинсы', group:'Мужчинам', color:'Графит', hex:'#3e3b36', price:3200, sizes, stock:{M:2}, unavailable:['XL'], front:sheet(5,613,485), back:sheet(542,864,308)},
+  {id:'beanie', condition:'Отличное', kind:'Аксессуары', name:'Шапка бини', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:1200, sizes:['Единый'], front:sheet(620,0,183), back:sheet(208,0,157)},
+  {id:'sneakers', condition:'Хорошее', kind:'Обувь', name:'Замшевые кроссовки', group:'Мужчинам', color:'Серый', hex:'#998d7d', price:4500, sizes:['39','40','41','42'], front:sheet(649,1010,201), back:sheet(292,1005,205)},
+  {id:'white', condition:'Отличное', kind:'Флис', name:'Флис с узором', brand:'The North Face', group:'Женщинам', color:'Молочный', hex:'#dcd5c7', price:3400, sizes:['M'], front:photo('05-white-fleece-on-person.webp'), back:{...photo('05-white-fleece-on-person.webp'),crop:[538,252,365],width:960,height:1280}},
+  {id:'trench', condition:'Новый с биркой', kind:'Верхняя одежда', name:'Светлый тренч', group:'Женщинам', color:'Песочный', hex:'#c9b79f', price:5700, sizes, front:null, back:null},
+  {id:'hoodie', condition:'Отличное', kind:'Худи', name:'Худи с вышивкой', brand:'Adidas', group:'Мужчинам', color:'Чёрный', hex:'#272522', price:2900, sizes, front:photo('01-hoodie-hanger.webp'), back:photo('02-hoodie-on-person.webp')},
+  {id:'taupe', condition:'Отличное', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes:['S'], front:photo('06-taupe-fleece-hanger.webp'), back:{...photo('06-taupe-fleece-hanger.webp'),crop:[307,290,410],width:960,height:1280}}
 ];
 // Keep sold items reachable by URL or from favorites, outside live listings.
 const archive = [{...products.find(p=>p.id==='fleece'), id:'fleece-archive', original:'fleece', sizes:['L'], sold:true}];
@@ -38,14 +38,57 @@ function read(key) {
   try { const value = JSON.parse(localStorage.getItem('vesh.collection.' + key)); return Array.isArray(value) ? value : []; }
   catch { return []; }
 }
+// Preview links stay in this history entry. Opening a sample never replaces a shopper's bag.
+const previewMode=get('basket-content') && new URLSearchParams(location.search).get('demo');
+const sampleCart=previewMode==='1' || previewMode==='sold';
+const demoPromo='TEST10';
 function loadCart() {
-  // A previously selected size can sell out. Leave it visible for removal.
-  return read('cart').filter(row => row && find(row.id) && typeof row.size === 'string'
-    && Number.isInteger(row.qty) && row.qty>0 && row.qty<=99);
+  let rows=read('cart');
+  if (sampleCart) {
+    rows=history.state?.cartSample?.rows || [
+      {id:'white',size:'M',qty:1},
+      previewMode==='sold' ? {id:'fleece-archive',size:'L',qty:1} : {id:'denim',size:'M',qty:1}
+    ];
+  }
+  // Retain sold items for review and removal. One line per item and label size.
+  const unique=[];
+  for (const row of rows) {
+    if (!row || !find(row.id) || typeof row.size!=='string' ||
+        !Number.isInteger(row.qty) || row.qty<1 || row.qty>99) continue;
+    const existing=unique.find(r=>r.id===row.id && r.size===row.size);
+    if (existing) existing.qty=Math.min(99,existing.qty+row.qty);
+    else unique.push({id:row.id,size:row.size,qty:row.qty});
+  }
+  return unique;
+}
+function loadPromo() {
+  return (sampleCart ? history.state?.cartSample?.code : read('promo')[0])===demoPromo ? demoPromo : '';
 }
 function loadSaved() { return new Set(read('saved').filter(id=>find(id))); }
-let cart = loadCart();
-let saved = loadSaved();
+let cart=loadCart();
+let cartPromo=loadPromo();
+let saved=loadSaved();
+function cartTotals() {
+  let regular=0, subtotal=0, count=0, blocked=false;
+  const rows=cart.map(({id,size,qty})=>{
+    const p=find(id), limit=stock(p,size);
+    const units=Math.min(qty,limit);
+    const amount=p.price*units;
+    count+=units;
+    regular+=(sale(p)?p.oldPrice:p.price)*units;
+    subtotal+=amount;
+    if (qty>limit) blocked=true;
+    return {p,size,qty,limit,amount};
+  });
+  const discount=cartPromo===demoPromo ? Math.round(subtotal*.1) : 0;
+  return {rows,regular,markdown:regular-subtotal,discount,count,total:subtotal-discount,blocked};
+}
+function cartProblem({p,qty,limit}) {
+  if (p.sold) return 'Вещь продана.';
+  if (!limit) return 'Этого размера уже нет.';
+  if (qty>limit) return 'В наличии '+limit+' шт. Уменьшите количество.';
+  return '';
+}
 function syncBookmarks() {
   document.querySelectorAll('[data-bookmark]').forEach(button => {
     const product = find(button.dataset.bookmark);
@@ -54,7 +97,8 @@ function syncBookmarks() {
     button.setAttribute('aria-label', (active ? 'Убрать из избранного' : 'В избранное') + ': ' + product.name);
   });
 }
-function sync() {
+function sync(persist=true) {
+  if (!cart.length) cartPromo='';
   document.querySelectorAll('[data-count]').forEach(el => {
     el.textContent = el.dataset.count === 'cart' ? cart.reduce((n,row) => n + row.qty,0) : saved.size;
   });
@@ -63,8 +107,15 @@ function sync() {
   const badge = document.querySelector('.cart-total');
   badge.hidden = badge.textContent === '0';
   badge.parentElement.setAttribute('aria-label', 'Корзина, количество: ' + badge.textContent);
+  if (!persist) return;
   try {
-    localStorage.setItem('vesh.collection.cart', JSON.stringify(cart));
+    if (sampleCart) {
+      history.replaceState({...history.state,cartSample:{rows:cart,code:cartPromo}},'');
+    } else {
+      localStorage.setItem('vesh.collection.cart',JSON.stringify(cart));
+      if (cartPromo) localStorage.setItem('vesh.collection.promo',JSON.stringify([cartPromo]));
+      else localStorage.removeItem('vesh.collection.promo');
+    }
     localStorage.setItem('vesh.collection.saved', JSON.stringify([...saved]));
   } catch { /* The demo still works in memory when storage is unavailable. */ }
 }
@@ -186,18 +237,32 @@ function quickView(p) {
 }
 function thumbnail(p) { return '<span class="thumb">' + media(p.front) + '</span>'; }
 function showCart() {
-  if (!cart.length) { panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="catalog.html#catalog">Перейти в каталог</a>'); return; }
-  let total=0, blocked=false;
-  const rows = cart.map(({id,size,qty},i) => {
-    const p = find(id);
-    const available=stock(p,size);
-    if (qty>available) blocked=true;
-    total+=Math.min(available,qty)*p.price;
-    const issue=available ? 'Осталось '+available+' шт. Уменьшите количество.' : 'Этого размера уже нет. Уберите его из корзины.';
-    return `<div class="row">${thumbnail(p)}<div><div class="line"><a class="text-link" ${itemLink(p,size)}>${p.name}</a><span class="price">${money(p.price*Math.min(available,qty))}</span></div><p class="muted">${p.color} · Размер ${escaped(size)}</p>${qty>available?'<p>'+issue+'</p>':''}
-     <div class="line"><div class="quant"><button data-change="-1" data-row="${i}" aria-label="Уменьшить количество">−</button><span>${qty}</span><button data-change="1" data-row="${i}" aria-label="Увеличить количество" ${qty >= stock(p,size) ? 'disabled' : ''}>+</button></div><button data-remove="${i}" class="under">Убрать</button></div></div></div>`;
+  if (!cart.length) {
+    panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="catalog.html">Перейти в каталог</a>');
+    return;
+  }
+  const bill=cartTotals();
+  const rows=bill.rows.map((row,i)=>{
+    const {p,size,qty,limit,amount}=row;
+    const issue=cartProblem(row);
+    const qtyControl=limit>1 || (limit && qty>1) ? `<div class="quant">
+      <button data-change="-1" data-row="${i}" aria-label="Уменьшить количество" ${qty<=1?'disabled':''}>−</button>
+      <span>${qty}</span><button data-change="1" data-row="${i}" aria-label="Увеличить количество" ${qty>=limit?'disabled':''}>+</button>
+    </div>` : `<span class="muted">${limit?'1 шт.':''}</span>`;
+    return `<div class="row">${thumbnail(p)}<div>
+      <div class="line"><a class="text-link" ${itemLink(p,size)}>${p.name}</a>
+      ${limit?'<span class="price">'+money(amount)+'</span>':''}</div>
+      <p class="muted">${p.color} · ${size==='Единый'?'Единый размер':'Размер '+escaped(size)}</p>
+      ${issue?'<p>'+issue+'</p>':''}
+      <div class="line">${qtyControl}<button data-remove="${i}" class="under">Убрать</button></div>
+    </div></div>`;
   }).join('');
-  panel('Корзина', rows + `<div class="cart-summary"><div class="line"><span>Итого</span><span class="price">${money(total)}</span></div><button class="primary" data-checkout ${blocked?'disabled':''}>Оформить заказ</button><p class="muted">Демонстрационный заказ. Оплата отключена.</p></div>`, 'cart');
+  panel('Корзина',rows+`<div class="cart-summary">
+    ${bill.discount?`<div class="line"><span>Промокод ${cartPromo}</span><span class="price">−${money(bill.discount)}</span></div>`:''}
+    <div class="line"><span>Итого</span><span class="price">${money(bill.total)}</span></div>
+    <a class="primary" href="cart.html" data-jump>Перейти в корзину</a>
+    <p class="muted">${bill.blocked?'Проверьте наличие вещей в корзине.':'Стоимость без учёта доставки'}</p>
+  </div>`,'cart');
 }
 function add(id,size) {
   const p = find(id);
@@ -225,11 +290,16 @@ function openPanel(type) {
 }
 // When a page is restored from the browser's back-forward cache its JS
 // state predates the most recent favorite or basket change.
-window.addEventListener('pageshow',event=>{
-  if (!event.persisted) return;
-  cart = loadCart();
-  saved = loadSaved();
-  sync();
+function restoreShop() {
+  cart=loadCart();
+  cartPromo=loadPromo();
+  saved=loadSaved();
+  sync(false);
+  if (drawer.open && drawer.dataset.type==='cart') showCart();
+}
+window.addEventListener('pageshow',event=>{ if (event.persisted) restoreShop(); });
+window.addEventListener('storage',event=>{
+  if (!event.key || ['vesh.collection.cart','vesh.collection.saved','vesh.collection.promo'].includes(event.key)) restoreShop();
 });
 document.addEventListener('click', event => {
   const target = event.target.closest('button,a');
@@ -262,12 +332,16 @@ document.addEventListener('click', event => {
   else if (d.unsave) { saved.delete(d.unsave); sync(); openPanel('saved'); }
   else if ('change' in d || 'remove' in d) {
     const i = Number(d.row ?? d.remove);
-    if (d.change) cart[i].qty += Number(d.change);
-    if (!d.change || cart[i].qty === 0) cart.splice(i,1);
+    if (!cart[i]) return;
+    const row=cart[i];
+    if (!d.change) cart.splice(i,1);
+    else if (d.change==='-1' && row.qty>1) row.qty--;
+    else if (d.change==='1' && row.qty<stock(find(row.id),row.size)) row.qty++;
+    else return;
     sync(); showCart();
     (body.querySelector(`[data-row="${i}"][data-change="${d.change}"]:enabled`) || drawer.querySelector('form button')).focus();
   }
-  else if ('checkout' in d) panel('Оформление', '<p>Вы дошли до конца демонстрационного заказа. Заказ не отправлен, оплата не требуется.</p><button data-panel="cart" class="primary">Вернуться в корзину</button>');
+
 });
 const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 if (get('catalog-preview')) {
@@ -314,4 +388,4 @@ if (get('catalog-preview')) {
   get('capsule-items').innerHTML = byId(edits.north.ids).map(card).join('');
   get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
 }
-sync();
+sync(false);

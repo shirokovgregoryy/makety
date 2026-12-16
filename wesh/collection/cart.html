@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Корзина — ВЕЩЬ</title>
+  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
+  <link rel="stylesheet" href="endings.css?v=30">
+  <script defer src="shop.js?v=19"></script>
+  <link rel="stylesheet" href="cart.css?v=1">
+  <script defer src="cart.js?v=1"></script>
+  <script defer src="newsletter.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast sticky top-0 grid items-center">
+  <nav class="wide flex items-center" aria-label="Основная навигация"><a data-group="Все" href="catalog.html#catalog">Каталог</a><a data-group="Женщинам" href="catalog.html?group=Женщинам#catalog">Женщинам</a><a data-group="Мужчинам" href="catalog.html?group=Мужчинам#catalog">Мужчинам</a><a href="contacts.html">Контакты</a></nav>
+  <button class="compact" data-panel="menu" aria-label="Меню" aria-controls="drawer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+  <a href="index.html#cover" class="brand justify-self-center" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
+  <div class="tools flex items-center justify-end">
+    <button class="action-icon" popovertarget="search-panel" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <a class="action-icon" href="account.html" aria-label="Личный кабинет"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></a>
+    <a class="action-icon" href="cart.html" aria-current="page" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7.5h14l1 13H4l1-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-total" data-count="cart" hidden></span></a>
+  </div>
+  <section id="search-panel" popover aria-label="Поиск по каталогу">
+    <form id="header-search" action="catalog.html#catalog" role="search"><input type="search" name="q" placeholder="Название, бренд или цвет" aria-label="Название, бренд или цвет" autocomplete="off" autofocus><button>Найти</button></form>
+    <p id="suggest-label">Из подборки</p><div id="suggest-items"></div><span class="sr-label" id="search-status" role="status"></span>
+  </section>
+</header>
+<main id="main" class="basket">
+  <noscript>Для просмотра корзины включите JavaScript.</noscript>
+  <div id="basket-content"></div>
+  <p class="sr-label" id="basket-status" role="status" aria-atomic="true"></p>
+</main>
+<footer class="sewn-footer">
+  <div class="foot-brand"><a href="index.html#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><p>Магазин европейского стока и секонд-хенда</p></div>
+  <div class="sewn-grid">
+    <section class="footer-contacts" aria-labelledby="contact-title"><h2 id="contact-title"><a href="contacts.html">Контакты</a></h2>
+      <p>Телефон появится к открытию</p>
+      <ul><li>Telegram</li><li>ВКонтакте</li><li>Instagram*</li></ul>
+    </section>
+    
+    
+    <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
+    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><button class="text-link" data-panel="saved" aria-haspopup="dialog" aria-controls="drawer">Избранное</button><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
+    <section id="newsletter" class="footer-newsletter" aria-labelledby="letters-title">
+      <h2 id="letters-title">Письма о находках</h2>
+      <form id="letters-form" aria-label="Подписка на рассылку">
+        <label class="sr-label" for="letters-email">Электронная почта</label>
+        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
+        <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
+      </form>
+    </section>
+  </div>
+  <p class="platform-note">* Instagram принадлежит Meta Platforms Inc., деятельность которой по реализации Facebook и Instagram признана экстремистской и запрещена в России.</p>
+  <div class="sewn-legal"><span>© 2026 ВЕЩЬ</span><a href="privacy.html">Политика конфиденциальности</a></div>
+</footer>
+
+<dialog id="drawer" aria-labelledby="panel-title" closedby="any"><div class="panel-head flex items-center justify-between"><h2 id="panel-title"></h2><form method="dialog"><button aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg></button></form></div><div id="panel-body"></div></dialog>
+</body></html>

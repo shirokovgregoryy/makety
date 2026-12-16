@@ -3,46 +3,46 @@
 (() => {
 const records = {
   fleece: {
-    condition:'Отличное', guide:'tops',
+    guide:'tops',
     description:'Флис с высоким воротником и короткой молнией. На груди — вышивка и карман на молнии. Прямой низ, свободный рукав.',
     measures:{M:[57,69,63], L:[60,72,65]},
     photos:['Вид спереди','Посадка','Вид сзади','Фактура флиса и вышивка'],
     extra:[sheet(543,5,306),sheet(545,435,300)]
   },
   hoodie: {
-    condition:'Отличное', guide:'tops',
+    guide:'tops',
     description:'Чёрное худи с контрастной вышивкой на груди. Свободный крой, спущенное плечо, капюшон со шнурком и сквозной карман.',
     measures:{XS:[50,61,58], S:[53,64,59], M:[56,67,61], L:[59,70,62]},
     photos:['Вид спереди','Посадка']
   },
   denim: {
-    condition:'Хорошее', guide:'jeans',
+    guide:'jeans',
     description:'Джинсы прямого кроя из тёмного денима. Средняя посадка, свободная штанина. На сгибах заметны более светлые участки ткани.',
     measures:{XS:[35,26,74], S:[37,27,76], M:[40,28,78], L:[43,29,80]},
     photos:['Крой штанин','Посадка сидя']
   },
   white: {
-    condition:'Отличное', guide:'tops',
+    guide:'tops',
     description:'Молочный флис на молнии. Приталенный силуэт, воротник-стойка и рельефный узор на рукавах.',
     measures:{M:[49,60,61]}, photos:['Посадка','Деталь рукава']
   },
   taupe: {
-    condition:'Отличное', guide:'raglan',
+    guide:'raglan',
     description:'Флис серо-коричневого оттенка с капюшоном. Рукав реглан, два боковых кармана и молния по всей длине.',
     measures:{S:[48,59,70]}, photos:['Вид спереди','Капюшон и молния']
   },
   beanie: {
-    condition:'Отличное', guide:'hat',
+    guide:'hat',
     description:'Чёрная шапка в рубчик с широким отворотом. Замеры сняты без растяжения, с подогнутым краем.',
     measures:{Единый:[21,22]}, photos:['Вид сзади','Отворот']
   },
   sneakers: {
-    condition:'Хорошее', guide:'shoes',
+    guide:'shoes',
     description:'Кроссовки со вставками из замши и сетки. Светлая рельефная подошва, шнуровка в тон верха.',
     measures:{39:[25],40:[25.5],41:[26.5],42:[27]}, photos:['Вид сбоку','Подошва']
   },
   trench: {
-    condition:'Новый с биркой', guide:'tops',
+    guide:'tops',
     description:'Светлый тренч прямого кроя с поясом. Замеры сняты с застёгнутой вещи без пояса.',
     measures:{XS:[50,105,57], S:[52,107,59], M:[54,109,60], L:[56,111,61]}
   }
@@ -99,7 +99,7 @@ function setupPath() {
 function renderInfo() {
   const brand = item.brand ? `<a class="maker" href="catalog.html?${new URLSearchParams({brand:item.brand})}">${escaped(item.brand)}</a>` : '';
   const facts = [
-    ['Цвет',item.color],['Состояние',item.condition || data.condition],
+    ['Цвет',item.color],['Состояние',item.condition],
     ['Возраст',item.ages?.join(', ')],['Рост',item.heights?.map(n=>n+' см').join(', ')],
     ['Состав',item.composition || data.composition]
   ].filter(pair=>pair[1]);
@@ -150,7 +150,7 @@ function renderInfo() {
       get('purchase').querySelector('input:enabled').focus();
       return;
     }
-    if (inBag()) showCart();
+    if (inBag()) location.href='cart.html';
     else add(item.id,selected);
   };
   updateSize();

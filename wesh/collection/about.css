@@ -1,0 +1,99 @@
+/* «О нас» */
+.skip { z-index:100; }
+.shop-story, .shop-story [id] { scroll-margin-top:calc(var(--mast-height) + 16px); }
+.shop-story-cover {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:clamp(340px,41.67vw,760px);
+  background:#32241e;
+  color:var(--paper);
+}
+.shop-story-cover img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 44%;
+}
+.shop-story-cover h1 {
+  position:relative;
+  padding:40px 0;
+  font-size:clamp(22px,2vw,32px);
+  text-align:center;
+}
+.shop-story-sign {
+  display:block;
+  font:400 clamp(76px,9vw,154px)/1 'Вещь',Georgia,serif;
+  letter-spacing:0;
+  margin-top:.2em;
+}
+.shop-story-intro {
+  margin:var(--section-gap) auto;
+  width:min(35em,100% - 2 * var(--gutter));
+  text-align:center;
+  font:400 clamp(25px,2.12vw,34px)/1.36 Forum,Georgia,serif;
+  letter-spacing:0;
+  text-wrap:balance;
+}
+
+.shop-story #selection {
+  margin:0 var(--gutter) var(--section-gap);
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(32px,6.5vw,110px);
+}
+.shop-story-pair {
+  display:grid;
+  grid-template-columns:3fr 2fr;
+  gap:var(--grid-gap);
+  align-items:center;
+}
+.shop-story-pair > img { width:100%; aspect-ratio:3/4; object-fit:cover; }
+.shop-story-fit {
+  overflow:hidden;
+  aspect-ratio:1/2;
+  position:relative;
+}
+.shop-story-fit img {
+  position:absolute;
+  width:160%;
+  max-width:none;
+  height:100%;
+  object-fit:cover;
+  object-position:left 22%;
+}
+.shop-story-copy { max-width:26rem; }
+.shop-story-copy h2 {
+  font-size:clamp(32px,3vw,46px);
+  margin-bottom:clamp(20px,2vw,32px);
+  text-wrap:balance;
+}
+.shop-story-copy p { line-height:1.75; text-wrap:pretty; }
+.shop-story-copy p + p { margin-top:1.15em; }
+.shop-story-copy a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:1em;
+}
+@media (max-width:1000px) {
+  .shop-story #selection { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:4vw; }
+}
+@media (max-width:760px) {
+  .shop-story-cover { min-height:min(118vw,65svh); }
+  .shop-story-sign { font-size:clamp(64px,19vw,94px); }
+  .shop-story-intro { width:min(25em,100% - 48px); font-size:clamp(22px,5.9vw,26px); }
+  .shop-story #selection { grid-template-columns:100%; gap:36px; }
+  .shop-story-copy { justify-self:center; max-width:29rem; padding-inline:8px; }
+  .shop-story-copy h2 { font-size:32px; }
+}
+@media (max-width:760px) and (max-aspect-ratio:3/5) {
+  .shop-story-cover img { object-position:center 12%; }
+}
+
+/* Let the footer groups stack when the reader increases the base font size. */
+@container (max-width:18rem) {
+  .sewn-grid { grid-template-columns:minmax(0,1fr); }
+}

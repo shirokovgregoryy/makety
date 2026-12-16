@@ -10,15 +10,17 @@
   <link rel="stylesheet" href="../editions/base.css">
   <link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="endings.css?v=30">
-  <link rel="stylesheet" href="checkout.css?v=1">
+  <link rel="stylesheet" href="checkout.css?v=2">
+  <link rel="stylesheet" href="payment.css?v=1">
   <script defer src="shop.js?v=20"></script>
   <script defer src="customer.js?v=1"></script>
-  <script defer src="checkout.js?v=1"></script>
+  <script defer src="payment.js?v=1"></script>
+  <script defer src="checkout.js?v=2"></script>
 </head>
 <body class="checkout">
 <a class="skip" href="#main">К содержанию</a>
 <header class="mast sticky top-0 grid items-center">
-  <a class="back-bag" data-bag href="cart.html"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 8H2m6-6L2 8l6 6"/></svg>Корзина</a>
+  <a class="back-bag" data-bag href="cart.html"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 8H2m6-6L2 8l6 6"/></svg><span>Корзина</span></a>
   <a class="brand justify-self-center" href="index.html" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
   <a class="order-help" href="help.html#order" target="_blank" rel="noopener">Помощь<span class="sr-label"> в новой вкладке</span></a>
 </header>
@@ -31,8 +33,15 @@
   </div>
   <div id="checkout-content" hidden>
     <div class="intro">
-      <h1>Оформление заказа</h1>
-      <p class="fine">Демоверсия. Используйте вымышленные данные.</p>
+      <div class="order-ref" hidden>
+        <span>Заказ № <span id="payment-number"></span></span>
+        <button type="button" id="copy-number" aria-label="Скопировать номер заказа" title="Скопировать номер заказа">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h10v11H7zM13 5V2H3v11h2"/></svg>
+        </button>
+        <span role="status" class="fine" id="copy-status"></span>
+      </div>
+      <h1 id="order-heading" tabindex="-1">Оформление заказа</h1>
+      <p id="order-caption" class="fine">Демоверсия. Используйте вымышленные данные.</p>
     </div>
     <aside class="receipt" aria-label="Состав и стоимость заказа">
       <button type="button" id="toggle-bill" aria-expanded="false" aria-controls="receipt-body">
@@ -126,7 +135,7 @@
       </section>
       <section class="payment" aria-labelledby="payment-title">
         <h2 id="payment-title">Оплата</h2>
-        <p>Онлайн на сайте. В демоверсии деньги не списываются.</p>
+        <p>Картой или через СБП на следующем шаге. В демоверсии деньги не списываются.</p>
         <label class="accept"><input id="consent" type="checkbox" required aria-describedby="consent-error">
           <span>Я соглашаюсь с <a class="under" href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности<span class="sr-label"> (откроется в новой вкладке)</span></a></span>
         </label>
@@ -134,10 +143,40 @@
         <div class="sum compact-sum"><span>Итого за вещи</span><span class="price" data-subtotal></span></div>
         <p class="fine compact-sum">Стоимость доставки пока не определена.</p>
         <button class="primary" id="continue-order">Проверить заказ</button>
-        <p id="pay-note" role="status" tabindex="-1"></p>
       </section>
       <p class="sr-label" id="order-message" role="status"></p>
     </form>
+
+    <div id="payment-flow" hidden>
+      <div id="pay-choice">
+        <fieldset>
+          <legend>Способ оплаты</legend>
+          <label>
+            <input type="radio" name="payment" value="card" checked>
+            <span>Банковская карта</span>
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 1h26v18H1zM1 6h26M5 14h6"/></svg>
+          </label>
+          <label>
+            <input type="radio" name="payment" value="sbp">
+            <span>Система быстрых платежей</span><span class="sbp-mark">СБП</span>
+          </label>
+        </fieldset>
+        <p class="fine" id="method-hint" aria-live="polite"></p>
+        <button class="primary" id="pay-now" type="button">Оплатить <span class="price" data-subtotal></span></button>
+        <button id="demo-decline" type="button" class="under">Показать пример отказа банка</button>
+      </div>
+      <div id="pay-outcome" hidden>
+        <p id="result-text"></p>
+        <dl>
+          <div><dt>Способ оплаты</dt><dd id="result-method"></dd></div>
+          <div><dt id="result-total-label">Сумма</dt><dd class="price" data-subtotal></dd></div>
+          <div><dt id="result-delivery"></dt><dd id="result-address"></dd></div>
+        </dl>
+        <button type="button" class="primary" id="check-status">Проверить статус</button>
+        <button type="button" class="primary" id="try-again">Повторить оплату</button>
+        <a class="primary" id="continue-shopping" href="catalog.html">Вернуться в каталог</a>
+      </div>
+    </div>
   </div>
 </main>
 <footer class="order-foot">

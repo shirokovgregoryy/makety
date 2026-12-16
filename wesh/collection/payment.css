@@ -1,0 +1,58 @@
+/* One shared receipt through checkout, payment and the order result. */
+#payment-flow { grid-area:form; min-width:0; margin-top:40px; }
+#checkout-content[data-step] .receipt :is([data-bag],#demo-link) { display:none; }
+#checkout-content[data-step] .receipt .section-head { margin-block-start:-4px; }
+#order-heading:focus { outline:none; }
+.order-ref {
+  display:flex; align-items:center; flex-wrap:wrap; margin-block:-10px 10px;
+  font-size:var(--caption); letter-spacing:.085em; text-transform:uppercase;
+  font-variant-numeric:tabular-nums; color:var(--quiet);
+}
+#copy-number { display:grid; place-items:center; width:42px; min-height:42px; color:var(--ink); }
+#copy-number svg { width:17px; height:17px; }
+#copy-status { letter-spacing:normal; text-transform:none; }
+#pay-choice fieldset { margin:0; padding:0; border:0; min-width:0; }
+#pay-choice legend { font:400 clamp(26px,2.15vw,32px)/1.13 Forum,Georgia,serif; padding:0; margin-bottom:18px; }
+#pay-choice label {
+  display:flex; gap:15px; align-items:center; min-height:66px;
+  padding-block:14px; border-block-start:1px solid var(--rule);
+  cursor:pointer; font-size:.875rem;
+}
+#pay-choice label:last-child { border-block-end:1px solid var(--rule); }
+#pay-choice label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:4px; }
+#pay-choice input { flex:none; margin:0; width:17px; height:17px; cursor:pointer; accent-color:var(--ink); }
+#pay-choice label svg { margin-inline-start:auto; width:26px; height:19px; }
+.sbp-mark { margin-inline-start:auto; letter-spacing:.055em; font-size:var(--caption); }
+#method-hint { line-height:1.6; margin-top:16px; }
+#payment-flow .primary { margin-top:32px; }
+#pay-now .price { margin-inline-start:4px; }
+#demo-decline { display:block; margin:9px auto 0; padding:10px; min-height:44px; font-size:var(--caption); color:var(--quiet); }
+#pay-outcome { line-height:1.65; }
+#result-text { max-width:46ch; font-size:.9375rem; line-height:1.6; }
+#pay-outcome dl { margin:30px 0 0; border-block:1px solid var(--rule); padding-block:20px; display:grid; gap:15px; }
+#pay-outcome dl div { display:grid; grid-template-columns:34% minmax(0,1fr); column-gap:16px; }
+#pay-outcome dt { color:var(--quiet); }
+#pay-outcome dd { margin:0; text-align:end; }
+#payment-flow a.primary { display:grid; align-items:center; }
+@media(hover:hover) {
+  #pay-choice label:hover { border-color:var(--ink); }
+  #copy-number:hover,#demo-decline:hover { color:var(--ink); text-decoration-thickness:2px; }
+}
+@media(max-width:940px) {
+  #payment-flow { margin-top:28px; }
+  .order-ref { margin-block:-8px 5px; }
+  #pay-choice legend { margin-bottom:14px; }
+  #pay-choice label { min-height:60px; gap:12px; }
+  #payment-flow .primary { margin-top:24px; }
+  #pay-outcome dl { margin-top:22px; }
+}
+@media(max-width:440px) {
+  #pay-outcome dl div { grid-template-columns:42% minmax(0,1fr); gap:4px 12px; }
+  #pay-outcome dl div:last-child { grid-template-columns:minmax(0,1fr); }
+  #pay-outcome dl div:last-child dd { text-align:start; }
+}
+@media(max-width:359px) {
+  .sbp-mark { display:none; }
+  #pay-outcome dl div { grid-template-columns:minmax(0,1fr); }
+  #pay-outcome dd { text-align:start; }
+}

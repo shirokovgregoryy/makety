@@ -100,8 +100,7 @@
 #review dt { color:var(--sub); font-size:var(--caption); }
 #review dt:not(:first-child) { margin-top:14px; }
 #review dd { margin:0; line-height:1.7; white-space:pre-line; }
-#pay-note:not(:empty),#cart-changed:not(:empty) { padding:16px 18px; line-height:1.65; background:var(--surface); }
-#pay-note:not(:empty) { margin-top:20px; }
+#cart-changed:not(:empty) { padding:16px 18px; line-height:1.65; background:var(--surface); }
 #cart-changed:not(:empty) { margin-bottom:22px; }
 .order-foot { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px 28px; padding-block:20px 30px; border-top:1px solid var(--rule); }
 .order-foot span { margin-inline-end:auto; }

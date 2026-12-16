@@ -5,10 +5,10 @@
   const receipt=content.querySelector('.receipt'), compact=matchMedia('(max-width:940px)');
   const toggle=get('toggle-bill'), summary=get('receipt-body');
   const city=get('city'), point=get('point'), pickup=get('pickup'), street=get('street'), flat=get('flat');
-  const next=get('continue-order'), review=get('review'), payNote=get('pay-note');
+  const next=get('continue-order'), review=get('review');
   const value=id=>get(id).value.trim().replace(/\s+/g,' ');
   const normalize=s=>s.trim().toLowerCase().replace(/ё/g,'е').replace(/^г\.?\s+/,'').replace(/[\s-]+/g,' ');
-  let fingerprint='', reviewing=false;
+  let fingerprint='', reviewing=false, receiptData;
 
   function fitReceipt() {
     const top=document.querySelector('.mast').offsetHeight;
@@ -41,14 +41,18 @@
     return `<div class="cost-line"><span>${label}</span><span class="price">${amount}</span></div>`;
   }
   function render() {
-    const bill=cartTotals();
-    const key=JSON.stringify([cart,cartPromo,bill.total,bill.blocked]);
+    // Keep the submitted receipt stable when the bag changes in a second tab.
+    if (payment.locked()) return;
+    const saved=!fingerprint && payment.submitted();
+    const bill=saved?saved.receipt:cartTotals();
+    const key=saved?saved.bag:JSON.stringify([cart,cartPromo,bill.total,bill.blocked]);
     if (fingerprint===key) return;
     const changed=Boolean(fingerprint);
     fingerprint=key;
     const back=cartStep('cart.html');
     document.querySelectorAll('[data-bag]').forEach(link=>link.href=back);
     if (changed) {
+      payment.reset();
       setReview(false);
       get('cart-changed').textContent='Корзина изменилась. Проверьте состав и сумму ещё раз.';
       if (compact.matches) expand(true);
@@ -66,9 +70,11 @@
       if (changed) title.focus();
       return;
     }
+    // The frozen receipt contains line choices and totals only, never form values.
+    receiptData=saved?bill:{...bill,rows:bill.rows.map(({p,size,qty,amount})=>({id:p.id,size,qty,amount}))};
     get('demo-link').hidden=!sampleCart;
     get('order-count').textContent='('+bill.count+')';
-    get('order-items').innerHTML=bill.rows.map(item).join('');
+    get('order-items').innerHTML=receiptData.rows.map(row=>item({...row,p:find(row.id)})).join('');
     get('order-cost').innerHTML=billLine('Товары ('+bill.count+')',money(bill.regular))+
       (bill.markdown?billLine('Скидка на вещи','−'+money(bill.markdown)):'')+
       (bill.discount?billLine('Промокод '+demoPromo,'−'+money(bill.discount)):'')+
@@ -112,13 +118,7 @@
   city.addEventListener('input',updatePoints);
   city.addEventListener('change',updatePoints);
   form.querySelector('.methods').addEventListener('change',shipping);
-  form.addEventListener('input',e=>{
-    clearError(e.target);
-    if (e.target.id==='consent' && payNote.textContent) {
-      payNote.textContent='';
-      next.hidden=false;
-    }
-  });
+  form.addEventListener('input',e=>clearError(e.target));
   const profile=restore();
   if (profile) {
     get('recipient').value=[profile.first,profile.last].filter(Boolean).join(' ');
@@ -180,8 +180,6 @@
     get('edit-order').hidden=show;
     review.hidden=!show;
     next.textContent=show?'Перейти к оплате':'Проверить заказ';
-    next.hidden=false;
-    payNote.textContent='';
     if (show) {
       get('review-person').textContent=[value('recipient'),value('phone'),value('email')].join('\n');
       get('review-method').textContent=pickup.checked?'Пункт выдачи':'Доставка курьером';
@@ -205,9 +203,22 @@
       content.scrollIntoView({block:'start'});
       return;
     }
-    next.hidden=true;
-    payNote.textContent='В демоверсии переход к оплате отключён. Заказ не отправлен, вещи остались в корзине.';
-    payNote.focus();
+    payment.start();
+  });
+  const payment=paymentPreview({
+    key:()=>fingerprint,
+    receipt:()=>receiptData,
+    verify:()=>{
+      const before=fingerprint;
+      restoreShop();
+      return !content.hidden && before===fingerprint;
+    },
+    collapse:()=>{ if (compact.matches) expand(false); },
+    prepareSample:()=>{
+      get('fill-demo').click();
+      setReview(true);
+    }
   });
   render();
+  payment.resume();
 })();

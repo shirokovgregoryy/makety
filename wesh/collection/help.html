@@ -2,14 +2,17 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow"><title>Помощь покупателю — ВЕЩЬ</title>
+  <meta name="robots" content="noindex,nofollow"><title>Покупателям — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="endings.css?v=30">
-  
+  <link rel="stylesheet" href="help.css?v=1">
   <script defer src="shop.js?v=19"></script>
+  <script defer src="help.js?v=1"></script>
   <script defer src="newsletter.js"></script>
 </head>
-<body><header class="mast sticky top-0 grid items-center">
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast sticky top-0 grid items-center">
   <nav class="wide flex items-center" aria-label="Основная навигация"><a data-group="Все" href="catalog.html#catalog">Каталог</a><a data-group="Женщинам" href="catalog.html?group=Женщинам#catalog">Женщинам</a><a data-group="Мужчинам" href="catalog.html?group=Мужчинам#catalog">Мужчинам</a><a href="contacts.html">Контакты</a></nav>
   <button class="compact" data-panel="menu" aria-label="Меню" aria-controls="drawer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
   <a href="index.html" class="brand justify-self-center" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
@@ -22,7 +25,207 @@
     <form id="header-search" action="catalog.html#catalog" role="search"><input type="search" name="q" placeholder="Название, бренд или цвет" aria-label="Название, бренд или цвет" autocomplete="off" autofocus><button>Найти</button></form>
     <p id="suggest-label">Из подборки</p><div id="suggest-items"></div><span class="sr-label" id="search-status" role="status"></span>
   </section>
-</header><main class="info-page"><h1>Помощь покупателю</h1><h2 id="sizes">Как сверить замеры</h2><p>Разложите похожую вещь на ровной поверхности. У флиски измерьте ширину между подмышками и длину по спинке от основания воротника до низа. У джинсов — ширину пояса и длину по внутреннему шву. Сравните результат с замерами конкретной вещи.</p><a class="under" href="sizes.html">Схемы замеров</a><h2 id="condition">Состояние</h2><p>В подборку входят новые вещи с бирками и одежда, которую уже носили. В описании каждой вещи будут указаны её состояние и заметные следы носки.</p><h2 id="delivery">Доставка и возврат</h2><p>Мы готовим доставку по России. Способы получения, стоимость и условия возврата появятся здесь перед открытием магазина.</p></main><footer class="sewn-footer">
+</header>
+<main id="main" class="buyer-help">
+  <div class="help-intro">
+    <h1>Покупателям</h1>
+    <div class="help-search" role="search" aria-label="Поиск по вопросам" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="help-query" type="search" autocomplete="off" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам и ответам">
+      <button type="button" id="help-clear" aria-label="Очистить поиск по вопросам" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p id="help-status" role="status"></p>
+  </div>
+
+  <div class="help-layout">
+    <nav class="help-index" aria-label="Разделы для покупателей">
+      <div class="topic-links">
+        <a href="#sizes">Размеры и замеры</a>
+        <a href="#condition">Состояние вещей</a>
+        <a href="#order">Оформление заказа</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#returns">Возврат</a>
+        <a href="#discounts">Промокоды и скидки</a>
+        <a href="#faq">Частые вопросы</a>
+      </div>
+      <div class="topic-picker" hidden>
+        <select aria-label="Перейти к разделу">
+          <option value="">Перейти к разделу</option>
+        </select>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+      </div>
+    </nav>
+
+    <div class="help-content">
+      <section class="help-section" id="sizes" aria-labelledby="title-sizes">
+        <h2 id="title-sizes" tabindex="-1">Размеры и замеры</h2>
+        <details open data-keywords="как выбрать подобрать посадка таблица размеров обхват грудь флиска размерная сетка">
+          <summary>Как понять, подойдёт ли мне размер?</summary>
+          <div class="answer">
+            <div class="size-example">
+              <div>
+                <p>Разложите на&nbsp;ровной поверхности свитер, который хорошо на&nbsp;вас сидит. Измерьте ширину от&nbsp;подмышки до&nbsp;подмышки и&nbsp;сравните её с&nbsp;замером в&nbsp;карточке.</p>
+                <a class="under" href="sizes.html">Как снять замеры</a>
+              </div>
+              <svg aria-hidden="true" viewBox="12 22 276 249" fill="none" stroke="currentColor"><path d="M116 36Q150 58 184 36L228 50 271 204 234 215 212 130 212 255H88V130L66 215 29 204 72 50Z"/>
+             <path d="M116 36Q150 82 184 36M72 50Q96 85 88 130M228 50Q204 85 212 130M88 243H212M33 193L69 203M267 193L231 203"/>
+             <path class="measure-line" d="M88 130H212" stroke-dasharray="6 5"/>
+             <path class="measure-line" d="M98 122L88 130 98 138M202 122L212 130 202 138"/></svg>
+            </div>
+          </div>
+        </details>
+        <details data-keywords="длина рукава ширина спинка">
+          <summary>Где посмотреть замеры конкретной вещи?</summary>
+          <div class="answer">
+            <p>Откройте карточку и выберите размер на бирке. Замеры появятся под кнопкой «Добавить в корзину». Если размер один, они видны сразу.</p>
+            <a class="under" href="product.html?id=fleece">Посмотреть на примере флиса</a>
+          </div>
+        </details>
+        <details data-keywords="джинсы пояс брюки посадка">
+          <summary>Как измерить джинсы?</summary>
+          <div class="answer">
+            <p>Застегните джинсы и совместите края пояса. Измерьте ширину пояса по прямой. Затем измерьте длину штанины по внутреннему шву от пересечения швов до низа.</p>
+            <a class="under" href="sizes.html#jeans">Схема замеров брюк и джинсов</a>
+          </div>
+        </details>
+        <details data-keywords="кроссовки обувь стопа">
+          <summary>Как выбрать размер обуви?</summary>
+          <div class="answer">
+            <p>Выньте стельку из пары, которую вам удобно носить. Измерьте её от середины пятки до самой дальней точки у носка и сравните с длиной стельки в карточке.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="condition" aria-labelledby="title-condition">
+        <h2 id="title-condition" tabindex="-1">Состояние вещей</h2>
+        <details data-keywords="новая бирка отличное хорошее дефекты качество бу ношеная">
+          <summary>Что означают оценки состояния?</summary>
+          <div class="answer">
+            <dl class="grades">
+              <div><dt>Новый с биркой</dt><dd>Вещь не носили, заводская бирка на месте.</dd></div>
+              <div><dt>Отличное</dt><dd>Следы носки почти незаметны. Например, у флиса сохранился ровный ворс.</dd></div>
+              <div><dt>Хорошее</dt><dd>Видно, что вещь носили. На джинсах могут быть светлые полосы на сгибах или потёртости у карманов.</dd></div>
+            </dl>
+          </div>
+        </details>
+        <details data-keywords="фото детали недостатки потертости дефекты износ">
+          <summary>Как увидеть следы носки до покупки?</summary>
+          <div class="answer">
+            <p>Посмотрите фотографии крупным планом и откройте «Описание» в карточке. Обратите внимание на манжеты и воротник у флиса, края карманов и низ штанин у джинсов.</p>
+            <a class="under" href="about.html#selection">Как мы выбираем вещи</a>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="order" aria-labelledby="title-order">
+        <h2 id="title-order" tabindex="-1">Оформление заказа</h2>
+        <details data-keywords="когда открытие заказ купить покупки оформление оплата">
+          <summary>Можно ли уже оформить заказ?</summary>
+          <div class="answer">
+            <p>Магазин готовится к открытию. Сейчас можно посмотреть вещи, выбрать размер и собрать корзину. Цены и наличие показаны для примера. Заказы и оплату пока не принимаем.</p>
+          </div>
+        </details>
+        <details data-keywords="товар корзина">
+          <summary>Как добавить вещь в корзину?</summary>
+          <div class="answer">
+            <p>В карточке выберите размер и нажмите «Добавить в корзину». В каталоге можно нажать плюс на фото и выбрать размер прямо в открывшейся панели.</p>
+            <a class="under" href="catalog.html#catalog">Перейти в каталог</a>
+          </div>
+        </details>
+        <details data-keywords="штуки размер поменять количество заказа">
+          <summary>Как изменить размер или количество?</summary>
+          <div class="answer">
+            <p>В корзине выберите другой доступный размер под названием вещи. Если в наличии несколько одинаковых вещей, количество можно изменить кнопками «−» и «+». Если экземпляр один, рядом с вещью указано «В наличии 1 шт.».</p>
+            <a class="under" href="cart.html">Открыть корзину</a>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="delivery" aria-labelledby="title-delivery">
+        <h2 id="title-delivery" tabindex="-1">Доставка и оплата</h2>
+        <details data-keywords="куда отправляете регионы доставка доставку отправка город бесплатно пункт выдачи стоимость сколько стоит">
+          <summary>В какие города будет доставка?</summary>
+          <div class="answer">
+            <p>Планируем отправлять заказы по всей России. Способы получения, стоимость и сроки доставки опубликуем здесь перед открытием магазина.</p>
+          </div>
+        </details>
+        <details data-keywords="деньги оплата оплатить покупку карта картой">
+          <summary>Как можно будет оплатить заказ?</summary>
+          <div class="answer">
+            <p>Планируем принимать оплату на сайте. Доступные способы оплаты укажем к открытию. Пока платёжные данные вводить не нужно.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="returns" aria-labelledby="title-returns">
+        <h2 id="title-returns" tabindex="-1">Возврат</h2>
+        <details data-keywords="возврат вернуть товар товара деньги обмен обменять не подошел размер">
+          <summary>Где посмотреть условия возврата?</summary>
+          <div class="answer">
+            <p>Условия возврата ещё уточняем. Перед открытием здесь появятся сроки, адрес для отправки и инструкция, как вернуть вещь, если она не подошла.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="discounts" aria-labelledby="title-discounts">
+        <h2 id="title-discounts" tabindex="-1">Промокоды и скидки</h2>
+        <details data-keywords="купон скидка промокод скидочный код куда вводить">
+          <summary>Где ввести промокод?</summary>
+          <div class="answer">
+            <p>Добавьте вещь в корзину. В разделе «Ваш заказ» откройте «Промокод», введите код и нажмите «Применить». Сумма скидки появится отдельной строкой.</p>
+            <p>В примере корзины можно проверить код <bdi>TEST10</bdi>. Он уменьшает сумму за вещи на 10% только в демонстрации.</p>
+            <a class="under" href="cart.html?demo=1">Открыть пример корзины</a>
+          </div>
+        </details>
+        <details data-keywords="отмена отменить скидку убрать">
+          <summary>Как убрать промокод?</summary>
+          <div class="answer">
+            <p>Нажмите «Убрать» рядом с кодом в корзине. Сумма заказа пересчитается. Вещи и выбранные размеры останутся на месте.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="help-section" id="faq" aria-labelledby="title-faq">
+        <h2 id="title-faq" tabindex="-1">Частые вопросы</h2>
+        <details data-keywords="ассортимент одежда секонд хенд новые вещи наличие поступления откуда">
+          <summary>Почему у многих вещей только один размер?</summary>
+          <div class="answer">
+            <p>Мы привозим из Европы сток и секонд-хенд. Большинство вещей у нас в одном экземпляре. Иногда одна модель встречается в нескольких размерах. В карточке показаны доступные варианты.</p>
+          </div>
+        </details>
+        <details data-keywords="марка марки бренды бренд фильтр">
+          <summary>Как найти вещи определённого бренда?</summary>
+          <div class="answer">
+            <p>В каталоге откройте «Фильтры» и выберите одну или несколько марок в разделе «Бренд». Там же можно уточнить размер и цену.</p>
+            <a class="under" href="catalog.html?brand=Adidas&amp;brand=The+North+Face">Посмотреть Adidas и The North Face</a>
+          </div>
+        </details>
+        <details data-keywords="избранное избранных понравилось понравившиеся лайк сохранить избранном">
+          <summary>Где найти сохранённые вещи?</summary>
+          <div class="answer">
+            <p>Нажмите на сердце в карточке, чтобы сохранить вещь. Открыть избранное можно внизу любой страницы или в личном кабинете. Сейчас список хранится в этом браузере.</p>
+            <button class="under" type="button" data-panel="saved" aria-controls="drawer" aria-haspopup="dialog">Открыть избранное</button>
+          </div>
+        </details>
+        <details data-keywords="товар закончился закончилась распродано нет в наличии продан">
+          <summary>Что делать, если вещь уже продана?</summary>
+          <div class="answer">
+            <p>В избранном проданная вещь остаётся с пометкой «Продано». Откройте карточку и нажмите «Смотреть похожие вещи». В корзине к подборке ведёт ссылка «Похожие вещи».</p>
+          </div>
+        </details>
+      </section>
+
+      <div id="help-empty" hidden>
+        <h2>Ничего не найдено</h2>
+        <p>Попробуйте другое слово, например «размер» или «возврат».</p>
+        <button type="button" class="under">Все вопросы</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="sewn-footer">
   <div class="foot-brand"><a href="index.html#cover" class="brand" aria-label="ВЕЩЬ, в начало">ВЕЩЬ</a><p>Магазин европейского стока и секонд-хенда</p></div>
   <div class="sewn-grid">
     <section class="footer-contacts" aria-labelledby="contact-title"><h2 id="contact-title"><a href="contacts.html">Контакты</a></h2>
@@ -32,7 +235,7 @@
     
     
     <nav aria-label="О магазине"><h2>О магазине</h2><a href="about.html">О нас</a><a href="about.html#selection">Что мы выбираем</a></nav>
-    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><button class="text-link" data-panel="saved" aria-haspopup="dialog" aria-controls="drawer">Избранное</button><a href="help.html">Помощь с выбором</a><a href="help.html#delivery">Доставка и возврат</a></nav>
+    <nav aria-label="Покупателям"><h2>Покупателям</h2><a href="catalog.html#catalog">Каталог</a><button class="text-link" data-panel="saved" aria-haspopup="dialog" aria-controls="drawer">Избранное</button><a href="help.html" aria-current="page">Вопросы и ответы</a><a href="help.html#delivery">Доставка и возврат</a></nav>
     <section id="newsletter" class="footer-newsletter" aria-labelledby="letters-title">
       <h2 id="letters-title">Письма о находках</h2>
       <form id="letters-form" aria-label="Подписка на рассылку">

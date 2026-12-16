@@ -1,17 +1,7 @@
 // Interactive mock only. No credentials or contact details are sent anywhere.
 (() => {
   const main=get('main'), message=get('account-status');
-  const key='vesh.collection.demoProfile';
-  const sampleEmail='anna@example.com';
-  const points=[
-    ['Санкт-Петербург','Литейный проспект, 16'],
-    ['Санкт-Петербург','улица Марата, 42'],
-    ['Москва','улица Покровка, 24'],
-    ['Москва','Ленинградский проспект, 32'],
-    ['Казань','улица Баумана, 31'],
-    ['Екатеринбург','улица Малышева, 48'],
-    ['Новосибирск','Красный проспект, 18']
-  ];
+  const {key,sampleEmail,points,restore}=customerDemo;
   const stages=['Принят','Собран','В пути','В пункте выдачи','Получен'];
   // An order keeps its own delivery details, independent of later profile edits.
   const orders=[
@@ -36,14 +26,6 @@
     e.target.removeAttribute('aria-invalid');
     get(e.target.id+'-error').textContent='';
   });
-  function restore() {
-    try {
-      const data=JSON.parse(sessionStorage.getItem(key));
-      if (data && ['email','first','last','phone'].every(k=>typeof data[k]==='string')
-        && (data.point===null || (Number.isInteger(data.point)&&points[data.point]))) return data;
-    } catch {}
-    return null;
-  }
   let profile=restore(), email='', code='', storageAvailable=true;
   function save(data) {
     profile=data;

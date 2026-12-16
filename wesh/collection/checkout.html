@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <title>Оформление заказа — ВЕЩЬ</title>
+  <link rel="stylesheet" href="../editions/base.css">
+  <link rel="stylesheet" href="collection.css?v=3">
+  <link rel="stylesheet" href="endings.css?v=30">
+  <link rel="stylesheet" href="checkout.css?v=1">
+  <script defer src="shop.js?v=20"></script>
+  <script defer src="customer.js?v=1"></script>
+  <script defer src="checkout.js?v=1"></script>
+</head>
+<body class="checkout">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast sticky top-0 grid items-center">
+  <a class="back-bag" data-bag href="cart.html"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 8H2m6-6L2 8l6 6"/></svg>Корзина</a>
+  <a class="brand justify-self-center" href="index.html" aria-label="ВЕЩЬ, на главную">ВЕЩЬ</a>
+  <a class="order-help" href="help.html#order" target="_blank" rel="noopener">Помощь<span class="sr-label"> в новой вкладке</span></a>
+</header>
+<main id="main">
+  <noscript>Чтобы оформить заказ, включите JavaScript.</noscript>
+  <div id="order-stop" hidden>
+    <h1 tabindex="-1"></h1><p></p>
+    <a class="primary" href="cart.html"></a>
+    <a class="under" id="demo-cart" href="checkout.html?demo=1">Открыть пример заказа</a>
+  </div>
+  <div id="checkout-content" hidden>
+    <div class="intro">
+      <h1>Оформление заказа</h1>
+      <p class="fine">Демоверсия. Используйте вымышленные данные.</p>
+    </div>
+    <aside class="receipt" aria-label="Состав и стоимость заказа">
+      <button type="button" id="toggle-bill" aria-expanded="false" aria-controls="receipt-body">
+        <span>Ваш заказ <span id="order-count"></span></span>
+        <span class="price" data-subtotal></span>
+        <svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 1 6 6 6-6"/></svg>
+      </button>
+      <div id="receipt-body">
+        <div class="section-head">
+          <h2>Ваш заказ</h2>
+          <a class="under" data-bag href="cart.html" aria-label="Изменить заказ в корзине">Изменить</a>
+        </div>
+        <ul id="order-items"></ul>
+        <a class="under mobile-edit" data-bag href="cart.html">Изменить в корзине</a>
+        <div id="order-cost"></div>
+        <div class="sum"><span>Итого за вещи</span><span class="price" data-subtotal></span></div>
+        <p id="demo-link" class="fine" hidden>Пример заказа · <a class="under" href="cart.html">Моя корзина</a></p>
+      </div>
+    </aside>
+
+    <form id="order-form" novalidate>
+      <p id="cart-changed" role="status"></p>
+      <div id="edit-order">
+        <section aria-labelledby="recipient-title">
+          <div class="section-head">
+            <h2 id="recipient-title">Получатель</h2>
+            <button class="under" type="button" id="fill-demo">Заполнить пример</button>
+          </div>
+          <div class="fields">
+            <div>
+              <label for="recipient">Имя и фамилия</label>
+              <input id="recipient" type="text" maxlength="100" autocomplete="name" required aria-describedby="recipient-error">
+              <p class="field-error" id="recipient-error"></p>
+            </div>
+            <div>
+              <label for="phone">Телефон</label>
+              <input id="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+7" required aria-describedby="phone-error">
+              <p class="field-error" id="phone-error"></p>
+            </div>
+            <div>
+              <label for="email">Электронная почта</label>
+              <input id="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+          </div>
+        </section>
+        <section aria-labelledby="shipping-title">
+          <h2 id="shipping-title">Доставка</h2>
+          <div class="fields">
+            <div>
+              <label for="city">Город или населённый пункт</label>
+              <input id="city" type="text" list="city-options" placeholder="Например, Москва" maxlength="100" autocomplete="shipping address-level2" required aria-describedby="city-error">
+              <datalist id="city-options"></datalist>
+              <p class="field-error" id="city-error"></p>
+            </div>
+            <fieldset class="methods">
+              <legend class="sr-label">Способ получения</legend>
+              <label><input type="radio" id="pickup" name="method" value="pickup" checked>Пункт выдачи</label>
+              <label><input type="radio" id="courier" name="method" value="courier">Курьер</label>
+            </fieldset>
+            <div id="pickup-fields">
+              <label for="point">Адрес пункта выдачи</label>
+              <div class="point-select">
+                <select id="point" required aria-describedby="point-error point-hint"></select>
+                <svg viewBox="0 0 14 8" aria-hidden="true"><path d="m1 1 6 6 6-6"/></svg>
+              </div>
+              <p class="field-error" id="point-error"></p>
+              <p class="fine" id="point-hint"></p>
+            </div>
+            <div id="courier-fields" hidden>
+              <div>
+                <label for="street">Улица и дом</label>
+                <input id="street" type="text" maxlength="150" autocomplete="shipping address-line1" required aria-describedby="street-error">
+                <p class="field-error" id="street-error"></p>
+              </div>
+              <div>
+                <label for="flat">Квартира или офис <span class="fine">(необязательно)</span></label>
+                <input id="flat" type="text" maxlength="40" autocomplete="shipping address-line2">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="review" aria-labelledby="review-title" hidden>
+        <div class="section-head">
+          <h2 id="review-title" tabindex="-1">Проверьте данные</h2>
+          <button class="under" type="button" id="edit-data">Изменить</button>
+        </div>
+        <dl><dt>Получатель</dt><dd id="review-person"></dd><dt id="review-method"></dt><dd id="review-address"></dd></dl>
+      </section>
+      <section class="payment" aria-labelledby="payment-title">
+        <h2 id="payment-title">Оплата</h2>
+        <p>Онлайн на сайте. В демоверсии деньги не списываются.</p>
+        <label class="accept"><input id="consent" type="checkbox" required aria-describedby="consent-error">
+          <span>Я соглашаюсь с <a class="under" href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности<span class="sr-label"> (откроется в новой вкладке)</span></a></span>
+        </label>
+        <p class="field-error" id="consent-error"></p>
+        <div class="sum compact-sum"><span>Итого за вещи</span><span class="price" data-subtotal></span></div>
+        <p class="fine compact-sum">Стоимость доставки пока не определена.</p>
+        <button class="primary" id="continue-order">Проверить заказ</button>
+        <p id="pay-note" role="status" tabindex="-1"></p>
+      </section>
+      <p class="sr-label" id="order-message" role="status"></p>
+    </form>
+  </div>
+</main>
+<footer class="order-foot">
+  <span>© 2026 ВЕЩЬ</span>
+  <a href="help.html#delivery">Доставка и возврат</a>
+  <a href="contacts.html">Контакты</a>
+  <a href="privacy.html">Политика конфиденциальности</a>
+</footer>
+</body>
+</html>

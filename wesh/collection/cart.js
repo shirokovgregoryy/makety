@@ -79,7 +79,7 @@
         <div class="bill-line"><span>Товары (${bill.count})</span><span class="price">${money(bill.regular)}</span></div>
         ${bill.markdown?`<div class="bill-line saving"><span>Скидка на вещи</span><span class="price">−${money(bill.markdown)}</span></div>`:''}
         ${bill.discount?`<div class="bill-line saving"><span>Скидка по промокоду</span><span class="price">−${money(bill.discount)}</span></div>`:''}
-        <div class="bill-line"><span>Доставка</span><span class="fine">При оформлении</span></div>
+        <div class="bill-line"><span>Доставка</span><span class="fine">Тариф уточняется</span></div>
       </div>
       ${discountField()}
       <div class="bill-line total"><span>Итого</span><span id="bag-total" class="price">${money(bill.total)}</span></div>
@@ -160,8 +160,7 @@
     }
     if (button.id==='bag-checkout') {
       if (cartTotals().blocked || !cart.length) return;
-      get('checkout-note').textContent='Оформление пока недоступно. Заказ не отправлен, вещи остались в корзине.';
-      get('checkout-note').scrollIntoView({block:'nearest',behavior:motion()});
+      location.assign(cartStep('checkout.html'));
       return;
     }
     if ('keep' in d || 'drop' in d) return removeLine(Number(d.keep??d.drop),'keep' in d);

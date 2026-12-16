@@ -23,7 +23,7 @@ if (products.some(p => p.group === 'Детям')) {
   const kids = document.createElement('a');
   kids.dataset.group = kids.textContent = 'Детям';
   kids.href = 'catalog.html?group=Детям#catalog';
-  document.querySelector('.mast nav [data-group="Мужчинам"]').after(kids);
+  document.querySelector('.mast nav [data-group="Мужчинам"]')?.after(kids);
 }
 const get = id => document.getElementById(id);
 const find = id => products.find(p => p.id === id) || archive.find(p => p.id === id);
@@ -38,17 +38,29 @@ function read(key) {
   try { const value = JSON.parse(localStorage.getItem('vesh.collection.' + key)); return Array.isArray(value) ? value : []; }
   catch { return []; }
 }
-// Preview links stay in this history entry. Opening a sample never replaces a shopper's bag.
-const previewMode=get('basket-content') && new URLSearchParams(location.search).get('demo');
+// Preview links only carry demo item choices, never contact or delivery details.
+const sampleParams=new URLSearchParams(location.search);
+const previewMode=(get('basket-content') || get('checkout-content')) && sampleParams.get('demo');
 const sampleCart=previewMode==='1' || previewMode==='sold';
 const demoPromo='TEST10';
+function cartStep(page) {
+  if (!sampleCart) return page;
+  const params=new URLSearchParams({demo:previewMode});
+  for (const {id,size,qty} of cart) params.append('item',[id,size,qty].join(':'));
+  if (cartPromo) params.set('promo',cartPromo);
+  return page+'?'+params;
+}
 function loadCart() {
   let rows=read('cart');
   if (sampleCart) {
-    rows=history.state?.cartSample?.rows || [
+    const selected=sampleParams.getAll('item').map(item=>{
+      const [id,size,qty]=item.split(':');
+      return {id,size,qty:Number(qty)};
+    });
+    rows=history.state?.cartSample?.rows ?? (selected.length ? selected : [
       {id:'white',size:'M',qty:1},
       previewMode==='sold' ? {id:'fleece-archive',size:'L',qty:1} : {id:'denim',size:'M',qty:1}
-    ];
+    ]);
   }
   // Retain sold items for review and removal. One line per item and label size.
   const unique=[];
@@ -62,7 +74,7 @@ function loadCart() {
   return unique;
 }
 function loadPromo() {
-  return (sampleCart ? history.state?.cartSample?.code : read('promo')[0])===demoPromo ? demoPromo : '';
+  return (sampleCart ? (history.state?.cartSample?.code ?? sampleParams.get('promo')) : read('promo')[0])===demoPromo ? demoPromo : '';
 }
 function loadSaved() { return new Set(read('saved').filter(id=>find(id))); }
 let cart=loadCart();
@@ -105,8 +117,10 @@ function sync(persist=true) {
   syncBookmarks();
   document.dispatchEvent(new Event("shopupdate"));
   const badge = document.querySelector('.cart-total');
-  badge.hidden = badge.textContent === '0';
-  badge.parentElement.setAttribute('aria-label', 'Корзина, количество: ' + badge.textContent);
+  if (badge) {
+    badge.hidden = badge.textContent === '0';
+    badge.parentElement.setAttribute('aria-label', 'Корзина, количество: ' + badge.textContent);
+  }
   if (!persist) return;
   try {
     if (sampleCart) {
@@ -194,14 +208,16 @@ function showSuggestions() {
   ).join('') || '<p>Ничего не найдено. Попробуйте другой бренд или цвет.</p>';
   get('search-status').textContent = term ? 'Найдено: ' + items.length : '';
 }
-get('header-search').addEventListener('input', showSuggestions);
-searchPanel.addEventListener('toggle', event => {
-  if (event.newState === 'open') {
-    showSuggestions();
-    get('header-search').elements.q.focus({preventScroll:true});
-  }
-});
-showSuggestions();
+if (searchPanel) {
+  get('header-search').addEventListener('input', showSuggestions);
+  searchPanel.addEventListener('toggle', event => {
+    if (event.newState === 'open') {
+      showSuggestions();
+      get('header-search').elements.q.focus({preventScroll:true});
+    }
+  });
+  showSuggestions();
+}
 const edits = {
   new: {title:'Новые поступления', ids:['white','hoodie','taupe']},
   layers: {title:'Верхний слой', ids:['white','hoodie','taupe','fleece','trench']},
@@ -214,7 +230,7 @@ const catalogOrder = byId(['taupe','hoodie','white','fleece','denim','beanie','s
 catalogOrder.push(...products.filter(p => !catalogOrder.includes(p)));
 function panel(title, html, type = 'standard') {
   drawer.dataset.type = type;
-  if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
+  if (searchPanel?.matches(':popover-open')) searchPanel.hidePopover();
   const wasOpen = drawer.open;
   get('panel-title').textContent = title;
   body.innerHTML = html;
@@ -295,7 +311,7 @@ function restoreShop() {
   cartPromo=loadPromo();
   saved=loadSaved();
   sync(false);
-  if (drawer.open && drawer.dataset.type==='cart') showCart();
+  if (drawer?.open && drawer.dataset.type==='cart') showCart();
 }
 window.addEventListener('pageshow',event=>{ if (event.persisted) restoreShop(); });
 window.addEventListener('storage',event=>{
@@ -310,8 +326,8 @@ document.addEventListener('click', event => {
   else if (d.panel) openPanel(d.panel);
   else if (d.detail) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (drawer.open) drawer.close();
-    if (searchPanel.matches(':popover-open')) searchPanel.hidePopover();
+    if (drawer?.open) drawer.close();
+    if (searchPanel?.matches(':popover-open')) searchPanel.hidePopover();
     if (get('listing')) {
       // Keep filter terms out of the product link itself.
       history.replaceState({...history.state,listingY:scrollY},'');

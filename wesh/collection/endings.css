@@ -433,6 +433,9 @@ a[data-detail]:focus-visible { scroll-margin-block:calc(var(--mast-height) + 6px
 .letters-line button { font:inherit; padding:12px 0 12px 6px; }
 #letters-result:not(:empty) { margin-top:8px; }
 .sewn-legal { padding:0 var(--gutter); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+.sewn-legal nav { display:flex; flex-wrap:wrap; gap:8px 24px; }
+.sewn-legal nav a { display:inline-flex; align-items:center; min-height:24px; }
+.sewn-legal > span { line-height:24px; }
 .footer-contacts p { margin-bottom:8px; }
 .footer-contacts ul { display:grid; gap:8px; list-style:none; margin:0; padding:0; }
 .platform-note { margin:0 var(--gutter) 16px; color:var(--sub); font-size:11px; max-width:92ch; }
@@ -458,7 +461,8 @@ a[data-detail]:focus-visible { scroll-margin-block:calc(var(--mast-height) + 6px
  .footer-contacts ul { gap:8px 20px; }
  .sewn-grid nav { gap:8px; }
  .sewn-grid nav h2 { margin-bottom:2px; }
- .sewn-legal { row-gap:8px; }
+ .sewn-legal { flex-direction:column-reverse; align-items:start; gap:12px; }
+ .sewn-legal nav { gap:6px 16px; }
  .footer-newsletter .letters-line { gap:6px; margin-bottom:8px; }
  .footer-newsletter .letters-line :is(input,button) {
    box-sizing:border-box;

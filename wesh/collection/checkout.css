@@ -91,7 +91,7 @@
 .point-select svg { position:absolute; inset-inline-end:15px; top:calc(50% - 4px); pointer-events:none; }
 .point-select select:disabled { color:var(--sub); cursor:default; opacity:1; }
 #point-hint { margin-top:8px; line-height:1.55; }
-.payment h2 { margin-bottom:14px; }
+.payment .section-head { margin-bottom:8px; }
 .accept { margin-top:18px; display:flex; gap:10px; align-items:start; padding-block:10px; line-height:1.65; cursor:pointer; }
 .accept input { margin-top:3px; }
 .payment .primary { margin-top:20px; }
@@ -103,7 +103,8 @@
 #cart-changed:not(:empty) { padding:16px 18px; line-height:1.65; background:var(--surface); }
 #cart-changed:not(:empty) { margin-bottom:22px; }
 .order-foot { display:flex; align-items:baseline; flex-wrap:wrap; gap:12px 28px; padding-block:20px 30px; border-top:1px solid var(--rule); }
-.order-foot span { margin-inline-end:auto; }
+.order-foot > span { margin-inline-end:auto; }
+.order-foot nav { display:flex; flex-wrap:wrap; gap:4px 20px; }
 .order-foot a { padding-block:6px; }
 #order-stop { min-height:52svh; display:grid; gap:18px; justify-items:center; align-content:center; text-align:center; }
 #order-stop .primary { width:min(100%,275px); margin-top:10px; }
@@ -132,7 +133,8 @@
   #order-form { margin-top:28px; }
   #order-form section + section { margin-top:34px; }
   .order-foot { max-width:600px; gap:4px 24px; }
-  .order-foot span { width:100%; margin-bottom:8px; }
+  .order-foot > span { width:100%; margin-bottom:8px; }
+  .order-foot nav { width:100%; }
 }
 @media(max-width:680px) {
   .checkout main { padding-top:28px; }

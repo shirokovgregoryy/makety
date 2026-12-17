@@ -47,7 +47,7 @@
 .product-heading .bookmark { width:44px; height:44px; margin:-9px 0 0; margin-inline-end:-10px; flex:none; }
 .product-heading .bookmark svg { width:21px; height:21px; }
 .maker { text-decoration:underline; text-decoration-color:#a29e97; text-underline-offset:4px; display:inline-block; font-size:var(--caption); line-height:24px; margin-bottom:8px; }
-.product-heading h1,.measure-guide h1,.missing h1 { font-size:clamp(28px,2.3vw,36px); text-wrap:balance; overflow-wrap:anywhere; }
+.product-heading h1,.measure-guide h1 { font-size:clamp(28px,2.3vw,36px); text-wrap:balance; overflow-wrap:anywhere; }
 .product-price { font-size:15px; margin-top:10px; font-variant-numeric:tabular-nums; }
 .product-price s { color:var(--sub); margin-inline-end:6px; }
 .product-price s + .price { color:var(--sale); }
@@ -87,8 +87,6 @@
 .related-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
 .related-head h2 { font-size:clamp(24px,2vw,32px); }
 .related-head a { font-size:var(--caption); }
-.missing { padding:10vh 0; text-align:center; }
-.missing h1 { margin-bottom:20px; }
 @media(hover:hover) {
   .maker:hover,.product-path a:hover { text-decoration:underline; text-underline-offset:4px; }
   #purchase .primary:hover { background:#342f2b; }

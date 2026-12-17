@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · GitHub Pages</title>
+  <style>
+    #fallback { text-align:center; font:16px/1.6 Arial,sans-serif; max-width:36em; margin:10vh auto; padding:16px; color:#494949; }
+    #fallback h1 { font:normal 60px/1 Arial,sans-serif; margin:0 0 32px; color:black; }
+    #fallback a { color:#27649b; }
+  </style>
+</head>
+<body>
+  <main id="fallback">
+    <h1>404</h1>
+    <strong>File not found</strong>
+    <p>Check the address and try again.</p>
+    <a href="https://docs.github.com/pages">GitHub Pages documentation</a>
+  </main>
+  <script>
+    // Pages serves one error document for the entire project. Keep the original
+    // URL and HTTP status. Never load any shop assets for sibling projects.
+    (async () => {
+      const root = '/makety/wesh/collection/';
+      if (!location.pathname.startsWith(root)) return;
+
+      const fallback = document.getElementById('fallback');
+      fallback.hidden = true;
+      document.documentElement.lang = 'ru';
+      document.title = '404 · Страница не найдена — ВЕЩЬ';
+      const base = document.createElement('base');
+      base.href = root;
+      document.head.append(base);
+
+      try {
+        const response = await fetch(root + '404.html', {redirect:'error'});
+        if (!response.ok) throw new Error('Missing storefront error document');
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const skip = page.querySelector('.skip');
+        skip.href = new URL('#main', location.href).href;
+
+        // Keep a single copy of the storefront header, footer and asset versions.
+        await Promise.all([...page.querySelectorAll('head link[rel="stylesheet"]')].map(link =>
+          new Promise((resolve, reject) => {
+            const style = document.importNode(link, true);
+            style.onload = resolve;
+            style.onerror = reject;
+            document.head.append(style);
+          })
+        ));
+        document.body.replaceWith(document.importNode(page.body, true));
+        for (const source of page.querySelectorAll('head script[src]')) {
+          const script = document.createElement('script');
+          script.src = source.getAttribute('src');
+          script.async = false;
+          document.head.append(script);
+        }
+      } catch {
+        fallback.innerHTML = '<h1>404</h1><p>Страница не найдена</p><a href="catalog.html">Перейти в каталог</a>';
+        fallback.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -57,8 +57,14 @@ const params = new URLSearchParams(location.search);
 const item = find(params.get('id'));
 if (!item) {
   document.title='Вещь не найдена — ВЕЩЬ';
-  get('product').className='missing';
-  get('product').innerHTML='<h1 id="product-name">Вещь не найдена</h1><a class="under" href="catalog.html">Вернуться в каталог</a>';
+  const main = get('main');
+  main.className='not-found';
+  main.innerHTML=`
+    <img src="empty-hanger.svg" width="224" height="142" alt="">
+    <h1>Вещь не найдена</h1>
+    <p>Попробуйте поиск по названию вещи или бренду.</p>
+    <a class="primary" href="catalog.html#catalog">Перейти в каталог</a>
+    <button type="button" class="under" popovertarget="search-panel">Найти вещь</button>`;
   return;
 }
 const data = records[item.original || item.id] || {guide:'tops',measures:{},description:''};

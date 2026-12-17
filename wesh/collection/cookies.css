@@ -1,0 +1,75 @@
+/* The disclosure follows the same gutters and type scale as the storefront. */
+.cookie-notice {
+  position:fixed;
+  inset:auto 0 0;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:14px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+  max-height:46svh;
+  overflow:auto;
+  border-top:1px solid var(--rule);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:var(--ui);
+  line-height:1.5;
+  letter-spacing:normal;
+}
+.cookie-notice[hidden] { display:none; }
+.cookie-notice p { margin:0; text-wrap:pretty; }
+.cookie-notice a {
+  display:inline-block;
+  margin-left:.25em;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.cookie-notice button {
+  flex:none;
+  min-width:132px;
+  min-height:44px;
+  padding:8px 18px;
+  border:1px solid currentColor;
+  font:inherit;
+}
+.cookie-notice :focus-visible, .cookie-reopen:focus-visible {
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
+.cookie-reopen {
+  min-height:24px;
+  padding:0;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+}
+.order-foot .cookie-reopen { padding-block:6px; }
+@media (hover:hover) {
+  .cookie-notice button:hover { color:var(--paper); border-color:var(--ink); background:var(--ink); }
+  .cookie-notice a:hover { text-decoration-thickness:2px; }
+  .cookie-reopen:hover { text-decoration:underline; text-underline-offset:4px; }
+}
+@media (max-width:48rem) {
+  .cookie-notice {
+    font-size:var(--caption);
+    gap:16px;
+    padding-block:12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .cookie-notice button { padding-inline:12px; min-width:92px; }
+}
+@media (max-width:21rem) {
+  .cookie-notice { gap:12px; }
+  .cookie-notice button { min-width:0; }
+}
+@media screen {
+  html { scroll-padding-bottom:var(--notice-space,0px); }
+  body:has(.cookie-notice:not([hidden])) { padding-bottom:var(--notice-space); }
+  body:has(.cookie-notice:not([hidden])) #cover {
+    max-height:max(238px,calc(100svh - var(--mast-height) - var(--notice-space)));
+  }
+  body:has(dialog[open], #search-panel:popover-open) .cookie-notice { visibility:hidden; }
+}
+@media print {
+  .cookie-notice, .cookie-reopen { display:none !important; }
+}

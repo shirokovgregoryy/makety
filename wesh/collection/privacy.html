@@ -10,6 +10,8 @@
   <script defer src="shop.js?v=20"></script>
   <script defer src="privacy.js"></script>
   <script defer src="newsletter.js?v=2"></script>
+  <link rel="stylesheet" href="cookies.css">
+  <script defer src="cookies.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -30,7 +32,7 @@
 <main id="main" class="policy" aria-labelledby="policy-title">
   <div class="policy-heading" id="top">
     <h1 id="policy-title">Политика конфиденциальности</h1>
-    <p>Редакция от <time datetime="2026-12-17">17 декабря 2026 года</time></p>
+    <p>Редакция от <time datetime="2026-12-18">18 декабря 2026 года</time></p>
   </div>
   <div class="policy-layout">
     <nav class="policy-nav" aria-label="Содержание документа">
@@ -46,6 +48,7 @@
         <a href="#order">Заказ и оплата</a>
         <a href="#letters">Письма и рассылка</a>
         <a href="#visits">Посещение и поиск</a>
+        <a href="#cookies">Файлы cookie</a>
         <a href="#remove">Как удалить данные</a>
         <a href="#rights">Ваши права</a>
       </div>
@@ -82,7 +85,13 @@
         <h2 tabindex="-1" id="visits">Посещение и поиск</h2>
         <p>Запрос и выбранные фильтры видны в адресе страницы каталога. Они могут остаться в истории браузера. Если вы поделитесь ссылкой, получатель тоже их увидит. Не вводите в поиск личные данные.</p>
         <p>Демоверсия размещена на GitHub Pages. При открытии страницы браузер передаёт хостингу её адрес, в том числе параметры поиска, если они есть в ссылке. Для безопасности <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer" hreflang="en">GitHub Pages</a> записывает IP-адрес посетителя.</p>
-        <p>Сама витрина не устанавливает файлы cookie и не подключает рекламные или аналитические сервисы. Для корзины, избранного и профиля она использует хранилище браузера.</p>
+      </section>
+      <section aria-labelledby="cookies">
+        <h2 tabindex="-1" id="cookies">Файлы cookie</h2>
+        <p>Демоверсия «ВЕЩИ» не устанавливает файлы cookie и не подключает сервисы аналитики или рекламы. Чтобы запомнить ваш выбор, сайт использует хранилище браузера.</p>
+        <p>Корзина, промокод и избранное остаются в браузере между посещениями. Настройки каталога и данные тестового профиля хранятся в течение сеанса вкладки. Выйти из профиля можно и раньше.</p>
+        <p>Когда вы закрываете уведомление, браузер запоминает его версию. Это позволяет не показывать тот же текст при каждом переходе. Закрытие не даёт согласия на рассылку или обработку персональных данных.</p>
+        <p>Вернуться к уведомлению можно через «Файлы cookie» внизу страницы. Если вы <a href="#remove">очистите данные сайта</a>, оно появится снова. При запрете хранения браузер может показывать его на каждой странице.</p>
       </section>
       <section aria-labelledby="remove">
         <h2 tabindex="-1" id="remove">Как удалить данные</h2>
@@ -124,6 +133,7 @@
       <a href="offer.html">Публичная оферта</a>
       <a href="#top">Политика конфиденциальности</a>
       <a href="consent.html">Согласия</a>
+      <a data-cookie-info href="privacy.html#cookies">Файлы cookie</a>
     </nav>
   </div>
 </footer>

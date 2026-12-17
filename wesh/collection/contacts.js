@@ -5,6 +5,7 @@
   const letter = form.closest('.contacts-letter');
   const address = byId('reply-address');
   const question = byId('question');
+  const consent = byId('reply-consent');
   const preview = byId('letter-preview');
 
   function showError(field, message) {
@@ -14,7 +15,10 @@
   }
 
   for (const field of [address, question]) {
-    field.addEventListener('input', () => showError(field, ''));
+    field.addEventListener('input', () => {
+      consent.checked = false;
+      showError(field, '');
+    });
   }
 
   form.addEventListener('submit', event => {
@@ -35,6 +39,9 @@
 
     byId('reply-text').textContent = email;
     byId('question-text').textContent = message;
+    byId('reply-permission').textContent = consent.checked
+      ? 'Согласие на ответ отмечено только в этом примере. Письмо не отправлено.'
+      : 'Без согласия на ответ. Письмо не отправлено.';
     form.hidden = true;
     preview.hidden = false;
     preview.querySelector('h3').focus();
@@ -45,6 +52,7 @@
     if (clear) form.reset();
     byId('reply-text').textContent = '';
     byId('question-text').textContent = '';
+    byId('reply-permission').textContent = '';
     preview.hidden = true;
     form.hidden = false;
     (clear ? address : question).focus();

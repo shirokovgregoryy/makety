@@ -61,6 +61,11 @@
         :`<p class="intro">Введите почту для входа или регистрации.</p>
         <form id="login" novalidate autocomplete="off">
           ${field('login-email','Электронная почта',`type="email" inputmode="email" maxlength="160" value="${escaped(email)}" placeholder="name@example.com" autocomplete="off" required`)}
+          <label class="permission">
+            <input type="checkbox" id="profile-consent" required autocomplete="off" aria-describedby="profile-consent-error">
+            <span>Даю согласие на <a href="consent.html#account" target="_blank" rel="noopener">обработку данных для личного кабинета<span class="sr-label"> (откроется в новой вкладке)</span></a></span>
+          </label>
+          <p class="field-error" id="profile-consent-error" role="alert"></p>
           ${submit('Получить код')}
         </form>
         <button class="under auth-link" id="open-sample">Посмотреть пример с заказами</button>
@@ -68,11 +73,14 @@
     </section>`;
     if (!verify) {
       get('open-sample').onclick=()=>enter(sampleEmail);
+      const consent=get('profile-consent');
+      get('login-email').oninput=()=>{consent.checked=false};
       get('login').onsubmit=e=>{
         e.preventDefault();
         const input=get('login-email');
         email=input.value.trim().toLowerCase();
         if (!email || !input.validity.valid || !/@[^@]+\.[^@]+$/.test(email)) return error(input.id,'Укажите почту в формате name@example.com.');
+        if (!consent.checked) return error(consent.id,'Чтобы получить код, подтвердите согласие для кабинета.');
         code='482617';
         location.hash='code';
       };

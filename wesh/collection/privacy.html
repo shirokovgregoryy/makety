@@ -5,10 +5,11 @@
   <meta name="robots" content="noindex,nofollow"><title>Политика конфиденциальности — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="endings.css?v=31">
+  <link rel="stylesheet" href="consent.css">
   <link rel="stylesheet" href="privacy.css">
   <script defer src="shop.js?v=20"></script>
   <script defer src="privacy.js"></script>
-  <script defer src="newsletter.js"></script>
+  <script defer src="newsletter.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -64,7 +65,7 @@
       <section aria-labelledby="account">
         <h2 tabindex="-1" id="account">Личный кабинет</h2>
         <p>Для входа укажите вымышленный адрес электронной почты. Код появится на экране. Сайт не отправит его по почте.</p>
-        <p>Почта, имя, фамилия, телефон и выбранный пункт выдачи хранятся в текущей вкладке до выхода из кабинета или окончания сеанса. Сайт подставляет эти данные при оформлении заказа. Изменения в форме заказа не меняют профиль.</p>
+        <p>Почта, имя, фамилия, телефон и выбранный пункт выдачи хранятся в текущей вкладке до выхода из кабинета или окончания сеанса. Сайт подставляет эти данные при оформлении заказа. Изменения в форме заказа не меняют профиль. <a href="consent.html#account">Условия обработки данных для кабинета</a>.</p>
       </section>
       <section aria-labelledby="order">
         <h2 tabindex="-1" id="order">Заказ и оплата</h2>
@@ -74,8 +75,8 @@
       </section>
       <section aria-labelledby="letters">
         <h2 tabindex="-1" id="letters">Письма и рассылка</h2>
-        <p>В разделе «Контакты» можно посмотреть, как будет выглядеть письмо. Адрес для ответа и текст видны только в форме и в предпросмотре. Чтобы удалить их, нажмите «Очистить».</p>
-        <p>Форма подписки внизу страницы проверяет формат почты и очищает поле. Сайт не сохраняет адрес для рассылки и не отправляет писем.</p>
+        <p>В разделе «Контакты» можно посмотреть, как будет выглядеть письмо. Адрес для ответа и текст видны только в форме и в предпросмотре. Чтобы удалить их, нажмите «Очистить». Для предпросмотра не нужно давать <a href="consent.html#contact">согласие на обработку данных для ответа</a>.</p>
+        <p>Форма подписки разделяет <a href="consent.html#email">обработку адреса</a> и <a href="mailing.html">получение рекламных писем</a>. После проверки она очищает поле и снимает отметки. Демоверсия не сохраняет адрес и согласия, не отправляет писем.</p>
       </section>
       <section aria-labelledby="visits">
         <h2 tabindex="-1" id="visits">Посещение и поиск</h2>
@@ -91,7 +92,7 @@
       </section>
       <section aria-labelledby="rights">
         <h2 tabindex="-1" id="rights">Ваши права</h2>
-        <p>Вы можете узнать, кто обрабатывает ваши данные, какие именно сведения использует и зачем. Если данные неточны, получены незаконно или больше не нужны для заявленной цели, можно потребовать их уточнения, блокирования или удаления. Если обработка основана на согласии, вы можете его отозвать.</p>
+        <p>Вы можете узнать, кто обрабатывает ваши данные, какие именно сведения использует и зачем. Если данные неточны, получены незаконно или больше не нужны для заявленной цели, можно потребовать их уточнения, блокирования или удаления. Если обработка основана на согласии, вы можете <a href="consent.html#withdraw">отозвать его</a>.</p>
         <p>По вопросам о данных посещения используйте <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#contact-us" rel="noreferrer">контакты службы конфиденциальности GitHub</a>. Форма «Написать нам» в демоверсии не принимает обращения. Реквизиты оператора магазина и адрес для запросов появятся до начала продаж.</p>
       </section>
       <a class="under policy-back" href="#top">К началу документа</a>
@@ -112,7 +113,7 @@
       <form id="letters-form" aria-label="Подписка на рассылку">
         <label class="sr-label" for="letters-email">Электронная почта</label>
         <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
-        <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
+        <small id="letters-info">Демоверсия. Адрес и отметки не сохраняются.</small><p id="letters-result" role="status"></p>
       </form>
     </section>
   </div>
@@ -122,6 +123,7 @@
     <nav aria-label="Документы">
       <a href="offer.html">Публичная оферта</a>
       <a href="#top">Политика конфиденциальности</a>
+      <a href="consent.html">Согласия</a>
     </nav>
   </div>
 </footer>

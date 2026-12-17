@@ -5,10 +5,11 @@
   <meta name="robots" content="noindex,nofollow"><title>Контакты — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="endings.css?v=31">
-  <link rel="stylesheet" href="contacts.css?v=1">
-  <script defer src="contacts.js?v=1"></script>
+  <link rel="stylesheet" href="consent.css">
+  <link rel="stylesheet" href="contacts.css?v=2">
+  <script defer src="contacts.js?v=2"></script>
   <script defer src="shop.js?v=19"></script>
-  <script defer src="newsletter.js"></script>
+  <script defer src="newsletter.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -65,6 +66,13 @@
           <textarea id="question" rows="4" placeholder="Если вопрос о вещи, добавьте ссылку на неё" required maxlength="2000" aria-describedby="question-error"></textarea>
           <p class="letter-error" aria-live="polite" id="question-error"></p>
         </div>
+        <div>
+          <label class="permission">
+            <input type="checkbox" id="reply-consent" autocomplete="off" aria-describedby="reply-hint">
+            <span>Даю согласие на <a href="consent.html#contact" target="_blank" rel="noopener">обработку данных для ответа<span class="sr-label"> (откроется в новой вкладке)</span></a></span>
+          </label>
+          <p id="reply-hint">Для предпросмотра отметка не нужна.</p>
+        </div>
         <button class="primary" type="submit">Посмотреть письмо</button>
       </form>
       <div id="letter-preview" hidden>
@@ -72,6 +80,7 @@
         <p class="reply-label">Почта для ответа</p>
         <p id="reply-text"></p>
         <p id="question-text"></p>
+        <p class="permission-status" id="reply-permission"></p>
         <div class="letter-actions">
           <button class="primary" type="button" id="letter-edit">Редактировать</button>
           <button type="button" class="under" id="letter-clear">Очистить</button>
@@ -96,7 +105,7 @@
       <form id="letters-form" aria-label="Подписка на рассылку">
         <label class="sr-label" for="letters-email">Электронная почта</label>
         <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
-        <small id="letters-info">Пробная форма. Адрес не сохраняется.</small><p id="letters-result" role="status"></p>
+        <small id="letters-info">Демоверсия. Адрес и отметки не сохраняются.</small><p id="letters-result" role="status"></p>
       </form>
     </section>
   </div>
@@ -106,6 +115,7 @@
     <nav aria-label="Документы">
       <a href="offer.html">Публичная оферта</a>
       <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="consent.html">Согласия</a>
     </nav>
   </div>
 </footer>

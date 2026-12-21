@@ -1,5 +1,6 @@
 // The preview checks the form locally. Neither addresses nor permissions are stored.
 (() => {
+  if (typeof validEmail!=='function') return;
   const form = document.getElementById('letters-form');
   const email = document.getElementById('letters-email');
   const button = form.querySelector('button');
@@ -22,7 +23,9 @@
   const ads = document.getElementById('letters-ads');
   const error = document.getElementById('letters-error');
 
+  email.setAttribute('aria-describedby','letters-info letters-error');
   function clearError() {
+    if (email.hasAttribute('aria-invalid')) return;
     error.textContent = '';
     for (const input of [data, ads]) input.removeAttribute('aria-invalid');
   }
@@ -33,6 +36,7 @@
   email.addEventListener('focus', showChoices);
   email.addEventListener('input', () => {
     showChoices();
+    email.removeAttribute('aria-invalid');
     data.checked = ads.checked = false;
     clearError();
   });
@@ -40,7 +44,12 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     showChoices();
-    if (!email.reportValidity()) return;
+    if (!validEmail(email)) {
+      email.focus();
+      email.setAttribute('aria-invalid','true');
+      error.textContent = 'Укажите почту в формате name@example.com.';
+      return;
+    }
     if (!data.checked || !ads.checked) {
       const missing = !data.checked ? data : ads;
       error.textContent = !data.checked

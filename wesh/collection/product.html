@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>Вещь — ВЕЩЬ</title>
-  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=31">
-  <link rel="stylesheet" href="consent.css">
-  <link rel="stylesheet" href="not-found.css">
-  <script defer src="shop.js?v=20"></script>
-  <link rel="stylesheet" href="product.css?v=4">
-  <script defer src="product.js?v=4"></script>
-  <script defer src="newsletter.js?v=2"></script>
-  <link rel="stylesheet" href="cookies.css">
+  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=33">
+  <link rel="stylesheet" href="system.css?v=2">
+  <link rel="stylesheet" href="endings.css?v=34">
+  <link rel="stylesheet" href="consent.css?v=33">
+  <link rel="stylesheet" href="not-found.css?v=33">
+  <script defer src="shop.js?v=22"></script>
+  <link rel="stylesheet" href="product.css?v=33">
+  <script defer src="product.js?v=6"></script>
+  <script defer src="newsletter.js?v=3"></script>
+  <link rel="stylesheet" href="cookies.css?v=33">
   <script defer src="cookies.js"></script>
 </head>
 <body>
@@ -31,6 +32,13 @@
   </section>
 </header>
 <main id="main" class="product-page">
+  <section class="load-fallback">
+    <h1>Не удалось загрузить карточку вещи</h1>
+    <p>Проверьте подключение к интернету и обновите страницу.</p>
+    <noscript>Для просмотра этого раздела включите JavaScript в браузере.</noscript>
+    <a class="under" href="" onclick="location.reload(); return false">Обновить страницу</a>
+    <a class="under" href="catalog.html">Перейти в каталог</a>
+  </section>
   <nav class="product-path" aria-label="Путь к товару">
     <a id="back-to-list" href="catalog.html"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 8H2m6-6L2 8l6 6"/></svg>Каталог</a>
   </nav>
@@ -45,7 +53,6 @@
     </div>
     <div class="listing grid" id="related-items"></div>
   </section>
-  <noscript>Для просмотра вещей включите JavaScript.</noscript>
 </main>
 <dialog id="viewer" aria-label="Фотографии крупным планом">
   <div class="view-bar">
@@ -81,7 +88,7 @@
       <h2 id="letters-title">Письма о находках</h2>
       <form id="letters-form" aria-label="Подписка на рассылку">
         <label class="sr-label" for="letters-email">Электронная почта</label>
-        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
+        <div class="letters-line"><input id="letters-email" type="email" maxlength="160" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
         <small id="letters-info">Демоверсия. Адрес и отметки не сохраняются.</small><p id="letters-result" role="status"></p>
       </form>
     </section>

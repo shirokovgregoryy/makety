@@ -26,8 +26,9 @@
     const email = address.value.trim();
     const message = question.value.trim();
     let error = '';
-    if (!email) error = 'Укажите почту для ответа.';
-    else if (!address.validity.valid || !email.split('@')[1]?.includes('.')) {
+    if (typeof validEmail!=='function') error = 'Не удалось загрузить форму. Обновите страницу.';
+    else if (!email) error = 'Укажите почту для ответа.';
+    else if (!validEmail(address)) {
       error = 'Проверьте адрес почты. Например, name@example.com.';
     }
     showError(address, error);

@@ -8,15 +8,16 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <title>Оформление заказа — ВЕЩЬ</title>
   <link rel="stylesheet" href="../editions/base.css">
-  <link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=30">
-  <link rel="stylesheet" href="checkout.css?v=3">
-  <link rel="stylesheet" href="payment.css?v=1">
-  <script defer src="shop.js?v=20"></script>
+  <link rel="stylesheet" href="collection.css?v=33">
+  <link rel="stylesheet" href="system.css?v=2">
+  <link rel="stylesheet" href="endings.css?v=34">
+  <link rel="stylesheet" href="checkout.css?v=33">
+  <link rel="stylesheet" href="payment.css?v=33">
+  <script defer src="shop.js?v=22"></script>
   <script defer src="customer.js?v=1"></script>
-  <script defer src="payment.js?v=1"></script>
-  <script defer src="checkout.js?v=2"></script>
-  <link rel="stylesheet" href="cookies.css">
+  <script defer src="payment.js?v=2"></script>
+  <script defer src="checkout.js?v=4"></script>
+  <link rel="stylesheet" href="cookies.css?v=33">
   <script defer src="cookies.js"></script>
 </head>
 <body class="checkout">
@@ -27,7 +28,13 @@
   <a class="order-help" href="help.html#order" target="_blank" rel="noopener">Помощь<span class="sr-label"> в новой вкладке</span></a>
 </header>
 <main id="main">
-  <noscript>Чтобы оформить заказ, включите JavaScript.</noscript>
+  <section class="load-fallback">
+    <h1>Не удалось загрузить оформление заказа</h1>
+    <p>Проверьте подключение к интернету и обновите страницу.</p>
+    <noscript>Для просмотра этого раздела включите JavaScript в браузере.</noscript>
+    <a class="under" href="" onclick="location.reload(); return false">Обновить страницу</a>
+    <a class="under" href="catalog.html">Перейти в каталог</a>
+  </section>
   <div id="order-stop" hidden>
     <h1 tabindex="-1"></h1><p></p>
     <a class="primary" href="cart.html"></a>
@@ -141,7 +148,7 @@
           <a class="under" href="offer.html" target="_blank" rel="noopener">Проект оферты<span class="sr-label"> (откроется в новой вкладке)</span></a>
         </div>
         <p>Картой или через СБП на следующем шаге. В демоверсии деньги не списываются.</p>
-        <label class="accept"><input id="consent" type="checkbox" required aria-describedby="consent-error">
+        <label class="accept"><input id="consent" type="checkbox" autocomplete="off" required aria-describedby="consent-error">
           <span>Подтверждаю ознакомление с <a class="under" href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности<span class="sr-label"> (откроется в новой вкладке)</span></a></span>
         </label>
         <p class="field-error" id="consent-error"></p>

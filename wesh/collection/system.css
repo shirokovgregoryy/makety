@@ -1,0 +1,183 @@
+/* ВЕЩЬ · Коллекция, 1.0. Canonical tokens. Keep the two :root blocks exportable. */
+:root {
+  /* Surfaces, text, interaction */
+  --paper: #f9f8f6;
+  --surface: #f1efea;
+  --photo: #e9e3d9;
+  --ink: #141414;
+  --sub: #66645f;
+  --prose: #413e39;
+  --rule: #e2e0da;
+  --control: #837e76;
+  --control-off: #d5d1ca;
+  --hover: #342f2b;
+  --sale: #9e2a2b;
+  --error: #802e24;
+  --focus: var(--ink);
+
+  /* One typeface for each role. The wordmark only contains the brand letters. */
+  --font-logo: 'Вещь', Georgia, serif;
+  --font-heading: Forum, Georgia, serif;
+  --font-ui: Inter, Arial, sans-serif;
+  --logo-size: 38px;
+  --display: clamp(2.375rem, 3.5vw, 3.25rem);
+  --page-title: clamp(2.25rem, 3.3vw, 3.125rem);
+  --task-title: clamp(2rem, 2.8vw, 2.5rem);
+  --catalog-title: clamp(1.875rem, 2.5vw, 2.375rem);
+  --product-title: clamp(1.75rem, 2.3vw, 2.25rem);
+  --section-title: clamp(1.6875rem, 2.15vw, 2rem);
+  --panel-title: clamp(1.625rem, 5vw, 2rem);
+  --lead: clamp(1.5625rem, 2.12vw, 2.125rem);
+  --body-copy: .875rem;
+  --ui: .8125rem;
+  --caption: .75rem;
+  --label: .6875rem;
+  --input-text: max(14px, .875rem);
+  --leading-heading: 1.13;
+  --leading-ui: 1.5;
+  --leading-copy: 1.65;
+  --tracking-ui: .01em;
+  --tracking-label: .08em;
+
+  /* Layout */
+  --content-max: 1400px;
+  --gutter: max(16px, 3.3vw, calc((100vw - var(--content-max)) / 2));
+  --mast-height: 64px;
+  --section-gap: clamp(56px, 7vw, 112px);
+  --grid-gap: clamp(8px, .84vw, 14px);
+  --catalog-x: clamp(10px, 1.15vw, 20px);
+  --catalog-y: clamp(28px, 3vw, 48px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --product-ratio: 3 / 4;
+  --editorial-ratio: 13 / 18;
+  --touch: 44px;
+  --control-height: 50px;
+  --icon-size: 21px;
+  --corner: 0px;
+  --stroke: 1px;
+  --focus-width: 2px;
+  --time-search: 180ms;
+  --time-panel: 230ms;
+  --time-image: 250ms;
+}
+@media (max-width:680px) {
+  :root {
+    --mast-height: 56px;
+    --logo-size: 28px;
+    --product-title: 1.6875rem;
+    --section-gap: 60px;
+    --catalog-x: var(--grid-gap);
+    --input-text: max(16px, 1rem);
+  }
+}
+
+body {
+  font:400 var(--ui)/var(--leading-ui) var(--font-ui);
+  color:var(--ink);
+  background:var(--paper);
+  letter-spacing:var(--tracking-ui);
+}
+*, *::before, *::after { border-radius:var(--corner); }
+.brand { font:400 var(--logo-size)/1 var(--font-logo); letter-spacing:0; }
+a.brand:hover { text-decoration:none; }
+html:not([data-type]) :is(h1,h2) {
+  font-family:var(--font-heading);
+  font-weight:400;
+  letter-spacing:.005em;
+  line-height:var(--leading-heading);
+  text-wrap:balance;
+}
+.label { font-size:var(--label); letter-spacing:var(--tracking-label); text-transform:uppercase; }
+.under { text-underline-offset:var(--space-1); text-decoration-thickness:var(--stroke); }
+.price, .cart-total, .quant, .item-qty, .sum, [data-count], [data-subtotal], #catalog-total, #view-count {
+  font-variant-numeric:tabular-nums;
+}
+.price { white-space:nowrap; }
+:focus-visible { outline:var(--focus-width) solid var(--focus); outline-offset:3px; }
+:where(a,button,input,select,textarea,summary):focus-visible {
+  scroll-margin-block:calc(var(--mast-height) + var(--space-2)) var(--space-4);
+}
+:where(.contacts-cover,.shop-story-hero) :focus-visible { --focus:var(--paper); }
+
+/* Common actions and inputs. Page-specific CSS only sets placement. */
+.primary {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  min-height:var(--control-height);
+  padding:var(--space-3) var(--space-4);
+  text-align:center;
+  background:var(--ink);
+  color:var(--paper);
+  font:400 var(--ui)/var(--leading-ui) var(--font-ui);
+}
+.primary:disabled { background:var(--ink); color:var(--paper); opacity:.45; cursor:default; }
+@media (hover:hover) {
+  .primary:not(:disabled):hover { background:var(--hover); }
+}
+.primary:not(:disabled):active { background:var(--prose); }
+.primary:focus-visible { outline-color:var(--focus); }
+:is(.account-field,.fields,.control-field) :is(input:not([type=radio],[type=checkbox]),select,textarea),
+#letter :is(input[type=email],textarea), #add-code input {
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:var(--control-height);
+  border:var(--stroke) solid var(--control);
+  padding:10px 14px;
+  background:transparent;
+  color:var(--ink);
+  font:400 var(--input-text)/1.4 var(--font-ui);
+}
+:is(.account-field,.fields,.control-field,#letter,#add-code) :is(input,textarea)::placeholder {
+  opacity:1;
+  color:var(--sub);
+  font-size:var(--ui);
+}
+:is(.account-field,.fields,.control-field,#letter,#add-code) :is(input:not([type=radio],[type=checkbox]),textarea,select):focus {
+  border-color:var(--focus);
+  outline:var(--focus-width) solid var(--focus);
+  outline-offset:-2px;
+}
+:is(.account-field,.fields,.control-field,#letter,#add-code) :is(input:not([type=checkbox]),textarea,select)[aria-invalid=true] {
+  border-color:var(--error);
+  outline-color:var(--error);
+}
+.field-error:not(:empty),.letter-error:not(:empty),#code-error:not(:empty),#letters-error:not(:empty),
+.price-error:not(:empty) { margin-block-start:6px; color:var(--error); font-size:var(--caption); }
+@media (forced-colors:active) {
+  .primary, .primary:disabled { border:1px solid ButtonText; }
+  .primary:disabled { color:GrayText; opacity:1; }
+  :focus-visible { outline-color:Highlight; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
+}
+
+/* Keep retry links available when an interactive section cannot start. */
+main:has(> .load-fallback) > :not(.load-fallback) { display:none !important; }
+main:has(> .load-fallback) { display:block; }
+main > .load-fallback {
+  max-width:38rem; margin:0 auto; padding:clamp(70px,14vh,150px) 20px;
+  text-align:center; line-height:1.55;
+}
+@media (scripting:enabled) {
+  main > .load-fallback { animation:reveal-fallback 0s .45s backwards; }
+}
+@keyframes reveal-fallback { from { visibility:hidden; } }
+main > .load-fallback h1 { margin-bottom:16px; }
+.load-fallback a { display:inline-block; padding:12px 0; margin:12px; }
+.photo-missing {
+  display:grid; place-items:center; background:var(--photo); color:var(--ink);
+  font-size:var(--caption); height:100%; min-height:0;
+}
+:is(.shop-story-cover,.contacts-cover) > .photo-missing { display:none; }
+.shop-story-pair > .photo-missing { aspect-ratio:var(--product-ratio); width:100%; height:auto; }

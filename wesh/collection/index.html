@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><title>ВЕЩЬ — Коллекция</title>
-  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=3">
-  <link rel="stylesheet" href="endings.css?v=31">
-  <link rel="stylesheet" href="consent.css">
-  <script defer src="shop.js?v=19"></script>
-  <script defer src="newsletter.js?v=2"></script>
-  <link rel="stylesheet" href="cookies.css">
+  <link rel="stylesheet" href="../editions/base.css"><link rel="stylesheet" href="collection.css?v=33">
+  <link rel="stylesheet" href="system.css?v=2">
+  <link rel="stylesheet" href="endings.css?v=34">
+  <link rel="stylesheet" href="consent.css?v=33">
+  <script defer src="shop.js?v=22"></script>
+  <script defer src="newsletter.js?v=3"></script>
+  <link rel="stylesheet" href="cookies.css?v=33">
   <script defer src="cookies.js"></script>
 </head>
 <body>
@@ -30,8 +31,10 @@
 <main class="home-main">
   <section id="cover" class="cover relative overflow-hidden">
     <div class="cover-pair" aria-hidden="true">
-      <img src="photos/05-white-fleece-on-person.webp" alt="">
-      <img src="photos/02-hoodie-on-person.webp" alt="" fetchpriority="high">
+      <picture><source media="(max-width:680px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+        <img src="photos/05-white-fleece-on-person.webp" srcset="photos/05-white-fleece-on-person-240.webp 240w, photos/05-white-fleece-on-person-480.webp 480w, photos/05-white-fleece-on-person.webp 960w" sizes="(max-width:680px) 100vw, 50vw" alt="">
+      </picture>
+      <img src="photos/02-hoodie-on-person.webp" srcset="photos/02-hoodie-on-person-240.webp 240w, photos/02-hoodie-on-person-480.webp 480w, photos/02-hoodie-on-person.webp 853w" sizes="(max-width:680px) 100vw, 50vw" alt="" fetchpriority="high">
     </div>
     <div class="cover-type absolute"><h1>Верхний слой</h1><a class="under" href="catalog.html?edit=layers#catalog">Смотреть подборку</a></div>
   </section>
@@ -47,9 +50,9 @@
     <p class="catalog-more"><a class="under" href="catalog.html">Перейти в каталог</a></p>
   </section>
   <nav id="category-tiles" aria-label="Подборки каталога">
-    <a class="category-tile " href="catalog.html?edit=new#catalog"><img src="photos/05-white-fleece-on-person.webp" loading="lazy" alt=""><span>Новые поступления</span></a>
+    <a class="category-tile " href="catalog.html?edit=new#catalog"><img src="photos/05-white-fleece-on-person.webp" srcset="photos/05-white-fleece-on-person-240.webp 240w, photos/05-white-fleece-on-person-480.webp 480w, photos/05-white-fleece-on-person.webp 960w" sizes="auto, (max-width:680px) 100vw, 33vw" loading="lazy" alt=""><span>Новые поступления</span></a>
     <a class="category-tile denim-tile" href="catalog.html?kind=Брюки+и+джинсы#catalog"><img src="photos/03-navy-fleece-collage.webp" loading="lazy" alt=""><span>Брюки и джинсы</span></a>
-    <a class="category-tile " href="catalog.html?kind=Флис#catalog"><img src="photos/06-taupe-fleece-hanger.webp" loading="lazy" alt=""><span>Флис</span></a>
+    <a class="category-tile " href="catalog.html?kind=Флис#catalog"><img src="photos/06-taupe-fleece-hanger.webp" srcset="photos/06-taupe-fleece-hanger-240.webp 240w, photos/06-taupe-fleece-hanger-480.webp 480w, photos/06-taupe-fleece-hanger.webp 960w" sizes="auto, (max-width:680px) 100vw, 33vw" loading="lazy" alt=""><span>Флис</span></a>
   </nav>
   <section class="fashion-chapter capsule" id="collection" aria-label="Коллекция флиса">
     <figure>
@@ -80,7 +83,7 @@
       <h2 id="letters-title">Письма о находках</h2>
       <form id="letters-form" aria-label="Подписка на рассылку">
         <label class="sr-label" for="letters-email">Электронная почта</label>
-        <div class="letters-line"><input id="letters-email" type="email" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
+        <div class="letters-line"><input id="letters-email" type="email" maxlength="160" required autocomplete="email" placeholder="Ваша электронная почта" aria-describedby="letters-info"><button type="submit" disabled aria-label="Подписаться на рассылку">Подписаться</button></div>
         <small id="letters-info">Демоверсия. Адрес и отметки не сохраняются.</small><p id="letters-result" role="status"></p>
       </form>
     </section>

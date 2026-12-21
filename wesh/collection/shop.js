@@ -16,27 +16,85 @@ const products = [
   {id:'taupe', condition:'Отличное', kind:'Флис', name:'Флис с капюшоном', brand:'The North Face', group:'Женщинам', color:'Тауп', hex:'#938171', price:3600, sizes:['S'], front:photo('06-taupe-fleece-hanger.webp'), back:{...photo('06-taupe-fleece-hanger.webp'),crop:[307,290,410],width:960,height:1280}}
 ];
 // Keep sold items reachable by URL or from favorites, outside live listings.
-const archive = [{...products.find(p=>p.id==='fleece'), id:'fleece-archive', original:'fleece', sizes:['L'], sold:true}];
+const archive = [{id:'fleece-archive', original:'fleece', name:'Флис на молнии', brand:'The North Face',
+  kind:'Флис', group:'Мужчинам', condition:'Отличное', color:'Индиго', hex:'#282a3a', price:3900,
+  front:photo('04-navy-fleece-hanger.webp'), back:sheet(10,115,510), sizes:['L'], sold:true}];
 const groups = ['Все','Женщинам','Мужчинам','Детям'];
-// The burger uses the same links. Don't send customers to an empty department.
-if (products.some(p => p.group === 'Детям')) {
+// Index the current assortment separately from items still reachable by a saved link.
+const itemIndex = new Map([...archive,...products].map(p => [p.id,p]));
+const find = id => itemIndex.get(id);
+function stock(p,size) {
+  if (!p || p.sold || !p.sizes.includes(size) || p.unavailable?.includes(size)) return 0;
+  const count = p.stock?.[size] ?? 1;
+  return Number.isInteger(count) && count>0 ? count : 0;
+}
+const available = p => p?.sizes.some(size=>stock(p,size)>0);
+const inStock = products.filter(available);
+const byId = ids => ids.map(find).filter(available);
+const catalogOrder = [...new Set([...byId(['taupe','hoodie','white','fleece','denim','beanie','sneakers','trench']), ...inStock])];
+if (inStock.some(p => p.group === 'Детям')) {
   const kids = document.createElement('a');
   kids.dataset.group = kids.textContent = 'Детям';
   kids.href = 'catalog.html?group=Детям#catalog';
   document.querySelector('.mast nav [data-group="Мужчинам"]')?.after(kids);
 }
 const get = id => document.getElementById(id);
-const find = id => products.find(p => p.id === id) || archive.find(p => p.id === id);
-const stock = (p,size) => !p || p.sold || !p.sizes.includes(size) ? 0 : (p.stock?.[size] ?? 1);
+
+function validEmail(input) {
+  const value=input.value.trim();
+  return value.length<=160 && input.validity.valid && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value);
+}
 const escaped = s => String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + '\u00a0₽';
 const drawer = get('drawer');
 const searchPanel = get('search-panel');
 const body = get('panel-body');
 let sizeFilter = '';
+// A tab-local copy survives navigation when persistent storage is denied or full.
+const storeKey = key => 'vesh.collection.' + key;
+const tabKey = key => 'vesh.collection.tab.' + key;
 function read(key) {
-  try { const value = JSON.parse(localStorage.getItem('vesh.collection.' + key)); return Array.isArray(value) ? value : []; }
-  catch { return []; }
+  let raw;
+  try { raw=sessionStorage.getItem(tabKey(key)); } catch {}
+  try {
+    const value=JSON.parse(raw ?? localStorage.getItem(storeKey(key)));
+    return Array.isArray(value) ? value : [];
+  } catch { return []; }
+}
+function write(key,value) {
+  const json=JSON.stringify(value);
+  try {
+    if (value.length) localStorage.setItem(storeKey(key),json);
+    else localStorage.removeItem(storeKey(key));
+  } catch {
+    sessionStorage.setItem(tabKey(key),json);
+    return;
+  }
+  try { sessionStorage.removeItem(tabKey(key)); } catch {}
+}
+function persistShop() {
+  try {
+    if (sampleCart) {
+      history.replaceState({...history.state,cartSample:{rows:cart,code:cartPromo}},'');
+    } else {
+      write('cart',cart);
+      write('promo',cartPromo ? [cartPromo] : []);
+    }
+    write('saved',[...saved]);
+    return true;
+  } catch {
+    cart=loadCart();
+    cartPromo=loadPromo();
+    saved=loadSaved();
+    const message='Браузер не может сохранить изменения. Разрешите хранение данных сайта или освободите место и повторите попытку.';
+    if (drawer) panel('Не удалось сохранить','<p role="alert">'+message+'</p>','storage');
+    else {
+      const status=get('basket-status');
+      status.classList.remove('sr-label');
+      status.textContent=message;
+    }
+    return false;
+  }
 }
 // Preview links only carry demo item choices, never contact or delivery details.
 const sampleParams=new URLSearchParams(location.search);
@@ -65,7 +123,7 @@ function loadCart() {
   // Retain sold items for review and removal. One line per item and label size.
   const unique=[];
   for (const row of rows) {
-    if (!row || !find(row.id) || typeof row.size!=='string' ||
+    if (!row || typeof row.id!=='string' || !row.id.trim() || typeof row.size!=='string' || !row.size.trim() ||
         !Number.isInteger(row.qty) || row.qty<1 || row.qty>99) continue;
     const existing=unique.find(r=>r.id===row.id && r.size===row.size);
     if (existing) existing.qty=Math.min(99,existing.qty+row.qty);
@@ -83,7 +141,12 @@ let saved=loadSaved();
 function cartTotals() {
   let regular=0, subtotal=0, count=0, blocked=false;
   const rows=cart.map(({id,size,qty})=>{
-    const p=find(id), limit=stock(p,size);
+    const p=find(id);
+    if (!p) {
+      blocked=true;
+      return {p:null,size,qty,limit:0,amount:0};
+    }
+    const limit=stock(p,size);
     const units=Math.min(qty,limit);
     const amount=p.price*units;
     count+=units;
@@ -96,7 +159,8 @@ function cartTotals() {
   return {rows,regular,markdown:regular-subtotal,discount,count,total:subtotal-discount,blocked};
 }
 function cartProblem({p,qty,limit}) {
-  if (p.sold) return 'Вещь продана.';
+  if (!p) return 'Этой вещи больше нет в каталоге.';
+  if (!available(p)) return 'Вещь продана.';
   if (!limit) return 'Этого размера уже нет.';
   if (qty>limit) return 'В наличии '+limit+' шт. Уменьшите количество.';
   return '';
@@ -111,6 +175,7 @@ function syncBookmarks() {
 }
 function sync(persist=true) {
   if (!cart.length) cartPromo='';
+  const ok = !persist || persistShop();
   document.querySelectorAll('[data-count]').forEach(el => {
     el.textContent = el.dataset.count === 'cart' ? cart.reduce((n,row) => n + row.qty,0) : saved.size;
   });
@@ -121,34 +186,90 @@ function sync(persist=true) {
     badge.hidden = badge.textContent === '0';
     badge.parentElement.setAttribute('aria-label', 'Корзина, количество: ' + badge.textContent);
   }
-  if (!persist) return;
-  try {
-    if (sampleCart) {
-      history.replaceState({...history.state,cartSample:{rows:cart,code:cartPromo}},'');
-    } else {
-      localStorage.setItem('vesh.collection.cart',JSON.stringify(cart));
-      if (cartPromo) localStorage.setItem('vesh.collection.promo',JSON.stringify([cartPromo]));
-      else localStorage.removeItem('vesh.collection.promo');
-    }
-    localStorage.setItem('vesh.collection.saved', JSON.stringify([...saved]));
-  } catch { /* The demo still works in memory when storage is unavailable. */ }
+  return ok;
 }
-function media(view, extra = '', eager = false) {
+const responsivePhotos=new Set([
+  '01-hoodie-hanger','02-hoodie-on-person','03-navy-fleece-collage',
+  '04-navy-fleece-hanger','05-white-fleece-on-person','06-taupe-fleece-hanger'
+]);
+function photoSources(view,slot) {
+  if (!slot || !view.src.startsWith(photoDir)) return '';
+  const file=view.src.slice(photoDir.length,-5);
+  if (!responsivePhotos.has(file)) return '';
+  const width=/^0[23]-/.test(file)?853:960;
+  const base=photoDir+file;
+  return `srcset="${base}-240.webp 240w, ${base}-480.webp 480w, ${base}.webp ${width}w" sizes="${slot}"`;
+}
+function media(view, extra = '', eager = false, slot='auto, (max-width:680px) 48vw, 25vw') {
   if (!view) return extra ? '' : '<span class="media product-placeholder">Фото готовится</span>';
   let style = '';
   if (view.crop) {
     const [x,y,w] = view.crop, h = w * 4/3;
     style = 'width:' + (100*view.width/w) + '%;height:' + (100*view.height/h) + '%;left:' + (-100*x/w) + '%;top:' + (-100*y/h) + '%';
   }
-  return `<span class="media ${extra}"><img class="${view.crop ? '' : 'full'}" src="${view.src}" alt="" loading="${eager ? 'eager' : 'lazy'}" style="${style}"></span>`;
+  // The browser can use the actual rendered width for lazy, cropped images.
+  const sources=photoSources(view,slot);
+  const markup=`<span class="media ${extra}"><img class="${view.crop ? '' : 'full'}" ${sources} src="${escaped(view.src)}" alt="" loading="${eager ? 'eager' : 'lazy'}" style="${style}"></span>`;
+  return extra==='alternate' ? '<template class="second-shot">'+markup+'</template>' : markup;
 }
+function revealAlternate(frame) {
+  const template=frame.querySelector('.second-shot');
+  if (template) template.replaceWith(template.content);
+}
+document.addEventListener('pointerover',event=>{
+  const frame=event.target.closest('.frame');
+  if (frame && event.pointerType!=='touch' && matchMedia('(hover:hover)').matches) revealAlternate(frame);
+});
+function failedImage(img) {
+  if (!(img instanceof HTMLImageElement)) return;
+  const box=img.parentElement;
+  const editorial=img.closest('.cover-pair,.category-tile,.look-window,.shop-story-cover,.shop-story-pair,.contacts-cover');
+  if (editorial) {
+    const replacement=document.createElement('div');
+    replacement.className='photo-missing';
+    if (img.alt) replacement.textContent='Фото готовится';
+    (img.closest('picture') || img).replaceWith(replacement);
+    return;
+  }
+  if (!box?.classList.contains('media') || box.closest('#product-gallery,#view-image')) return;
+  if (box.classList.contains('alternate')) {
+    box.remove();
+    return;
+  }
+  revealAlternate(box.parentElement);
+  const alternate=box.parentElement.querySelector('.media.alternate');
+  if (alternate) {
+    box.remove();
+    alternate.classList.remove('alternate');
+    alternate.querySelector('img').loading='eager';
+    return;
+  }
+  box.classList.add('product-placeholder');
+  box.textContent='Фото готовится';
+  const link=box.closest('a.pic');
+  if (link) link.setAttribute('aria-label',link.getAttribute('aria-label')+'. Фото готовится');
+}
+document.addEventListener('error',event=>failedImage(event.target),true);
+document.querySelectorAll('main img').forEach(img=>{
+  if (img.complete && !img.naturalWidth) failedImage(img);
+});
 function sizeButtons(p) {
-  return p.sizes.map(s => `<button data-add="${p.id}" data-size="${s}" ${s===sizeFilter?'class="matched-size"':''} aria-label="Добавить: ${p.name}, размер ${s}${s===sizeFilter?', выбран в фильтрах':''}">${s}</button>`).join('');
+  return p.sizes.filter(s => stock(p,s)).map(s => `<button data-add="${escaped(p.id)}" data-size="${escaped(s)}" ${s===sizeFilter?'class="matched-size"':''} aria-label="Добавить: ${escaped(p.name)}, размер ${escaped(s)}${s===sizeFilter?', выбран в фильтрах':''}">${escaped(s)}</button>`).join('');
 }
 function itemLink(p, size = sizeFilter) {
   const params = new URLSearchParams({id:p.id});
-  if (size && p.sizes.includes(size)) params.set('size',size);
-  return `href="product.html?${escaped(params)}" data-detail="${p.id}"`;
+  if (stock(p,size)) params.set('size',size);
+  return `href="product.html?${escaped(params)}" data-detail="${escaped(p.id)}"`;
+}
+function measureGuide(p) {
+  const guides={denim:'jeans',taupe:'raglan',beanie:'hat',sneakers:'shoes'};
+  return guides[p.original || p.id] || 'tops';
+}
+function guideURL(p,size,quick=false) {
+  const params=new URLSearchParams({id:p.id});
+  if (size && (stock(p,size) || !quick)) params.set('size',size);
+  if (quick) params.set('from','quick');
+  return 'sizes.html?'+params+'#'+measureGuide(p);
 }
 if (get('guide-return')) {
   const search = new URLSearchParams(location.search);
@@ -156,10 +277,20 @@ if (get('guide-return')) {
   if (p) {
     const back = get('guide-return');
     const params = new URLSearchParams({id:p.id});
-    if (p.sizes.includes(search.get('size'))) params.set('size',search.get('size'));
+    if (stock(p,search.get('size'))) params.set('size',search.get('size'));
     back.href='product.html?'+params;
     back.querySelector('span').textContent='К товару';
-    if (document.referrer && new URL(document.referrer).pathname===new URL(back.href).pathname) {
+    const ref=document.referrer && new URL(document.referrer);
+    const local=ref && ref.origin===location.origin;
+    if (search.get('from')==='quick') {
+      const catalog=new URL('catalog.html',location.href);
+      if (params.has('size')) catalog.searchParams.set('size',params.get('size'));
+      const home=new URL('index.html',location.href);
+      const fromShop=local && [catalog.pathname,home.pathname,new URL('./',home).pathname,new URL('product.html',home).pathname].includes(ref.pathname);
+      back.href=fromShop?ref.href:catalog.href;
+      back.querySelector('span').textContent=fromShop && ref.pathname!==catalog.pathname?'Назад':'К каталогу';
+    }
+    if (local && ref.pathname===new URL(back.href).pathname) {
       back.onclick=e=>{
         if (history.length>1 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); history.back(); }
       };
@@ -167,7 +298,7 @@ if (get('guide-return')) {
   }
 }
 function bookmark(p) {
-  return `<button type="button" class="bookmark" data-bookmark="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="В избранное: ${escaped(p.name)}">
+  return `<button type="button" class="bookmark" data-bookmark="${escaped(p.id)}" aria-pressed="${saved.has(p.id)}" aria-label="В избранное: ${escaped(p.name)}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7 3.6 12.2C-1.8 6.4 6.2-1.2 12 5.9c5.8-7.1 13.8.5 8.4 6.3Z"/></svg>
   </button>`;
 }
@@ -187,25 +318,47 @@ function resultCard(p) {
   </article>`;
 }
 function productFrame(p) {
-  return `<div class="frame"><a class="pic" ${itemLink(p)} aria-label="Рассмотреть: ${p.name}${p.front ? '' : '. Фото готовится'}">${media(p.front)}${media(p.back,'alternate')}</a><button class="quick-plus" data-quick="${p.id}" aria-label="${p.sizes.length === 1 ? 'Добавить в корзину' : 'Выбрать размер'}: ${p.name}">+</button></div>`;
+  return `<div class="frame"><a class="pic" ${itemLink(p)} aria-label="Рассмотреть: ${escaped(p.name)}${p.front ? '' : '. Фото готовится'}">${media(p.front || p.back)}${p.front?media(p.back,'alternate'):''}</a><button class="quick-plus" data-quick="${escaped(p.id)}" aria-label="${p.sizes.length === 1 ? 'Добавить в корзину' : 'Выбрать размер'}: ${escaped(p.name)}">+</button></div>`;
 }
 function card(p) {
   return `<article class="card">${productFrame(p)}
-    <a class="card-name text-link" ${itemLink(p)} title="${p.name}">${p.name}</a>
-    <span class="price">${money(p.price)}</span><span class="swatch" style="background:${p.hex}" title="${p.color}" aria-label="Цвет: ${p.color}" role="img"></span></article>`;
+    <a class="card-name text-link" ${itemLink(p)} title="${escaped(p.name)}">${escaped(p.name)}</a>
+    <span class="price">${money(p.price)}</span><span class="swatch" style="background:${escaped(p.hex)}" title="${escaped(p.color)}" aria-label="Цвет: ${escaped(p.color)}" role="img"></span></article>`;
+}
+const searchTerms = {
+  адидас:'adidas', норт:'north', фейс:'face', фэйс:'face',
+  флиска:'флис', флиски:'флис', флисовая:'флис', флисовый:'флис', толстовка:'худи',
+  джинс:'джинсы', джинсовые:'джинсы', кроссы:'кроссовки',
+  замшевая:'замшев', замшевые:'замшев', замша:'замшев',
+  мужские:'мужчинам', мужская:'мужчинам', мужской:'мужчинам', мужское:'мужчинам',
+  женские:'женщинам', женская:'женщинам', женский:'женщинам', женское:'женщинам',
+  детские:'детям', детская:'детям', детский:'детям', детское:'детям'
+};
+const normalizeText = s => s.toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const searchSizes = new Map(products.flatMap(p=>p.sizes.map(s=>[normalizeText(s),s])));
+searchSizes.set('м','M');
+function querySize(term) {
+  return normalizeText(term).split(' ').map(w=>searchSizes.get(w)).find(Boolean) || '';
 }
 function matchesQuery(product, term) {
-  const normalize = s => s.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
-  const text = normalize([product.name, product.brand, product.color, product.kind].join(' '));
-  return normalize(term).split(/\s+/).every(word => text.includes(word));
+  if (!term) return true;
+  const words=normalizeText(term).split(' ');
+  const text=normalizeText([product.name,product.brand,product.color,product.kind,product.group].join(' '));
+  return words.every(word=>{
+    if (searchSizes.has(word)) return stock(product,searchSizes.get(word))>0;
+    if (word==='размер' && words.some(w=>searchSizes.has(w))) return true;
+    return !!word && text.includes(Object.hasOwn(searchTerms,word)?searchTerms[word]:word);
+  });
 }
 function showSuggestions() {
   const term = get('header-search').elements.q.value.trim();
-  const items = term ? products.filter(p => matchesQuery(p, term)) : ['fleece','white','hoodie','taupe'].map(find);
+  const items = term ? inStock.filter(p => matchesQuery(p, term))
+    : [...new Set([...byId(['fleece','white','hoodie','taupe']), ...catalogOrder.slice(0,4)])];
+  get('suggest-label').hidden = !inStock.length;
   get('suggest-label').textContent = term ? 'По вашему запросу' : 'Из подборки';
   get('suggest-items').innerHTML = items.slice(0,4).map(p =>
-    `<a class="suggestion" ${itemLink(p,'')}>${thumbnail(p)}<span>${p.name}<small>${p.brand || p.color}</small></span><span class="price">${money(p.price)}</span></a>`
-  ).join('') || '<p>Ничего не найдено. Попробуйте другой бренд или цвет.</p>';
+    `<a class="suggestion" ${itemLink(p,querySize(term))}>${thumbnail(p)}<span>${escaped(p.name)}<small>${escaped(p.brand || p.color)}</small></span><span class="price">${money(p.price)}</span></a>`
+  ).join('') || (inStock.length ? '<p>Ничего не найдено. Попробуйте другой бренд или цвет.</p>' : '<p>Сейчас в каталоге нет вещей.</p>');
   get('search-status').textContent = term ? 'Найдено: ' + items.length : '';
 }
 if (searchPanel) {
@@ -225,9 +378,7 @@ const edits = {
   fleece: {title:'Флис', ids:['fleece','taupe','white']},
   north: {title:'Флис The North Face', ids:['taupe','white','fleece']}
 };
-const byId = ids => ids.map(find);
-const catalogOrder = byId(['taupe','hoodie','white','fleece','denim','beanie','sneakers','trench']);
-catalogOrder.push(...products.filter(p => !catalogOrder.includes(p)));
+
 function panel(title, html, type = 'standard') {
   drawer.dataset.type = type;
   if (searchPanel?.matches(':popover-open')) searchPanel.hidePopover();
@@ -240,18 +391,18 @@ function panel(title, html, type = 'standard') {
 }
 function productInfo(p) {
   return `<div class="product-info"><div>
-    <p>${p.brand || p.group}</p>
-    <span class="muted">${p.color}</span><span aria-hidden="true" class="swatch" style="background:${p.hex}"></span>
+    <p>${escaped(p.brand || p.group)}</p>
+    <span class="muted">${escaped(p.color)}</span><span aria-hidden="true" class="swatch" style="background:${escaped(p.hex)}"></span>
   </div><span class="price">${money(p.price)}</span></div>`;
 }
 function quickView(p) {
   panel(p.name, `<div class="quick-summary">${thumbnail(p)}<div>${productInfo(p)}
     <a class="under" ${itemLink(p)}>Подробнее о вещи</a></div></div>
-    <div class="line"><span>Размер</span><a href="sizes.html" class="under muted">Как сверить замеры</a></div>
+    <div class="line"><span>Размер</span><a data-guide="${escaped(p.id)}" href="${escaped(guideURL(p,sizeFilter,true))}" class="under muted">Как сверить замеры</a></div>
     <div class="sizes">${sizeButtons(p)}</div>
     <p class="muted">Выберите размер, чтобы добавить вещь в корзину.</p>`, 'quick');
 }
-function thumbnail(p) { return '<span class="thumb">' + media(p.front) + '</span>'; }
+function thumbnail(p) { return '<span class="thumb">' + media(p.front || p.back,'',false,'auto, 96px') + '</span>'; }
 function showCart() {
   if (!cart.length) {
     panel('Корзина','<p>В корзине пока пусто.</p><a class="under" data-jump href="catalog.html">Перейти в каталог</a>');
@@ -261,14 +412,17 @@ function showCart() {
   const rows=bill.rows.map((row,i)=>{
     const {p,size,qty,limit,amount}=row;
     const issue=cartProblem(row);
+    if (!p) return `<div class="row"><span class="thumb"></span><div>
+      <p>${issue}</p><p class="muted">Стоимость не включена в итог.</p>
+      <button data-remove="${i}" class="under">Убрать</button></div></div>`;
     const qtyControl=limit>1 || (limit && qty>1) ? `<div class="quant">
       <button data-change="-1" data-row="${i}" aria-label="Уменьшить количество" ${qty<=1?'disabled':''}>−</button>
       <span>${qty}</span><button data-change="1" data-row="${i}" aria-label="Увеличить количество" ${qty>=limit?'disabled':''}>+</button>
     </div>` : `<span class="muted">${limit?'1 шт.':''}</span>`;
     return `<div class="row">${thumbnail(p)}<div>
-      <div class="line"><a class="text-link" ${itemLink(p,size)}>${p.name}</a>
+      <div class="line"><a class="text-link" ${itemLink(p,size)}>${escaped(p.name)}</a>
       ${limit?'<span class="price">'+money(amount)+'</span>':''}</div>
-      <p class="muted">${p.color} · ${size==='Единый'?'Единый размер':'Размер '+escaped(size)}</p>
+      <p class="muted">${escaped(p.color)} · ${size==='Единый'?'Единый размер':'Размер '+escaped(size)}</p>
       ${issue?'<p>'+issue+'</p>':''}
       <div class="line">${qtyControl}<button data-remove="${i}" class="under">Убрать</button></div>
     </div></div>`;
@@ -282,38 +436,79 @@ function showCart() {
 }
 function add(id,size) {
   const p = find(id);
-  if (!stock(p,size)) return;
+  if (!stock(p,size)) {
+    if (available(p)) quickView(p);
+    else panel('Вещь продана','<a class="under" href="catalog.html">Перейти в каталог</a>');
+    return;
+  }
   const row = cart.find(r => r.id === id && r.size === size);
   if (!row) cart.push({id,size,qty:1});
   else if (row.qty<stock(p,size)) row.qty++;
-  sync(); showCart();
+  if (sync()) showCart();
 }
 function openPanel(type) {
   if (type === 'cart') return showCart();
   if (type === 'saved') return panel('Избранное', saved.size ? [...saved].map(id => {
-    const p = find(id); return `<div class="row">${thumbnail(p)}<div><a class="under" ${itemLink(p,'')}>${p.name}</a><p>${p.sold ? 'Продано' : money(p.price)}</p><button data-unsave="${id}">Убрать</button></div></div>`;
-  }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p>');
+    const p = find(id); return `<div class="row">${thumbnail(p)}<div><a class="under" ${itemLink(p,'')}>${escaped(p.name)}</a><p>${available(p) ? money(p.price) : 'Продано'}</p><button data-unsave="${escaped(id)}">Убрать</button></div></div>`;
+  }).join('') : '<p>Здесь появятся вещи, которые вы сохраните из карточки.</p><a class="under" href="catalog.html">Перейти в каталог</a>', 'saved');
   if (type === 'menu') {
     const links = document.querySelector('.mast nav').innerHTML;
     panel('Меню', `<nav class="menu-list">${links}</nav>
       <nav class="menu-list secondary" aria-label="Подборки">
-        <a href="catalog.html?edit=new#catalog">Новые поступления</a>
-        <a href="catalog.html?edit=layers#catalog">Верхний слой</a>
-        <button data-panel="saved">Избранное (${saved.size})</button>
+        ${byId(edits.new.ids).length ? '<a href="catalog.html?edit=new#catalog">Новые поступления</a>' : ''}
+        ${byId(edits.layers.ids).length ? '<a href="catalog.html?edit=layers#catalog">Верхний слой</a>' : ''}
+        <button data-panel="saved">Избранное (<span data-count="saved">${saved.size}</span>)</button>
       </nav>`);
     return;
   }
 }
-// When a page is restored from the browser's back-forward cache its JS
-// state predates the most recent favorite or basket change.
+// Preserve the current keyboard action when a saved row disappears.
+function refreshSaved() {
+  if (!drawer?.open || drawer.dataset.type!=='saved') return;
+  const focused=document.activeElement;
+  const action=focused.matches('[data-unsave]')?'unsave':'detail';
+  const controls=()=>[...body.querySelectorAll('[data-'+action+']')];
+  const index=controls().indexOf(focused);
+  const top=drawer.scrollTop;
+  openPanel('saved');
+  drawer.scrollTop=top;
+  if (index<0) {
+    if (focused.closest?.('a') && focused!==document.activeElement) body.querySelector('a')?.focus();
+    return;
+  }
+  const items=controls();
+  const next=items.find(el=>el.dataset[action]===focused.dataset[action]) || items[Math.min(index,items.length-1)] || body.querySelector('a');
+  next?.focus({preventScroll:true});
+  next?.scrollIntoView({block:'nearest'});
+}
+// Refresh a restored tab without writing its old state over the active tab.
 function restoreShop() {
   cart=loadCart();
   cartPromo=loadPromo();
+  const previous=saved;
   saved=loadSaved();
   sync(false);
+  if (previous.size!==saved.size || [...saved].some(id=>!previous.has(id))) refreshSaved();
   if (drawer?.open && drawer.dataset.type==='cart') showCart();
 }
 window.addEventListener('pageshow',event=>{ if (event.persisted) restoreShop(); });
+window.addEventListener('pageshow',()=>{
+  if (!history.state?.quickReturn) return;
+  const {quickReturn:context,...state}=history.state;
+  history.replaceState(state,'');
+  const product=find(context.id);
+  if (!available(product)) return;
+  if (context.group) {
+    const filters=get('preview-categories');
+    filters?.querySelector('[data-preview-group="'+CSS.escape(context.group)+'"]')?.click();
+    get('catalog-preview').scrollLeft=context.rail;
+  }
+  requestAnimationFrame(()=>{
+    window.scrollTo({top:context.y,behavior:'instant'});
+    document.querySelector('[data-quick="'+CSS.escape(product.id)+'"]')?.focus({preventScroll:true});
+    quickView(product);
+  });
+});
 window.addEventListener('storage',event=>{
   if (!event.key || ['vesh.collection.cart','vesh.collection.saved','vesh.collection.promo'].includes(event.key)) restoreShop();
 });
@@ -334,6 +529,13 @@ document.addEventListener('click', event => {
       try { sessionStorage.setItem('vesh.catalog.origin',JSON.stringify({url:location.href,id:d.detail})); } catch {}
     }
   }
+  else if (d.guide && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    const rail=get('catalog-preview');
+    const quickReturn={id:d.guide,y:scrollY,rail:rail?.scrollLeft,
+      group:get('preview-categories')?.querySelector('[aria-pressed=true]')?.dataset.previewGroup};
+    history.replaceState({...history.state,quickReturn},'');
+    drawer.close();
+  }
   else if (d.quick) {
     const product = find(d.quick);
     if (product.sizes.length === 1) add(product.id, product.sizes[0]);
@@ -345,7 +547,7 @@ document.addEventListener('click', event => {
     if (saved.has(id)) saved.delete(id); else saved.add(id);
     sync();
   }
-  else if (d.unsave) { saved.delete(d.unsave); sync(); openPanel('saved'); }
+  else if (d.unsave) { saved.delete(d.unsave); if (sync()) refreshSaved(); }
   else if ('change' in d || 'remove' in d) {
     const i = Number(d.row ?? d.remove);
     if (!cart[i]) return;
@@ -354,7 +556,8 @@ document.addEventListener('click', event => {
     else if (d.change==='-1' && row.qty>1) row.qty--;
     else if (d.change==='1' && row.qty<stock(find(row.id),row.size)) row.qty++;
     else return;
-    sync(); showCart();
+    if (!sync()) return;
+    showCart();
     (body.querySelector(`[data-row="${i}"][data-change="${d.change}"]:enabled`) || drawer.querySelector('form button')).focus();
   }
 
@@ -364,19 +567,21 @@ if (get('catalog-preview')) {
   const params = new URLSearchParams(location.search);
   if (params.has('q') || params.has('group')) location.replace('catalog.html' + location.search + '#catalog');
   const previewFilters = get('preview-categories');
-  const previewGroups = groups.filter(group => group === 'Все' || products.some(p => p.group === group));
+  const previewGroups = groups.filter(group => group === 'Все' || inStock.some(p => p.group === group));
   previewFilters.innerHTML = previewGroups.map(group =>
     `<button type="button" data-preview-group="${group}" aria-controls="catalog-preview">${group}</button>`
   ).join('');
   const rail = get('catalog-preview');
   const catalogLink = document.querySelector('.catalog-more a');
   function updateArrows() {
+    if (!rail.isConnected) return;
     const offset = Math.abs(rail.scrollLeft);
     get('rail-prev').disabled = offset < 2;
     get('rail-next').disabled = offset + rail.clientWidth >= rail.scrollWidth - 2;
     document.querySelector('.rail-controls').hidden = rail.scrollWidth <= rail.clientWidth + 2;
   }
   function moveByCard(direction) {
+    if (!rail.firstElementChild) return;
     const step = rail.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
     const index = Math.round(Math.abs(rail.scrollLeft) / step);
     const next = rail.children[index + direction];
@@ -388,7 +593,7 @@ if (get('catalog-preview')) {
   new ResizeObserver(updateArrows).observe(rail);
   function renderPreview(group) {
     const selected = catalogOrder.filter(p => group === 'Все' || p.group === group);
-    get('catalog-preview').innerHTML = selected.map(card).join('');
+    rail.innerHTML = selected.slice(0,8).map(card).join('');
     rail.scrollLeft = 0;
     updateArrows();
     previewFilters.querySelectorAll('button').forEach(button =>
@@ -401,7 +606,25 @@ if (get('catalog-preview')) {
     if (button) renderPreview(button.dataset.previewGroup);
   });
   renderPreview('Все');
-  get('capsule-items').innerHTML = byId(edits.north.ids).map(card).join('');
-  get('edit-items').innerHTML = products.slice(0,4).map(card).join('');
+  // A pinned selection can disappear between two stock imports.
+  const capsule=byId(edits.north.ids).filter(p=>p.brand==='The North Face' && p.kind==='Флис');
+  get('collection').hidden=!capsule.length;
+  get('capsule-items').innerHTML = capsule.map(card).join('');
+  const look=byId(['fleece','denim','beanie','sneakers']);
+  get('editorial').hidden=look.length!==4;
+  if (look.length===4) get('edit-items').innerHTML = look.map(card).join('');
+  const tiles=get('category-tiles');
+  for (const link of tiles.querySelectorAll('a')) {
+    const filter=new URL(link.href).searchParams;
+    if (filter.has('kind') ? !inStock.some(p=>p.kind===filter.get('kind')) : !byId(edits.new.ids).length) link.remove();
+  }
+  tiles.hidden=!tiles.childElementCount;
+  if (!byId(edits.layers.ids).length) document.querySelector('#cover a').hidden=true;
+  if (!inStock.length) {
+    const empty=document.createElement('p');
+    empty.textContent='Сейчас в каталоге нет вещей.';
+    empty.className='catalog-more';
+    get('catalog').replaceChildren(empty);
+  }
 }
 sync(false);

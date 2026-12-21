@@ -1,5 +1,6 @@
 // Preview checkout. Nothing in the form is posted, logged or written to storage.
 (() => {
+  if (typeof get!=='function' || typeof customerDemo==='undefined' || typeof paymentPreview!=='function') return;
   const {points,restore,sampleEmail}=customerDemo;
   const content=get('checkout-content'), stop=get('order-stop'), form=get('order-form');
   const receipt=content.querySelector('.receipt'), compact=matchMedia('(max-width:940px)');
@@ -24,16 +25,23 @@
   new ResizeObserver(fitReceipt).observe(receipt);
   window.addEventListener('resize',fitReceipt);
 
-  function item({p,size,qty,amount}) {
-    const state=p.condition==='Новый с биркой'?p.condition:p.condition+' состояние';
-    const label=size==='Единый'?'Единый размер':'Размер '+escaped(size);
+  function item({id,p,size,qty,amount}) {
+    // Older demo receipts may have only an ID and no snapshot.
+    const current=find(id);
+    const snapshot=p || current;
+    const name=escaped(snapshot?.name || 'Вещь из заказа');
+    const tag=current?'a':'span';
+    const link=current?itemLink(current,size):'';
+    const state=snapshot?.condition;
+    const label=size==='Единый'?'Единый размер':'Размер '+size;
+    const details=[snapshot?.color,label,qty+' шт.'].filter(Boolean).join(' · ');
     return `<li class="order-line">
-      <a class="order-photo" ${itemLink(p,size)} aria-label="Открыть товар, ${p.name}">${media(p.front,'',true)}</a>
+      <${tag} class="order-photo" ${link} ${current?'aria-label="Открыть товар, '+name+'"':''}>${media(snapshot?.front,'',true,'92px')}</${tag}>
       <div class="order-info">
-        ${p.brand?`<p class="fine">${p.brand}</p>`:''}
-        <div class="item-heading"><a ${itemLink(p,size)}>${p.name}</a><span class="price">${money(amount)}</span></div>
-        <p class="fine">${p.color} · ${label} · ${qty} шт.</p>
-        <p class="fine">${state}</p>
+        ${snapshot?.brand?`<p class="fine">${escaped(snapshot.brand)}</p>`:''}
+        <div class="item-heading"><${tag} ${link}>${name}</${tag}><span class="price">${money(amount)}</span></div>
+        <p class="fine">${escaped(details)}</p>
+        ${state?`<p class="fine">${escaped(state)}${state==='Новый с биркой'?'':' состояние'}</p>`:''}
       </div>
     </li>`;
   }
@@ -63,18 +71,21 @@
       const title=stop.querySelector('h1'), action=stop.querySelector('.primary');
       title.textContent=bill.blocked?'Проверьте корзину':'Корзина пока пуста';
       const issue=bill.rows.find(row=>cartProblem(row));
-      stop.querySelector('p').textContent=issue ? issue.p.name+'. '+cartProblem(issue) : 'Чтобы перейти к оформлению, добавьте вещь из каталога.';
+      stop.querySelector('p').textContent=issue ? (issue.p?issue.p.name+'. ':'')+cartProblem(issue) : 'Чтобы перейти к оформлению, добавьте вещь из каталога.';
       action.href=issue?back:'catalog.html';
       action.textContent=issue?'Вернуться в корзину':'Перейти в каталог';
       get('demo-cart').hidden=Boolean(issue);
       if (changed) title.focus();
       return;
     }
-    // The frozen receipt contains line choices and totals only, never form values.
-    receiptData=saved?bill:{...bill,rows:bill.rows.map(({p,size,qty,amount})=>({id:p.id,size,qty,amount}))};
+    // Freeze display fields and totals, never the buyer's contact or delivery data.
+    receiptData=saved?bill:{...bill,rows:bill.rows.map(({p,size,qty,amount})=>{
+      const {id,name,brand,color,condition,front,price,oldPrice}=p;
+      return {id,size,qty,amount,p:{name,brand,color,condition,front,price,oldPrice}};
+    })};
     get('demo-link').hidden=!sampleCart;
     get('order-count').textContent='('+bill.count+')';
-    get('order-items').innerHTML=receiptData.rows.map(row=>item({...row,p:find(row.id)})).join('');
+    get('order-items').innerHTML=receiptData.rows.map(item).join('');
     get('order-cost').innerHTML=billLine('Товары ('+bill.count+')',money(bill.regular))+
       (bill.markdown?billLine('Скидка на вещи','−'+money(bill.markdown)):'')+
       (bill.discount?billLine('Промокод '+demoPromo,'−'+money(bill.discount)):'')+
@@ -118,6 +129,7 @@
   city.addEventListener('input',updatePoints);
   city.addEventListener('change',updatePoints);
   form.querySelector('.methods').addEventListener('change',shipping);
+  // The checkbox acknowledges the policy for this order, independently of the email.
   form.addEventListener('input',e=>clearError(e.target));
   const profile=restore();
   if (profile) {
@@ -158,7 +170,7 @@
       add(get('recipient'),'Укажите имя и фамилию получателя.');
     if (!/^\+?[\d\s()\-]+$/.test(tel) || !/^[78]?\d{10}$/.test(tel.replace(/\D/g,'')))
       add(get('phone'),'Проверьте номер. Например, +7 (000) 000-00-00.');
-    if (!get('email').validity.valid || !/@[^@]+\.[^@]+$/.test(value('email')))
+    if (!validEmail(get('email')))
       add(get('email'),'Укажите почту в формате name@example.com.');
     if (!/\p{L}/u.test(city.value)) add(city,'Укажите город или населённый пункт.');
     else if (pickup.checked) {
@@ -181,6 +193,7 @@
     review.hidden=!show;
     next.textContent=show?'Перейти к оплате':'Проверить заказ';
     if (show) {
+      get('cart-changed').textContent='';
       get('review-person').textContent=[value('recipient'),value('phone'),value('email')].join('\n');
       get('review-method').textContent=pickup.checked?'Пункт выдачи':'Доставка курьером';
       get('review-address').textContent=pickup.checked ? points[point.value].join(', ') :
@@ -221,4 +234,5 @@
   });
   render();
   payment.resume();
+  document.querySelector('.load-fallback')?.remove();
 })();

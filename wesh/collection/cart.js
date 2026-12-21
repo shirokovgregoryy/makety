@@ -1,5 +1,6 @@
 // The drawer and full page share the same inventory and totals in shop.js.
 (() => {
+  if (typeof get!=='function') return;
   const mount=get('basket-content');
   const status=get('basket-status');
   const heart='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.7 3.6 12.2C-1.8 6.4 6.2-1.2 12 5.9c5.8-7.1 13.8.5 8.4 6.3Z"/></svg>';
@@ -8,14 +9,14 @@
   let removed=null;
   const words=n=>n%100>=11&&n%100<=14?'вещей':n%10===1?'вещь':n%10>=2&&n%10<=4?'вещи':'вещей';
   function chooseSize({p,size,qty,limit},i) {
-    if (p.sold || (limit && p.sizes.length===1)) return size==='Единый'?'Единый размер':'Размер '+escaped(size);
-    const options=p.sizes.map(s=>{
+    if (!available(p) || (limit && p.sizes.length===1)) return size==='Единый'?'Единый размер':'Размер '+escaped(size);
+    const options=p.sizes.filter(s=>stock(p,s)>0).map(s=>{
       const occupied=cart.some((row,j)=>i!==j && row.id===p.id && row.size===s);
       const reason=occupied?'в корзине':stock(p,s)<qty?'мало в наличии':'';
       return `<option value="${escaped(s)}" ${s===size?'selected':reason?'disabled':''}>${escaped(s)}${s!==size&&reason?' · '+reason:''}</option>`;
     }).join('');
     return `<label class="size-change">Размер <span>
-      <select data-size-at="${i}" aria-label="Размер, ${p.name}">
+      <select data-size-at="${i}" aria-label="Размер, ${escaped(p.name)}">
         ${limit?'':`<option selected disabled>${escaped(size)}</option>`}${options}
       </select>
       <svg aria-hidden="true" viewBox="0 0 14 8"><path d="m1 1 6 6 6-6"/></svg>
@@ -24,7 +25,7 @@
   function quantity({p,qty,limit,size},i) {
     if (!limit) return '';
     if (qty===1 && limit===1) return '<span class="stock-one">В наличии 1 шт.</span>';
-    return `<div class="item-qty" role="group" aria-label="Количество, ${p.name}, размер ${escaped(size)}">
+    return `<div class="item-qty" role="group" aria-label="Количество, ${escaped(p.name)}, размер ${escaped(size)}">
       <button data-less="${i}" aria-label="Уменьшить количество" ${qty<=1?'disabled':''}>−</button>
       <span>${qty}</span>
       <button data-more="${i}" aria-label="Увеличить количество" ${qty>=limit?'disabled':''}>+</button>
@@ -33,29 +34,37 @@
   function productLine(row,i) {
     const {p,size,limit,amount,qty}=row;
     const issue=cartProblem(row);
-    const sold=p.sold;
+    if (!p) return `<li class="bag-line">
+      <span class="bag-photo" aria-hidden="true"></span>
+      <div class="bag-details">
+        <span class="bag-item-name">Вещь недоступна</span>
+        <p class="bag-info">${size==='Единый'?'Единый размер':'Размер '+escaped(size)} · ${qty} шт.</p>
+        <p class="bag-issue">${issue} Стоимость не включена в итог.</p>
+        <div class="bag-actions"><button data-drop="${i}" aria-label="Убрать недоступную вещь">Убрать</button></div>
+      </div></li>`;
+    const sold=!available(p);
     const previous=sale(p)?`<s>${money(p.oldPrice*Math.min(qty,limit))}</s>`:'';
     return `<li class="bag-line">
-      <a class="bag-photo" ${itemLink(p,size)} aria-label="Открыть товар, ${p.name}">${media(p.front,'',i<2)}</a>
+      <a class="bag-photo" ${itemLink(p,size)} aria-label="Открыть товар, ${escaped(p.name)}">${media(p.front,'',i<2,'140px')}</a>
       <div class="bag-details">
         <div class="bag-top">
-          <a class="bag-item-name" ${itemLink(p,size)}>${p.brand?`<span>${p.brand}</span>`:''}${p.name}</a>
+          <a class="bag-item-name" ${itemLink(p,size)}>${p.brand?`<span>${escaped(p.brand)}</span>`:''}${escaped(p.name)}</a>
           <div class="bag-price">${limit?`${previous}<span class="price">${money(amount)}</span>${qty>limit?`<small>за ${limit} шт.</small>`:qty>1?`<small>${money(p.price)} за шт.</small>`:''}`:''}</div>
         </div>
-        <p class="bag-info">${p.color}${p.condition?' · '+p.condition+(p.condition==='Новый с биркой'?'':' состояние'):''}</p>
+        <p class="bag-info">${escaped(p.color)}${p.condition?' · '+escaped(p.condition)+(p.condition==='Новый с биркой'?'':' состояние'):''}</p>
         <div class="bag-choices"><div>${chooseSize(row,i)}</div>${quantity(row,i)}</div>
         ${issue?`<p class="bag-issue">${issue}${!limit?' Стоимость не включена в итог.':''}</p>`:''}
         <div class="bag-actions">
-          ${sold?`<a class="under" href="product.html?id=${p.id}#related">Похожие вещи</a>`:`
-            <button data-keep="${i}" aria-label="Переместить в избранное, ${p.name}">${heart}В избранное</button>`}
-          <button data-drop="${i}" aria-label="Убрать из корзины, ${p.name}">Убрать</button>
+          ${sold?`<a class="under" href="product.html?id=${encodeURIComponent(p.id)}#related">Похожие вещи</a>`:`
+            <button data-keep="${i}" aria-label="Переместить в избранное, ${escaped(p.name)}">${heart}В избранное</button>`}
+          <button data-drop="${i}" aria-label="Убрать из корзины, ${escaped(p.name)}">Убрать</button>
         </div>
       </div>
     </li>`;
   }
   function undoLine(tag="div") {
     if (!removed) return '';
-    const name=find(removed.row.id).name;
+    const name=escaped(find(removed.row.id)?.name || 'Недоступная вещь');
     return `<${tag} class="bag-undo"><span>${name} · ${removed.moved?'В избранном':'Убрано из корзины'}</span>
       <button id="restore-line" class="under">Вернуть</button></${tag}>`;
   }
@@ -124,7 +133,7 @@
     }
   }
   function commit(selector,note='') {
-    sync();
+    if (!sync()) { removed=null; render(); return; }
     const bill=cartTotals();
     const button=mount.querySelector(selector);
     if (button) button.focus({preventScroll:true});
@@ -136,7 +145,7 @@
     if (moved) saved.add(row.id);
     removed={row,index,moved,newFavorite,promo:cartPromo};
     commit('#restore-line',moved?'Вещь перемещена в избранное.':'Вещь убрана.');
-    get('restore-line').scrollIntoView({block:'nearest',behavior:motion()});
+    get('restore-line')?.scrollIntoView({block:'nearest',behavior:motion()});
   }
   function restoreLine() {
     const {index,row,newFavorite,promo}=removed;
@@ -145,7 +154,7 @@
     cartPromo=promo;
     removed=null;
     commit('[data-drop="'+index+'"]','Вещь возвращена.');
-    mount.querySelectorAll('.bag-item-name')[index].scrollIntoView({block:'nearest',behavior:motion()});
+    mount.querySelectorAll('.bag-item-name')[index]?.scrollIntoView({block:'nearest',behavior:motion()});
   }
   mount.addEventListener('click',e=>{
     const button=e.target.closest('button');
@@ -212,4 +221,5 @@
     }
   });
   render();
+  document.querySelector('.load-fallback')?.remove();
 })();

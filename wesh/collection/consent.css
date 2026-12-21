@@ -5,7 +5,7 @@
   gap:10px;
   min-height:34px;
   padding-block:7px;
-  font:400 .75rem/1.55 Inter,Arial,sans-serif;
+  font:400 .75rem/1.55 var(--font-ui);
   letter-spacing:normal;
   text-align:start;
   text-wrap:pretty;
@@ -31,7 +31,7 @@
 }
 .permission a:hover { text-decoration-thickness:2px; }
 .permission :is(a,input):focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
-.permission input[aria-invalid] { outline:1px solid var(--ink); outline-offset:2px; }
+.permission input[aria-invalid=true] { outline:1px solid var(--error); outline-offset:2px; }
 #login .permission { margin-top:14px; }
 #letter .permission { padding-block:2px 8px; min-height:0; }
 #letter .permission + p { color:var(--sub); font-size:var(--caption); }
@@ -45,10 +45,10 @@
 }
 .footer-newsletter .letters-line > input { width:100%; }
 .letters-line > button { grid-column:2; grid-row:1; }
-.letters-options { grid-column:1/-1; margin-top:4px; }
+.letters-options { grid-column:1/-1; margin-top:var(--space-1); }
 .letters-options [role="alert"]:not(:empty) { margin:4px 0 6px; }
 @media (pointer:coarse) {
-  .permission { min-height:44px; padding-block:12px; }
+  .permission { min-height:var(--touch); padding-block:var(--space-3); }
 }
 @container (max-width:285px) {
   .footer-newsletter .letters-line { grid-template-columns:1fr; }

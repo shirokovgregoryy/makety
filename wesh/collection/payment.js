@@ -95,13 +95,29 @@ function paymentPreview({key,verify,collapse,prepareSample,receipt}) {
   });
   function start() {
     if (step) return;
+    get('cart-changed').textContent='';
     example=false;
     shipping=get('review-method').textContent;
     if (!number) number=sampleCart?'1049':String(10000+Math.floor(Math.random()*90000));
     render('payment');
   }
   function confirm() {
-    if (step==='pending') render('success');
+    if (step!=='pending') return;
+    render('success');
+    if (sampleCart) return;
+    // Consume the submitted quantities once, leaving later additions alone.
+    const paid=receipt();
+    const remaining=loadCart().map(row=>{
+      const line=paid.rows.find(item=>item.id===row.id && item.size===row.size);
+      return {...row,qty:row.qty-(line?.qty || 0)};
+    }).filter(row=>row.qty>0);
+    try {
+      write('cart',remaining);
+      if (!remaining.length || paid.discount) write('promo',[]);
+      restoreShop();
+    } catch {
+      get('result-text').textContent+=' Не удалось обновить корзину. Проверьте её перед следующим заказом.';
+    }
   }
   get('pay-now').onclick=()=>{
     if (step!=='payment' || !verify()) return;
@@ -129,9 +145,14 @@ function paymentPreview({key,verify,collapse,prepareSample,receipt}) {
     const saved=history.state?.previewPayment;
     const matching=saved && saved.bag===key() && saved.step===requested && /^\d{4,5}$/.test(saved.number);
     // Only the isolated sample accepts a bare link to a simulated outcome.
-    if (!sampleCart && !matching) { reset(); return; }
+    if (!sampleCart && (!matching || !submitted())) {
+      reset();
+      get('consent').checked=false;
+      get('cart-changed').textContent='Данные заказа не сохранены. Проверьте получателя и доставку и заново подтвердите согласие перед оплатой.';
+      return;
+    }
     example=matching?saved.example:sampleCart;
-    if (example) prepareSample();
+    if (sampleCart) prepareSample();
     shipping=matching?saved.shipping:get('review-method').textContent;
     number=matching?saved.number:'1049';
     if (matching && saved.method==='sbp') sbp.checked=true;

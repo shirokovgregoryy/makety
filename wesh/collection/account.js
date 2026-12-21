@@ -1,12 +1,18 @@
 // Interactive mock only. No credentials or contact details are sent anywhere.
 (() => {
+  if (typeof get!=='function' || typeof customerDemo==='undefined') return;
   const main=get('main'), message=get('account-status');
   const {key,sampleEmail,points,restore}=customerDemo;
   const stages=['Принят','Собран','В пути','В пункте выдачи','Получен'];
-  // An order keeps its own delivery details, independent of later profile edits.
+  // Historical lines capture the item at purchase, including the price paid.
   const orders=[
-    {id:'1048',date:'12 декабря 2026',step:2,point:0,customer:'Анна Смирнова',items:[['white','M'],['hoodie','S']]},
-    {id:'0932',date:'18 ноября 2026',step:4,point:1,customer:'Анна Смирнова',items:[['fleece-archive','L']]}
+    {id:'1048',date:'12 декабря 2026',step:2,point:0,customer:'Анна Смирнова',items:[
+      {id:'white',size:'M',qty:1,price:3400,discount:0,name:'Флис с узором',brand:'The North Face',front:photo('05-white-fleece-on-person.webp')},
+      {id:'hoodie',size:'S',qty:1,price:2900,discount:0,name:'Худи с вышивкой',brand:'Adidas',front:photo('01-hoodie-hanger.webp')}
+    ]},
+    {id:'0932',date:'18 ноября 2026',step:4,point:1,customer:'Анна Смирнова',items:[
+      {id:'fleece-archive',size:'L',qty:1,price:3900,discount:0,name:'Флис на молнии',brand:'The North Face',front:photo('04-navy-fleece-hanger.webp')}
+    ]}
   ];
   const tabs={orders:'Заказы',favorites:'Избранное',profile:'Профиль',delivery:'Доставка'};
   const titles={orders:'Мои заказы',favorites:'Избранное',profile:'Личные данные',delivery:'Пункт выдачи'};
@@ -26,6 +32,7 @@
     e.target.removeAttribute('aria-invalid');
     get(e.target.id+'-error').textContent='';
   });
+  let afterLogin='orders';
   let profile=restore(), email='', code='', storageAvailable=true;
   function save(data) {
     profile=data;
@@ -42,7 +49,8 @@
       ? {email:address,first:'Анна',last:'Смирнова',phone:'',point:0}
       : {email:address,first:'',last:'',phone:'',point:null});
     email=code='';
-    replace('orders');
+    replace(afterLogin);
+    afterLogin='orders';
     render();
   }
   function guest() {
@@ -79,7 +87,7 @@
         e.preventDefault();
         const input=get('login-email');
         email=input.value.trim().toLowerCase();
-        if (!email || !input.validity.valid || !/@[^@]+\.[^@]+$/.test(email)) return error(input.id,'Укажите почту в формате name@example.com.');
+        if (!validEmail(input)) return error(input.id,'Укажите почту в формате name@example.com.');
         if (!consent.checked) return error(consent.id,'Чтобы получить код, подтвердите согласие для кабинета.');
         code='482617';
         location.hash='code';
@@ -103,12 +111,13 @@
       enter(email);
     };
   }
-  const orderTotal=order=>money(order.items.reduce((total,[id])=>total+find(id).price,0));
+  const lineTotal = line=>line.price*line.qty-line.discount;
+  const orderTotal = order=>money(order.items.reduce((total,line)=>total+lineTotal(line),0));
   function historyList() {
     if (profile.email!==sampleEmail) return empty('У вас пока нет заказов.');
     return `<div class="orders">${orders.map(order=>`
       <a href="#order-${order.id}" class="order">
-        <span class="order-photos">${order.items.map(([id])=>thumbnail(find(id))).join('')}</span>
+        <span class="order-photos">${order.items.map(thumbnail).join('')}</span>
         <span class="order-about"><span class="order-state">${stages[order.step]}</span>
         <span>Заказ № ${order.id}</span><span class="secondary">${order.date}</span></span>
         <span class="price">${orderTotal(order)}</span>
@@ -120,17 +129,18 @@
       <div class="order-top"><h2 tabindex="-1">Заказ № ${order.id}</h2><span class="secondary">${order.date}</span></div>
       <ol class="order-steps" aria-label="Статус заказа">${stages.map((stage,i)=>
         `<li ${i===order.step?'aria-current="step"':i<order.step?'class="done"':''}>${stage}</li>`).join('')}</ol>
-      ${order.items.map(([id,size])=>{
-        const p=find(id);
-        return `<a class="ordered-item" ${itemLink(p,size)}>${thumbnail(p)}
-          <span><span class="product-name">${p.name}</span><span class="secondary">${p.brand||p.color}</span>
-          <span>Размер ${size} · 1 шт.</span></span>
-          <span class="price">${money(p.price)}</span></a>`;
+      ${order.items.map(line=>{
+        const current=find(line.id);
+        const tag=current?'a':'div';
+        return `<${tag} class="ordered-item" ${current?itemLink(current,line.size):''}>${thumbnail(line)}
+          <span><span class="product-name">${escaped(line.name)}</span><span class="secondary">${escaped(line.brand)}</span>
+          <span>Размер ${escaped(line.size)} · ${line.qty} шт.</span></span>
+          <span class="price">${money(lineTotal(line))}</span></${tag}>`;
       }).join('')}
       <div class="order-total"><span>Сумма за вещи</span><span class="price">${orderTotal(order)}</span></div>
       <div class="order-shipping">
         <div><h3>Пункт выдачи СДЭК</h3><p>${points[order.point].join(', ')}</p></div>
-        <div><h3>Получатель</h3><p>${order.customer}</p></div>
+        <div><h3>Получатель</h3><p>${escaped(order.customer)}</p></div>
       </div>
       <a class="under" href="help.html#delivery">Доставка и возврат</a>`;
   }
@@ -138,9 +148,9 @@
     if (!saved.size) return empty('Здесь появятся вещи, которые вы отметите сердцем.');
     return `<div class="listing grid">${[...saved].map(id=>{
       const p=find(id);
-      if (!p.sold) return resultCard(p);
-      return `<article class="card"><div class="frame"><a class="pic" ${itemLink(p)} aria-label="Рассмотреть: ${p.name}">${media(p.front)}</a></div>
-        <div class="item-caption"><a class="item-title" ${itemLink(p)}><span>${p.brand||p.name}</span><span>${p.brand?p.name:p.color}</span></a>
+      if (available(p)) return resultCard(p);
+      return `<article class="card"><div class="frame"><a class="pic" ${itemLink(p)} aria-label="Рассмотреть: ${escaped(p.name)}">${media(p.front)}</a></div>
+        <div class="item-caption"><a class="item-title" ${itemLink(p)}><span>${escaped(p.brand||p.name)}</span><span>${escaped(p.brand?p.name:p.color)}</span></a>
         ${bookmark(p)}<span class="item-price">Продано</span></div></article>`;
     }).join('')}</div>`;
   }
@@ -236,6 +246,8 @@
     message.textContent='';
     main.classList.toggle('is-guest',!profile);
     if (!profile) {
+      const requested=location.hash.slice(1);
+      if (Object.hasOwn(tabs,requested)) afterLogin=requested;
       if (!(location.hash==='#code' && email && code)) replace();
       guest();
     } else {
@@ -285,6 +297,8 @@
       render(false);
     }
   });
+  if (Object.hasOwn(tabs,location.hash.slice(1))) afterLogin=location.hash.slice(1);
   if (new URLSearchParams(location.search).get('demo')==='1' && !profile) enter(sampleEmail);
   else render(false);
+  document.querySelector('.load-fallback')?.remove();
 })();

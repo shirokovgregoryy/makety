@@ -1,20 +1,21 @@
 // The catalog uses the same items, gallery, favorites and bag as the home page.
 (() => {
+  if (typeof get!=='function') return;
 const phone = matchMedia('(max-width:680px)');
 const unique = values => [...new Set(values)];
 const unknown = 'Бренд не указан';
 const fresh = item => edits.new.ids.includes(item.id);
 const ages = ['6 мес.', '1 год', '2 года', '3 года', '4 года', ...Array.from({length:6},(_,i)=> (i+5)+' лет'), '11–16 лет'];
 const options = {
-  kind: {title:'Категория', values:unique(products.map(p => p.kind)).sort((a,b)=>a.localeCompare(b,'ru'))},
-  brand: {title:'Бренд', values:unique(products.map(p => p.brand).filter(Boolean)).sort()},
+  kind: {title:'Категория', values:unique(inStock.map(p => p.kind)).sort((a,b)=>a.localeCompare(b,'ru'))},
+  brand: {title:'Бренд', values:unique(inStock.map(p => p.brand).filter(Boolean)).sort()},
   size: {title:'Размер', values:unique(products.flatMap(p => p.sizes))},
-  color: {title:'Цвет', values:unique(products.map(p => p.color))},
+  color: {title:'Цвет', values:unique(inStock.map(p => p.color))},
   age: {title:'Возраст', values:ages},
-  height: {title:'Рост, см', values:unique(products.flatMap(p => p.heights || []).map(String)).sort((a,b)=>a-b)},
+  height: {title:'Рост, см', values:unique(inStock.flatMap(p => p.heights || []).map(String)).sort((a,b)=>a-b)},
   flag: {title:'Подборки', values:['Новинки','Со скидкой']}
 };
-if (products.some(p => !p.brand)) options.brand.values.push(unknown);
+if (inStock.some(p => !p.brand)) options.brand.values.push(unknown);
 const keys = Object.keys(options);
 const blank = () => ({...Object.fromEntries(keys.map(k=>[k,[]])), min:'', max:''});
 const isPrice = v => /^\d{1,7}$/.test(v);
@@ -91,7 +92,7 @@ function hasValue(p,key,value) {
   if (key === 'brand') return (p.brand || unknown) === value;
   if (key === 'age') return p.ages?.includes(value);
   if (key === 'height') return p.heights?.map(String).includes(value);
-  if (key === 'size') return p.sizes.includes(value);
+  if (key === 'size') return stock(p,value)>0;
   return p[key] === value;
 }
 // Alternatives within a group, intersection between different groups.
@@ -151,6 +152,22 @@ function sortCaption() {
   get('sort-caption').textContent = (phone.matches ? sortShort : sortNames)[key];
   get('sort').parentElement.classList.toggle('applied',key!=='default');
 }
+const batchSize = 24;
+let results = [];
+function showRows(end) {
+  const start = listing.childElementCount;
+  listing.insertAdjacentHTML('beforeend',results.slice(start,end).map(resultCard).join(''));
+  const loaded = listing.childElementCount;
+  get('more-results').hidden = loaded>=results.length;
+  get('loaded-count').textContent = 'Показано '+loaded+' из '+results.length;
+  syncBookmarks();
+}
+get('load-more').onclick = ()=>{
+  const start = listing.childElementCount;
+  showRows(start+batchSize);
+  history.replaceState({...history.state,listingCount:listing.childElementCount},'');
+  listing.children[start]?.querySelector('a')?.focus({preventScroll:true});
+};
 function render(write=true) {
   const base = baseItems();
   const result = base.filter(p=>matches(p,selected));
@@ -163,22 +180,48 @@ function render(write=true) {
   sortCaption();
   updateNavigation();
   get('catalog-total').textContent = countText(result.length);
-  sizeFilter = selected.size.length===1 ? selected.size[0] : '';
-  listing.innerHTML = result.map(resultCard).join('');
+  sizeFilter = selected.size.length===1 ? selected.size[0] : querySize(query);
+  results = result;
+  listing.replaceChildren();
+  showRows(write ? batchSize : Math.max(batchSize,history.state?.listingCount || 0));
   listing.hidden = !result.length;
   get('no-results').hidden = !!result.length;
   const hasBase = base.length > 0;
   document.querySelector('.catalog-tools').hidden = !hasBase;
-  if (!result.length) {
-    const kids = group === 'Детям' && !products.some(p=>p.group===group);
+  const empty = !inStock.length;
+  const nearby=get('nearby');
+  nearby.replaceChildren();
+  nearby.hidden=!!result.length || empty || !query || hasBase;
+  if (!nearby.hidden) {
+    const words=normalizeText(query).split(' ').filter(word=>word.length>2);
+    const close=inStock.filter(p=>words.some(word=>matchesQuery(p,word)));
+    const kinds=unique((close.length?close:catalogOrder).map(p=>p.kind).filter(Boolean));
+    for (const kind of kinds.slice(0,3)) {
+      const link=document.createElement('a');
+      link.className='under';
+      link.href='catalog.html?'+new URLSearchParams({kind})+'#catalog';
+      link.textContent=kind;
+      nearby.append(link);
+    }
+  }
+  get('empty-home').hidden = !empty;
+  get('clear').hidden = empty;
+  if (empty) {
+    get('empty-heading').textContent = 'Сейчас в каталоге нет вещей';
+    get('empty-text').textContent = 'Загляните позже за новыми поступлениями.';
+  } else if (!result.length) {
+    const kids = group === 'Детям' && !inStock.some(p=>p.group===group);
     get('empty-heading').textContent = kids ? 'Детский раздел готовится' : query && !hasBase ? 'Ничего не найдено' : 'Таких вещей пока нет';
     get('empty-text').textContent = kids ? 'Здесь можно будет подобрать вещи по возрасту и росту.' :
       query && !hasBase ? 'Проверьте написание или попробуйте другой запрос.' : 'Попробуйте снять один из фильтров или посмотреть все модели.';
+    if (!hasBase && !query && !kids) get('empty-text').textContent = 'Посмотрите вещи в других разделах каталога.';
     get('clear').textContent = hasBase ? 'Сбросить фильтры' : 'Весь каталог';
   }
   drawCriteria();
-  syncBookmarks();
-  if (write) saveURL();
+  if (write) {
+    saveURL();
+    history.replaceState({listingCount:listing.childElementCount},'');
+  }
 }
 
 function optionRows(key) {
@@ -186,8 +229,8 @@ function optionRows(key) {
   const searchBox = key==='brand' && options.brand.values.length>8 ?
     '<input class="brand-search" type="search" aria-label="Поиск бренда" placeholder="Найти бренд"><p hidden>Бренд не найден</p>' : '';
   return searchBox + values.map(v=>{
-    if (key==='flag' && v==='Со скидкой' && !products.some(sale) && !selected.flag.includes(v)) return '';
-    const hex = key==='color' && products.find(item=>item.color===v).hex;
+    if (key==='flag' && v==='Со скидкой' && !inStock.some(sale) && !selected.flag.includes(v)) return '';
+    const hex = key==='color' && inStock.find(item=>item.color===v).hex;
     return `<label class="choice">
       <input type="checkbox" name="${key}" value="${escaped(v)}" ${selected[key].includes(v)?'checked':''}>
       ${hex?'<span class="fabric" style="background:'+hex+'"></span>':''}
@@ -349,7 +392,8 @@ handleURL();
 window.addEventListener('pageshow',()=>{
   if (history.state?.listingY != null) {
     window.scrollTo(0,history.state.listingY);
-    history.replaceState(null,'');
+    history.replaceState({listingCount:listing.childElementCount},'');
   }
 });
+  document.querySelector('.load-fallback')?.remove();
 })();
